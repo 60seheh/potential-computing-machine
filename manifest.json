@@ -1,0 +1,18 @@
+{
+  "name": "علي جبار - أدوات رقمية احترافية",
+  "short_name": "علي جبار",
+  "description": "منصة أدوات رقمية مجانية: منشئ التقارير الجامعية، مولد QR، استوديو الصور، وتحويل PDF.",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f0c419",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
