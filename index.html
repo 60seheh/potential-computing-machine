@@ -3119,6 +3119,9 @@
             if (card && card.getAttribute('data-hash')) {
                 try { history.replaceState(null, '', '#' + card.getAttribute('data-hash')); } catch (e) {}
             }
+            if (card && typeof window.va === 'function') {
+                try { window.va('event', { name: 'open_tool', data: { tool: card.getAttribute('data-hash') || modalId } }); } catch (e) {}
+            }
         }
 
         function closeModal(modalId) {
@@ -5750,6 +5753,10 @@
             }
         })();
     </script>
-    <!-- Analytics Hook: عند النشر على Cloudflare Pages يمكنك تفعيل Cloudflare Web Analytics بضغطة زر من لوحة التحكم بدون تعديل الكود -->
+    <!-- Vercel Web Analytics (Private dashboard only for site owner) -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
