@@ -1260,6 +1260,49 @@
             margin-top: 10px;
         }
 
+        .scholar-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .scholar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .scholar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .scholar-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 0.84rem;
+        }
+
+        .scholar-item a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .scholar-item a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 768px) {
             .report-grid,
             .wizard-steps {
@@ -2533,9 +2576,14 @@
                             <option value="logo">نعم، عندي شعار الجامعة/الكلية فقط (أعلى الغلاف)</option>
                         </select>
 
-                        <label class="setting-row" style="margin-bottom:0;">
+                        <label class="setting-row" style="margin-bottom:10px;">
                             <span>تضمين الجداول التحليلية والمقارنات + فهرس المحتويات تلقائياً</span>
                             <input type="checkbox" id="repIncludeToc" checked>
+                        </label>
+
+                        <label class="setting-row" style="margin-bottom:0; border-color: var(--gold);">
+                            <span>🌐 جلب أبحاث ومصادر علمية حقيقية أونلاين (OpenAlex + Crossref + Wikipedia)</span>
+                            <input type="checkbox" id="repFetchGlobal" checked>
                         </label>
                     </div>
                     <div class="wizard-nav">
@@ -2544,11 +2592,11 @@
                     </div>
                 </div>
 
-                <!-- Step 2: Cover Page, Student Info & Custom Cover File -->
+                <!-- Step 2: Cover Page, Dual Logos & Student Info -->
                 <div class="wizard-pane" id="repStep2">
                     <div class="report-section-card">
                         <div id="repCustomCoverBox" style="display:none; margin-bottom:14px;">
-                            <label class="tool-label" for="repCoverFile">ارفع صورة الواجهة الجاهزة أو شعار الكلية (PNG / JPG / WEBP):</label>
+                            <label class="tool-label" for="repCoverFile">ارفع صورة الواجهة الجاهزة أو الشعار (PNG / JPG / WEBP):</label>
                             <input type="file" id="repCoverFile" accept="image/*" class="tool-input" onchange="handleCoverFileUpload(event)" style="padding:11px;">
                             <div class="cover-preview-chip" id="repCoverPreviewChip">
                                 <img id="repCoverPreviewImg" alt="Cover">
@@ -2563,77 +2611,116 @@
                             </div>
                         </div>
 
-                        <div class="report-grid">
+                        <div class="report-grid" style="margin-bottom:12px;">
                             <div>
-                                <label class="tool-label" for="repUni">اسم الجامعة والكلية / القسم:</label>
-                                <input type="text" class="tool-input" id="repUni" placeholder="مثال: جامعة بغداد - كلية الهندسة">
+                                <label class="tool-label" for="repLogoLeft">شعار الجامعة (أعلى اليسار - اختياري):</label>
+                                <input type="file" id="repLogoLeft" accept="image/*" class="tool-input" onchange="handleSideLogo(event, 'left')" style="padding:9px; margin-bottom:4px;">
+                                <small id="repLogoLeftName" style="color:var(--gold); font-size:0.78rem;"></small>
                             </div>
                             <div>
-                                <label class="tool-label" for="repSubject">المادة الدراسية:</label>
-                                <input type="text" class="tool-input" id="repSubject" placeholder="مثال: هندسة البرمجيات / النفط">
-                            </div>
-                            <div>
-                                <label class="tool-label" for="repStudent">اسم الطالب (أو الطلبة):</label>
-                                <input type="text" class="tool-input" id="repStudent" placeholder="مثال: علي جبار">
-                            </div>
-                            <div>
-                                <label class="tool-label" for="repStage">المرحلة / الشعبة:</label>
-                                <input type="text" class="tool-input" id="repStage" placeholder="مثال: المرحلة الثالثة - صباحي">
-                            </div>
-                            <div>
-                                <label class="tool-label" for="repProf">اسم الأستاذ المشرف:</label>
-                                <input type="text" class="tool-input" id="repProf" placeholder="مثال: د. أحمد محمد">
-                            </div>
-                            <div>
-                                <label class="tool-label" for="repDate">التاريخ / السنة الدراسية:</label>
-                                <input type="text" id="repDate" class="tool-input" placeholder="2026 - 2027">
+                                <label class="tool-label" for="repLogoRight">شعار الكلية/القسم (أعلى اليمين - اختياري):</label>
+                                <input type="file" id="repLogoRight" accept="image/*" class="tool-input" onchange="handleSideLogo(event, 'right')" style="padding:9px; margin-bottom:4px;">
+                                <small id="repLogoRightName" style="color:var(--gold); font-size:0.78rem;"></small>
                             </div>
                         </div>
 
-                        <label class="tool-label" for="repStyle">قالب ألوان التقرير (خط Times New Roman دائماً):</label>
-                        <select id="repStyle" class="tool-select" style="margin-bottom:0;">
-                            <option value="academic">أكاديمي كلاسيكي (أزرق وذهبي)</option>
-                            <option value="formal">رسمي أبيض وأسود</option>
-                            <option value="modern">عصري أنيق</option>
-                        </select>
+                        <div class="report-grid">
+                            <div>
+                                <label class="tool-label" for="repUni">اسم الجامعة:</label>
+                                <input type="text" class="tool-input" id="repUni" placeholder="مثال: Al-Ayen Iraqi University">
+                            </div>
+                            <div>
+                                <label class="tool-label" for="repCollege">اسم الكلية والقسم:</label>
+                                <input type="text" class="tool-input" id="repCollege" placeholder="مثال: College of Engineering - Dept. of Petroleum Engineering">
+                            </div>
+                            <div>
+                                <label class="tool-label" for="repSubject">المادة الدراسية / التخصص:</label>
+                                <input type="text" class="tool-input" id="repSubject" placeholder="مثال: Petroleum Engineering / Machine Learning">
+                            </div>
+                            <div>
+                                <label class="tool-label" for="repDate">السنة الدراسية / التاريخ:</label>
+                                <input type="text" id="repDate" class="tool-input" placeholder="2026-2027">
+                            </div>
+                        </div>
+
+                        <label class="tool-label" for="repStudent">أسماء الطلبة (اكتب كل طالب في سطر إذا كان البحث مشتركاً):</label>
+                        <textarea class="tool-input" id="repStudent" style="min-height:68px;" placeholder="مثال:&#10;Ali Jabbar Kased&#10;Ahmed Abbas Mones"></textarea>
+
+                        <label class="tool-label" for="repProf">الأساتذة المشرفون (كل مشرف في سطر):</label>
+                        <textarea class="tool-input" id="repProf" style="min-height:58px;" placeholder="مثال:&#10;Dr. Murtadha Al-Zaidi&#10;M.Sc. Mohammed Raja"></textarea>
+
+                        <div class="report-grid">
+                            <div>
+                                <label class="tool-label" for="repStyle">التنسيق الأكاديمي (Times New Roman):</label>
+                                <select id="repStyle" class="tool-select" style="margin-bottom:0;">
+                                    <option value="academic">التنسيق الأكاديمي الرسمي (مطابق لنموذج الرسائل والأطاريح)</option>
+                                    <option value="formal">رسمي أبيض وأسود كلاسيكي</option>
+                                    <option value="modern">أكاديمي بلمسة ذهبية خفيفة</option>
+                                </select>
+                            </div>
+                            <div style="display:flex; align-items:flex-end;">
+                                <label class="setting-row" style="width:100%; margin-bottom:0;">
+                                    <span>تضمين صفحة الشكر والتقدير (Acknowledgment)</span>
+                                    <input type="checkbox" id="repIncludeAck" checked>
+                                </label>
+                            </div>
+                        </div>
                     </div>
                     <div class="wizard-nav">
                         <button type="button" class="copy-btn" style="flex:0 0 auto;" onclick="goReportStep(1)">→ السابق</button>
-                        <button type="button" class="tool-btn" style="flex:0 0 auto; min-width:200px;" onclick="generateAndGoStep3()">✨ توليد التقرير الموسّع والمتابعة ←</button>
+                        <button type="button" class="tool-btn" style="flex:0 0 auto; min-width:210px;" onclick="generateAndGoStep3()">✨ بحث بالمصادر وتوليد التقرير ←</button>
                     </div>
                 </div>
 
-                <!-- Step 3: Expanded Sections & Figures -->
+                <!-- Step 3: Expanded Chapters, Abbreviations & Figures -->
                 <div class="wizard-pane" id="repStep3">
-                    <button type="button" class="tool-btn" style="width:100%; margin-bottom:12px;" onclick="autoBuildReportOutline(false, true)">🔄 إعادة توليد وتوسيع الفصول تلقائياً حسب الموضوع والعمق</button>
-
-                    <div class="report-section-card">
-                        <label class="tool-label" for="repAbstract">المستخلص (Abstract):</label>
-                        <textarea class="tool-input" id="repAbstract" style="min-height:75px;"></textarea>
-
-                        <label class="tool-label" for="repIntro">1. المقدمة، الأهمية، وأهداف التقرير (Introduction & Objectives):</label>
-                        <textarea class="tool-input" id="repIntro" style="min-height:110px;"></textarea>
-
-                        <label class="tool-label" for="repBody">2. الإطار النظري والمفاهيم الأساسية (Theoretical Framework):</label>
-                        <textarea class="tool-input" id="repBody" style="min-height:145px;"></textarea>
-
-                        <label class="tool-label" for="repAnalysis">3. المنهجية، التحليل، والمقارنة (Analysis & Methodology):</label>
-                        <textarea class="tool-input" id="repAnalysis" style="min-height:125px;"></textarea>
-
-                        <label class="tool-label" for="repApps">4. التطبيقات العملية والتحديات والحلول (Applications & Challenges):</label>
-                        <textarea class="tool-input" id="repApps" style="min-height:125px;"></textarea>
-
-                        <label class="tool-label" for="repConc">5. النتائج والخاتمة والتوصيات (Conclusion & Recommendations):</label>
-                        <textarea class="tool-input" id="repConc" style="min-height:95px;"></textarea>
-
-                        <label class="tool-label" for="repRefs">6. المصادر والمراجع العلمية (References):</label>
-                        <textarea class="tool-input" id="repRefs" style="min-height:85px; margin-bottom:8px;"></textarea>
-
-                        <div id="repExtraSections"></div>
-                        <button type="button" class="mini-bar-btn" style="margin-top:8px;" onclick="addExtraReportSection()">+ إضافة فصل / محور إضافي</button>
+                    <div class="tool-actions" style="margin-bottom:12px;">
+                        <button type="button" class="tool-btn" id="btnFetchGlobalRefs" onclick="fetchGlobalAndRebuild()">🌐 بحث بكل المصادر العالمية وتوليد التقرير</button>
+                        <button type="button" class="copy-btn" onclick="autoBuildReportOutline(false, true)">🔄 إعادة توليد محلي سريع</button>
+                        <button type="button" class="copy-btn" onclick="openGoogleScholarSearch()">🎓 فتح في Google Scholar</button>
                     </div>
 
-                    <label class="tool-label" for="repImgInput">إضافة صور أو أشكال توضيحية للتقرير (اختياري):</label>
+                    <div class="scholar-box" id="repScholarBox" style="display:none;">
+                        <div class="scholar-header">
+                            <strong style="color:var(--gold); font-size:0.92rem;" id="repScholarTitle">المصادر والأبحاث العالمية الحقيقية المسترجعة</strong>
+                            <small style="color:var(--text-muted);" id="repScholarMeta"></small>
+                        </div>
+                        <div class="scholar-list" id="repScholarList"></div>
+                    </div>
+
+                    <div class="report-section-card">
+                        <label class="tool-label" for="repAck">صفحة الشكر والتقدير (Acknowledgment):</label>
+                        <textarea class="tool-input" id="repAck" style="min-height:70px;"></textarea>
+
+                        <label class="tool-label" for="repAbstract">المستخلص (Abstract):</label>
+                        <textarea class="tool-input" id="repAbstract" style="min-height:80px;"></textarea>
+
+                        <label class="tool-label" for="repAbbr">قائمة الاختصارات (Abbreviations — كل سطر بصيغة: الاختصار | المعنى):</label>
+                        <textarea class="tool-input" id="repAbbr" style="min-height:75px;" placeholder="AI | Artificial Intelligence&#10;ML | Machine Learning"></textarea>
+
+                        <label class="tool-label" for="repIntro">Chapter 1 — Introduction (Preface, Background, Problem, Objectives, Scope):</label>
+                        <textarea class="tool-input" id="repIntro" style="min-height:130px;"></textarea>
+
+                        <label class="tool-label" for="repBody">Chapter 2 — Literature Review (Previous Studies & Global Citations [1], [2]...):</label>
+                        <textarea class="tool-input" id="repBody" style="min-height:150px;"></textarea>
+
+                        <label class="tool-label" for="repAnalysis">Chapter 3 — Theoretical Background & Methodology:</label>
+                        <textarea class="tool-input" id="repAnalysis" style="min-height:130px;"></textarea>
+
+                        <label class="tool-label" for="repApps">Chapter 4 — Results, Discussion & Applications:</label>
+                        <textarea class="tool-input" id="repApps" style="min-height:125px;"></textarea>
+
+                        <label class="tool-label" for="repConc">Chapter 5 — Conclusions & Recommendations:</label>
+                        <textarea class="tool-input" id="repConc" style="min-height:95px;"></textarea>
+
+                        <label class="tool-label" for="repRefs">References (المصادر الحقيقية المرقمة مع اسم الصفحة والمجلة والرابط):</label>
+                        <textarea class="tool-input" id="repRefs" style="min-height:105px; margin-bottom:8px;"></textarea>
+
+                        <div id="repExtraSections"></div>
+                        <button type="button" class="mini-bar-btn" style="margin-top:8px;" onclick="addExtraReportSection()">+ إضافة فصل إضافي</button>
+                    </div>
+
+                    <label class="tool-label" for="repImgInput">إضافة صور أو أشكال توضيحية (تُضاف تلقائياً في List of Figures وداخل الفصول):</label>
                     <input type="file" id="repImgInput" accept="image/*" multiple class="tool-input" onchange="handleReportImages(event)" style="padding:12px;">
                     <div id="repFiguresList"></div>
 
@@ -4209,14 +4296,388 @@
             });
         }
 
-        function generateAndGoStep3() {
-            if (!document.getElementById('repTopic').value.trim()) {
+        /* ===================== Tool 17: Academic Thesis/Report Builder + 5-Database Global Search ===================== */
+        let reportFigures = [];
+        let reportCoverDataUrl = '';
+        let reportLogoLeftUrl = '';
+        let reportLogoRightUrl = '';
+        let extraReportSections = [];
+        let lastAutoReportTexts = {};
+        let currentReportStep = 1;
+
+        function escHtml(s) {
+            return String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+        }
+
+        function goReportStep(step) {
+            if (step > 1 && !document.getElementById('repTopic').value.trim()) {
+                setStatus('status17', 'يرجى كتابة موضوع / عنوان التقرير أولاً', false);
+                document.getElementById('repTopic').focus();
+                return;
+            }
+            currentReportStep = step;
+            document.querySelectorAll('.wizard-step-btn').forEach(b => {
+                const s = parseInt(b.getAttribute('data-step'), 10);
+                b.classList.toggle('active', s === step);
+                b.classList.toggle('done', s < step);
+            });
+            document.querySelectorAll('.wizard-pane').forEach((p, idx) => {
+                p.classList.toggle('active', idx + 1 === step);
+            });
+        }
+
+        function handleSideLogo(e, side) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                if (side === 'left') {
+                    reportLogoLeftUrl = ev.target.result;
+                    document.getElementById('repLogoLeftName').textContent = '✓ ' + file.name;
+                } else {
+                    reportLogoRightUrl = ev.target.result;
+                    document.getElementById('repLogoRightName').textContent = '✓ ' + file.name;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function generateAndGoStep3() {
+            const topic = document.getElementById('repTopic').value.trim();
+            if (!topic) {
                 setStatus('status17', 'يرجى كتابة موضوع / عنوان التقرير في الخطوة الأولى', false);
                 goReportStep(1);
                 return;
             }
-            autoBuildReportOutline(false, false);
+            const wantGlobal = document.getElementById('repFetchGlobal').checked;
+            autoBuildReportOutline(true, false);
             goReportStep(3);
+            if (wantGlobal) {
+                await fetchGlobalAndRebuild(false);
+            } else {
+                setStatus('status17', 'تم توليد التقرير محلياً! يمكنك المعاينة والتصدير أو جلب مصادر عالمية.', true);
+            }
+        }
+
+        function openGoogleScholarSearch() {
+            const topic = document.getElementById('repTopic').value.trim();
+            if (!topic) {
+                setStatus('status17', 'اكتب موضوع التقرير أولاً للبحث في Google Scholar', false);
+                return;
+            }
+            window.open('https://scholar.google.com/scholar?q=' + encodeURIComponent(topic), '_blank', 'noopener');
+        }
+
+        async function fetchJsonWithTimeout(url, timeoutMs = 10000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: ctrl.signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function reconstructOpenAlexAbstract(invIdx) {
+            if (!invIdx || typeof invIdx !== 'object') return '';
+            const words = [];
+            for (const [word, positions] of Object.entries(invIdx)) {
+                if (!Array.isArray(positions)) continue;
+                for (const pos of positions) words[pos] = word;
+            }
+            return words.filter(Boolean).join(' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+        }
+
+        async function queryOpenAlex(topic) {
+            const url = `https://api.openalex.org/works?search=${encodeURIComponent(topic)}&per-page=6&sort=cited_by_count:desc`;
+            const data = await fetchJsonWithTimeout(url);
+            const results = Array.isArray(data.results) ? data.results : [];
+            return results.map(w => {
+                const authors = (w.authorships || []).slice(0, 3).map(a => a.author && a.author.display_name).filter(Boolean);
+                const authorStr = authors.length ? (authors.join(', ') + ((w.authorships || []).length > 3 ? ', et al.' : '')) : 'Unknown Author';
+                const locSrc = (w.primary_location && w.primary_location.source) || {};
+                const venue = locSrc.display_name || 'OpenAlex Academic Archive';
+                const bib = w.biblio || {};
+                const volIssue = bib.volume ? `Vol. ${bib.volume}${bib.issue ? `(${bib.issue})` : ''}` : '';
+                const pages = bib.first_page ? `pp. ${bib.first_page}${bib.last_page ? '-' + bib.last_page : ''}` : '';
+                const abs = reconstructOpenAlexAbstract(w.abstract_inverted_index);
+                return {
+                    source: 'OpenAlex',
+                    title: (w.title || '').trim(),
+                    authors: authorStr,
+                    year: w.publication_year || 'n.d.',
+                    venue,
+                    volIssue,
+                    pages,
+                    citations: w.cited_by_count || 0,
+                    url: w.doi || (w.primary_location && w.primary_location.landing_page_url) || w.id || '',
+                    abstract: abs
+                };
+            }).filter(p => p.title);
+        }
+
+        async function queryCrossref(topic) {
+            const url = `https://api.crossref.org/works?query=${encodeURIComponent(topic)}&rows=5&select=title,author,issued,container-title,volume,issue,page,DOI,URL,publisher`;
+            const data = await fetchJsonWithTimeout(url);
+            const items = (data.message && Array.isArray(data.message.items)) ? data.message.items : [];
+            return items.map(it => {
+                const title = Array.isArray(it.title) ? (it.title[0] || '').trim() : '';
+                const authors = (it.author || []).slice(0, 3).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean);
+                const authorStr = authors.length ? (authors.join(', ') + ((it.author || []).length > 3 ? ', et al.' : '')) : 'Research Team';
+                const dp = (it.issued && it.issued['date-parts'] && it.issued['date-parts'][0]) || [];
+                const year = dp[0] || 'n.d.';
+                const venue = (Array.isArray(it['container-title']) && it['container-title'][0]) || it.publisher || 'Crossref Indexed Journal';
+                const volIssue = it.volume ? `Vol. ${it.volume}${it.issue ? `(${it.issue})` : ''}` : '';
+                const pages = it.page ? `pp. ${it.page}` : '';
+                const doiUrl = it.DOI ? `https://doi.org/${it.DOI}` : (it.URL || '');
+                return {
+                    source: 'Crossref',
+                    title,
+                    authors: authorStr,
+                    year,
+                    venue,
+                    volIssue,
+                    pages,
+                    citations: null,
+                    url: doiUrl,
+                    abstract: ''
+                };
+            }).filter(p => p.title);
+        }
+
+        async function queryDOAJ(topic) {
+            const url = `https://doaj.org/api/search/articles/${encodeURIComponent(topic)}?pageSize=4`;
+            const data = await fetchJsonWithTimeout(url);
+            const items = Array.isArray(data.results) ? data.results : [];
+            return items.map(r => {
+                const bj = r.bibjson || {};
+                const authors = (bj.author || []).slice(0, 3).map(a => a.name).filter(Boolean);
+                const authorStr = authors.length ? (authors.join(', ') + ((bj.author || []).length > 3 ? ', et al.' : '')) : 'DOAJ Author';
+                const j = bj.journal || {};
+                const venue = j.title || 'DOAJ Open Access Journal';
+                const volIssue = j.volume ? `Vol. ${j.volume}${j.number ? `(${j.number})` : ''}` : '';
+                const pages = bj.start_page ? `pp. ${bj.start_page}${bj.end_page ? '-' + bj.end_page : ''}` : '';
+                const linkObj = (bj.link || []).find(l => l.url) || {};
+                return {
+                    source: 'DOAJ',
+                    title: (bj.title || '').trim(),
+                    authors: authorStr,
+                    year: bj.year || 'n.d.',
+                    venue,
+                    volIssue,
+                    pages,
+                    citations: null,
+                    url: linkObj.url || '',
+                    abstract: (bj.abstract || '').trim()
+                };
+            }).filter(p => p.title);
+        }
+
+        async function queryEuropePMC(topic) {
+            const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(topic)}&format=json&resultType=core&pageSize=4`;
+            const data = await fetchJsonWithTimeout(url);
+            const items = (data.resultList && Array.isArray(data.resultList.result)) ? data.resultList.result : [];
+            return items.map(r => {
+                const venue = r.journalTitle || r.bookOrReportDetails?.publisher || 'Europe PMC Archive';
+                const volIssue = r.journalVolume ? `Vol. ${r.journalVolume}${r.issue ? `(${r.issue})` : ''}` : '';
+                const pages = r.pageInfo ? `pp. ${r.pageInfo}` : '';
+                const itemUrl = r.doi ? `https://doi.org/${r.doi}` : (r.pmid ? `https://europepmc.org/article/MED/${r.pmid}` : '');
+                return {
+                    source: 'Europe PMC',
+                    title: (r.title || '').replace(/\.$/, '').trim(),
+                    authors: (r.authorString || 'Europe PMC Contributors').split(',').slice(0, 3).join(','),
+                    year: r.pubYear || 'n.d.',
+                    venue,
+                    volIssue,
+                    pages,
+                    citations: r.citedByCount || null,
+                    url: itemUrl,
+                    abstract: (r.abstractText || '').replace(/<[^>]+>/g, '').trim()
+                };
+            }).filter(p => p.title);
+        }
+
+        async function queryWikipediaWithEnLink(topic, lang) {
+            const primaryWiki = lang === 'en' ? 'en' : 'ar';
+            const searchUrl = `https://${primaryWiki}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`;
+            const sData = await fetchJsonWithTimeout(searchUrl);
+            const hit = sData.query && sData.query.search && sData.query.search[0];
+            if (!hit) return null;
+
+            const sumUrl = `https://${primaryWiki}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`;
+            const sum = await fetchJsonWithTimeout(sumUrl);
+            let enTitle = primaryWiki === 'en' ? hit.title : '';
+
+            if (primaryWiki === 'ar') {
+                try {
+                    const llUrl = `https://ar.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(hit.title)}&prop=langlinks&lllang=en&format=json&origin=*`;
+                    const llData = await fetchJsonWithTimeout(llUrl);
+                    const pagesObj = (llData.query && llData.query.pages) || {};
+                    const firstPage = Object.values(pagesObj)[0];
+                    if (firstPage && firstPage.langlinks && firstPage.langlinks[0]) {
+                        enTitle = firstPage.langlinks[0]['*'] || '';
+                    }
+                } catch (e) {}
+            }
+
+            if (!sum || !sum.extract) return null;
+            return {
+                title: sum.title || hit.title,
+                siteName: primaryWiki === 'ar' ? 'ويكيبيديا العربية (Wikipedia Arabic)' : 'Wikipedia Encyclopedia',
+                extract: sum.extract,
+                enTitle,
+                url: (sum.content_urls && sum.content_urls.desktop && sum.content_urls.desktop.page) || `https://${primaryWiki}.wikipedia.org/wiki/${encodeURIComponent(hit.title)}`
+            };
+        }
+
+        function formatReferenceLine(p, idx) {
+            const parts = [
+                `[${idx + 1}] ${p.authors} (${p.year}).`,
+                `"${p.title}."`,
+                p.venue + (p.volIssue ? `, ${p.volIssue}` : '') + (p.pages ? `, ${p.pages}` : '') + '.'
+            ];
+            if (p.url) parts.push(`[${p.source}] ${p.url}`);
+            else parts.push(`[${p.source}]`);
+            return parts.join(' ');
+        }
+
+        function renderScholarResults(papers, wiki) {
+            const box = document.getElementById('repScholarBox');
+            const list = document.getElementById('repScholarList');
+            const meta = document.getElementById('repScholarMeta');
+            if (!papers.length && !wiki) {
+                box.style.display = 'none';
+                return;
+            }
+            box.style.display = 'block';
+            meta.textContent = `${papers.length} بحث موثق` + (wiki ? ' + Wikipedia' : '');
+            list.innerHTML = '';
+
+            if (wiki) {
+                const wDiv = document.createElement('div');
+                wDiv.className = 'scholar-item';
+                const safeWikiUrl = /^https?:\/\//i.test(wiki.url) ? wiki.url : '#';
+                wDiv.innerHTML = `<div><strong>📖 ${escHtml(wiki.siteName)} — صفحة:</strong> <a href="${escHtml(safeWikiUrl)}" target="_blank" rel="noopener">${escHtml(wiki.title)}</a></div><div style="color:var(--text-muted); margin-top:3px;">${escHtml(wiki.extract.slice(0, 175))}...</div>`;
+                list.appendChild(wDiv);
+            }
+
+            papers.forEach((p, idx) => {
+                const div = document.createElement('div');
+                div.className = 'scholar-item';
+                const safeUrl = /^https?:\/\//i.test(p.url) ? p.url : '';
+                const locDetails = [p.venue, p.volIssue, p.pages].filter(Boolean).join(' • ');
+                const citeBadge = p.citations !== null ? ` • استشهادات: ${p.citations}` : '';
+                div.innerHTML = `
+                    <div><strong>[${idx + 1}]</strong> ${safeUrl ? `<a href="${escHtml(safeUrl)}" target="_blank" rel="noopener">${escHtml(p.title)}</a>` : escHtml(p.title)}</div>
+                    <div style="color:var(--text-muted); font-size:0.78rem; margin-top:2px;">${escHtml(p.authors)} (${escHtml(p.year)}) — <strong style="color:var(--text-main)">${escHtml(locDetails)}</strong> [${escHtml(p.source)}${citeBadge}]</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function fetchGlobalAndRebuild(forceOverwrite = true) {
+            const topic = document.getElementById('repTopic').value.trim();
+            const repLang = document.getElementById('repLang').value;
+            if (!topic) {
+                setStatus('status17', 'اكتب موضوع التقرير أولاً', false);
+                return;
+            }
+            const btn = document.getElementById('btnFetchGlobalRefs');
+            const origText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = '⏳ جاري البحث في 5 قواعد بيانات علمية...';
+            setStatus('status17', 'جاري البحث في OpenAlex و Crossref و DOAJ و Europe PMC و Wikipedia...', true);
+
+            try {
+                autoBuildReportOutline(true, forceOverwrite);
+
+                const wiki = await queryWikipediaWithEnLink(topic, repLang).catch(() => null);
+                const academicQuery = (wiki && wiki.enTitle && /[\u0600-\u06FF]/.test(topic)) ? wiki.enTitle : topic;
+
+                const [oaRes, crRes, doajRes, epmcRes] = await Promise.allSettled([
+                    queryOpenAlex(academicQuery),
+                    queryCrossref(academicQuery),
+                    queryDOAJ(academicQuery),
+                    queryEuropePMC(academicQuery)
+                ]);
+
+                const rawPapers = [
+                    ...(oaRes.status === 'fulfilled' ? oaRes.value : []),
+                    ...(crRes.status === 'fulfilled' ? crRes.value : []),
+                    ...(doajRes.status === 'fulfilled' ? doajRes.value : []),
+                    ...(epmcRes.status === 'fulfilled' ? epmcRes.value : [])
+                ];
+
+                const seen = new Set();
+                const papers = [];
+                for (const p of rawPapers) {
+                    const key = p.title.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]/g, '').slice(0, 60);
+                    if (!key || seen.has(key)) continue;
+                    seen.add(key);
+                    papers.push(p);
+                    if (papers.length >= 12) break;
+                }
+
+                renderScholarResults(papers, wiki);
+
+                if (!papers.length && !wiki) {
+                    setStatus('status17', 'لم يتم العثور على نتائج أونلاين أو لا يوجد اتصال بالإنترنت — تم اعتماد الهيكل الأكاديمي المحلي', false);
+                    return;
+                }
+
+                // Enrich Chapter 1 Preface / Background with Wikipedia real page + citation
+                if (wiki && wiki.extract) {
+                    const introEl = document.getElementById('repIntro');
+                    const wikiRefNum = papers.length + 1;
+                    const wikiNote = repLang === 'en'
+                        ? `1.0 Scientific Overview (${wiki.siteName} — "${wiki.title}"):\n${wiki.extract} [${wikiRefNum}].\n\n`
+                        : `1.0 التعريف العلمي الموثق (من صفحة: ${wiki.title} — ${wiki.siteName}):\n${wiki.extract} [${wikiRefNum}].\n\n`;
+                    if (!introEl.value.includes(wiki.extract.slice(0, 35))) {
+                        introEl.value = wikiNote + introEl.value;
+                    }
+                }
+
+                // Enrich Chapter 2 Literature Review with real inline numbered citations [1], [2]...
+                if (papers.length) {
+                    const litItems = papers.slice(0, 6).map((p, i) => {
+                        const citeNum = i + 1;
+                        const loc = [p.venue, p.volIssue, p.pages].filter(Boolean).join(', ');
+                        const absSnippet = p.abstract ? (p.abstract.slice(0, 330) + (p.abstract.length > 330 ? '...' : '')) : '';
+                        if (repLang === 'en') {
+                            return `2.${i + 1} ${p.authors} (${p.year}) [${citeNum}]:\n` +
+                                `In "${p.title}", published in ${loc} (indexed by ${p.source})${p.citations ? ` with ${p.citations} citations` : ''}, the authors investigate key aspects directly related to ${topic} [${citeNum}].` +
+                                (absSnippet ? ` Specifically, the study reports: ${absSnippet} [${citeNum}].` : '');
+                        }
+                        return `2.${i + 1} دراسة ${p.authors} (${p.year}) [${citeNum}]:\n` +
+                            `تناولت الورقة البحثية بعنوان "${p.title}" المنشورة في (${loc} — قاعدة ${p.source})${p.citations ? ` بعدد استشهادات (${p.citations})` : ''} محاور أساسية مرتبطة بموضوع ${topic} [${citeNum}].` +
+                            (absSnippet ? `\nملخص ما توصلت إليه الدراسة: ${absSnippet} [${citeNum}].` : '');
+                    }).join('\n\n');
+
+                    const bodyEl = document.getElementById('repBody');
+                    const headerLit = repLang === 'en'
+                        ? `Preface\nThis chapter reviews peer-reviewed literature retrieved from global academic archives regarding ${topic} [1]–[${Math.min(6, papers.length)}].\n\n`
+                        : `تمهيد (Preface)\nيستعرض هذا الفصل الدراسات والأبحاث العلمية المحكّمة المسترجعة من قواعد البيانات العالمية حول ${topic} [1]–[${Math.min(6, papers.length)}].\n\n`;
+                    bodyEl.value = headerLit + litItems;
+
+                    const formattedRefs = papers.map((p, i) => formatReferenceLine(p, i));
+                    if (wiki) {
+                        formattedRefs.push(`[${formattedRefs.length + 1}] ${wiki.siteName} — Page: "${wiki.title}". Retrieved from ${wiki.url}`);
+                    }
+                    document.getElementById('repRefs').value = formattedRefs.join('\n');
+                } else if (wiki) {
+                    document.getElementById('repRefs').value = `[1] ${wiki.siteName} — Page: "${wiki.title}". Retrieved from ${wiki.url}`;
+                }
+
+                setStatus('status17', `تم جلب ${papers.length} بحثاً عالمياً بأسماء الصفحات والمجلات وأرقام الصفحات ✓`, true);
+                showToast(`تم دمج ${papers.length} مصدر علمي حقيقي ✓`);
+            } catch (err) {
+                setStatus('status17', 'تعذر الاتصال بقواعد البيانات العالمية — تم إبقاء المحتوى المحلي', false);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = origText;
+            }
         }
 
         function toggleCoverUploadMode() {
@@ -4297,12 +4758,12 @@
         function onReportLangChange() {
             const lang = document.getElementById('repLang').value;
             const dir = lang === 'en' ? 'ltr' : 'rtl';
-            ['repUni', 'repSubject', 'repTopic', 'repSubtopics', 'repStudent', 'repStage', 'repProf', 'repDate',
-             'repAbstract', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => {
+            ['repUni', 'repCollege', 'repSubject', 'repTopic', 'repSubtopics', 'repStudent', 'repProf', 'repDate',
+             'repAck', 'repAbstract', 'repAbbr', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.dir = dir;
             });
-            ['repAbstract', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => {
+            ['repAck', 'repAbstract', 'repAbbr', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el && lastAutoReportTexts[id] && el.value.trim() === lastAutoReportTexts[id].trim()) {
                     el.value = '';
@@ -4589,6 +5050,19 @@
             const subtopicsRaw = document.getElementById('repSubtopics').value.trim();
 
             const templates = buildExpandedContent(topic, subject, depth, repLang, subtopicsRaw);
+            const domain = detectReportDomain(topic + ' ' + subject);
+            templates.repAck = repLang === 'en'
+                ? `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالحمدُ للهِ الذي رفعَ السماءَ، وعلَّمَ آدمَ الأسماءَ، والصلاةُ والسلامُ على خيرِ خلقهِ محمدٍ وعلى آلهِ الأبرار.\nأودُّ أن أتقدَّمَ بجزيلِ الشكرِ والتقديرِ إلى الأساتذةِ المشرفين وأعضاءِ لجنةِ المناقشةِ المحترمين، وإلى كلِّ مَنْ ساهمَ في إنجازِ هذا البحثِ الموسوم:\n${topic}\nآملُ أنْ يكونَ هذا العملُ قد حقَّقَ الفائدةَ المرجوَّةَ، وأُرحِّبُ بملاحظاتِكم القيِّمةِ لتطويرِهِ.`
+                : `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالحمدُ للهِ الذي رفعَ السماءَ، وعلَّمَ آدمَ الأسماءَ، والصلاةُ والسلامُ على خيرِ خلقهِ محمدٍ وعلى آلهِ الأبرار.\nأودُّ أن أتقدَّمَ بجزيلِ الشكرِ والتقديرِ إلى الأساتذةِ المشرفين وكلِّ مَنْ ساهمَ في إنجازِ هذا التقريرِ العلمي الموسوم:\n${topic}\nآملُ أنْ يكونَ هذا العملُ قد حقَّقَ الفائدةَ المرجوَّةَ، وأُرحِّبُ بملاحظاتِكم القيِّمةِ لتطويرِهِ.`;
+
+            const abbrByDomain = {
+                tech: 'AI | Artificial Intelligence\nML | Machine Learning\nDL | Deep Learning\nAPI | Application Programming Interface\nKPI | Key Performance Indicator',
+                eng: 'GR | Gamma Ray\nNPHI | Neutron Porosity\nRHOB | Bulk Density\nDTC | Compressional Sonic\nRDEP | Deep Resistivity\nHSE | Health, Safety & Environment',
+                med: 'WHO | World Health Organization\nEBM | Evidence-Based Medicine\nCT | Computed Tomography\nMRI | Magnetic Resonance Imaging',
+                biz: 'KPI | Key Performance Indicator\nROI | Return on Investment\nSWOT | Strengths, Weaknesses, Opportunities, Threats\nERP | Enterprise Resource Planning',
+                general: 'DOI | Digital Object Identifier\nPDF | Portable Document Format\nTOC | Table of Contents'
+            };
+            templates.repAbbr = abbrByDomain[domain] || abbrByDomain.general;
 
             Object.keys(templates).forEach(id => {
                 const el = document.getElementById(id);
@@ -4601,7 +5075,7 @@
             });
 
             if (!silent) {
-                setStatus('status17', repLang === 'en' ? 'Expanded report outline generated! Review or export anytime.' : 'تم توليد وتوسيع فصول التقرير بنجاح! يمكنك التعديل أو المعاينة والتصدير', true);
+                setStatus('status17', repLang === 'en' ? 'Academic thesis outline generated! Review or preview anytime.' : 'تم توليد هيكل التقرير الأكاديمي بنجاح! يمكنك التعديل أو المعاينة والتصدير', true);
             }
             return true;
         }
@@ -4610,25 +5084,25 @@
             const repLang = document.getElementById('repLang').value;
             document.getElementById('repDepth').value = 'deep';
             if (repLang === 'en') {
-                document.getElementById('repUni').value = 'University of Baghdad - College of Engineering';
-                document.getElementById('repSubject').value = 'Software Engineering & AI';
-                document.getElementById('repTopic').value = 'The Role of Machine Learning in Modern Software Quality';
-                document.getElementById('repSubtopics').value = 'Automated Defect Prediction, Intelligent Test Generation, Code Review Automation';
-                document.getElementById('repStudent').value = 'Ali Jabbar';
-                document.getElementById('repStage').value = '3rd Year - Group A';
-                document.getElementById('repProf').value = 'Dr. Mustafa Kareem';
-                document.getElementById('repDate').value = '2026 - 2027';
+                document.getElementById('repUni').value = 'Al-Ayen Iraqi University';
+                document.getElementById('repCollege').value = 'College of Engineering — Department of Petroleum Engineering';
+                document.getElementById('repSubject').value = 'Petroleum Engineering & Machine Learning';
+                document.getElementById('repTopic').value = 'Spatial Generalization in Data-Driven Lithofacies Classification: A Comparative Study of Supervised and Unsupervised Learning';
+                document.getElementById('repSubtopics').value = 'Lithofacies Classification from Well Logs, Supervised Learning Approaches, Unsupervised Learning Approaches, Spatial Generalization and Blind-Well Validation';
+                document.getElementById('repStudent').value = 'Ali Jabbar Kased\nAhmed Abbas Mones\nHussein Alaa Al-Din Rahim';
+                document.getElementById('repProf').value = 'Dr. Murtadha Al-Zaidi\nM.Sc. Mohammed Raja';
+                document.getElementById('repDate').value = '2026-2027';
             } else {
-                document.getElementById('repUni').value = 'جامعة بغداد - كلية الهندسة';
-                document.getElementById('repSubject').value = 'هندسة البرمجيات والذكاء الاصطناعي';
-                document.getElementById('repTopic').value = 'دور الذكاء الاصطناعي في تحسين جودة البرمجيات';
-                document.getElementById('repSubtopics').value = 'التنبؤ بالأخطاء البرمجية، توليد الاختبارات الذكي، المراجعة الآلية للأكواد';
-                document.getElementById('repStudent').value = 'علي جبار';
-                document.getElementById('repStage').value = 'المرحلة الثالثة - شعبة أ';
-                document.getElementById('repProf').value = 'د. مصطفى كريم';
-                document.getElementById('repDate').value = '2026 - 2027';
+                document.getElementById('repUni').value = 'جامعة العين العراقية';
+                document.getElementById('repCollege').value = 'كلية الهندسة — قسم هندسة النفط';
+                document.getElementById('repSubject').value = 'هندسة النفط والذكاء الاصطناعي';
+                document.getElementById('repTopic').value = 'تطبيقات التعلم الآلي في تصنيف السحنات الصخرية لآبار النفط';
+                document.getElementById('repSubtopics').value = 'تصنيف السحنات من مجسات الآبار، أساليب التعلم الخاضع للإشراف، التعلم غير الخاضع للإشراف، التحقق الميداني';
+                document.getElementById('repStudent').value = 'علي جبار كاصد\nأحمد عباس مونس\nحسين علاء الدين رحيم';
+                document.getElementById('repProf').value = 'د. مرتضى الزيدي\nم.م. محمد رجا';
+                document.getElementById('repDate').value = '2026-2027';
             }
-            ['repAbstract', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => document.getElementById(id).value = '');
+            ['repAck', 'repAbstract', 'repAbbr', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => document.getElementById(id).value = '');
             lastAutoReportTexts = {};
             onReportLangChange();
             autoBuildReportOutline(false, true);
@@ -4636,44 +5110,83 @@
         }
 
         function clearReportForm() {
-            ['repUni', 'repSubject', 'repTopic', 'repSubtopics', 'repStudent', 'repStage', 'repProf', 'repDate',
-             'repAbstract', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => document.getElementById(id).value = '');
+            ['repUni', 'repCollege', 'repSubject', 'repTopic', 'repSubtopics', 'repStudent', 'repProf', 'repDate',
+             'repAck', 'repAbstract', 'repAbbr', 'repIntro', 'repBody', 'repAnalysis', 'repApps', 'repConc', 'repRefs'].forEach(id => document.getElementById(id).value = '');
             lastAutoReportTexts = {};
             reportFigures = [];
             extraReportSections = [];
+            reportLogoLeftUrl = '';
+            reportLogoRightUrl = '';
+            document.getElementById('repLogoLeft').value = '';
+            document.getElementById('repLogoRight').value = '';
+            document.getElementById('repLogoLeftName').textContent = '';
+            document.getElementById('repLogoRightName').textContent = '';
             renderReportFigures();
             renderExtraSections();
             clearCoverFile();
             document.getElementById('repCoverChoice').value = 'auto';
             toggleCoverUploadMode();
+            document.getElementById('repScholarBox').style.display = 'none';
+            document.getElementById('repScholarList').innerHTML = '';
             document.getElementById('repPreviewBox').style.display = 'none';
             goReportStep(1);
             setStatus('status17', '');
         }
 
-        function buildComparisonTableHtml(topic, isEn, palette) {
+        function toRoman(num) {
+            const map = [[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+            let res = '', n = num;
+            for (const [v, s] of map) { while (n >= v) { res += s; n -= v; } }
+            return res;
+        }
+
+        function buildAcademicTables(topic, subject, isEn) {
             if (isEn) {
-                return `
-                <table class="data-table">
-                    <thead><tr><th>Comparison Criterion</th><th>Traditional Approach</th><th>Modern / Integrated Approach (${escHtml(topic)})</th></tr></thead>
-                    <tbody>
-                        <tr><td>Accuracy & Reliability</td><td>Depends heavily on manual estimation</td><td>High precision backed by structured validation</td></tr>
-                        <tr><td>Execution Speed & Effort</td><td>Time-consuming and prone to delays</td><td>Streamlined workflow with measurable efficiency</td></tr>
-                        <tr><td>Scalability & Flexibility</td><td>Limited adaptability to new requirements</td><td>Highly adaptable to evolving academic/field demands</td></tr>
-                        <tr><td>Documentation & Tracking</td><td>Fragmented manual records</td><td>Consistent, verifiable, and repeatable outputs</td></tr>
-                    </tbody>
-                </table>`;
+                return {
+                    t1Cap: `Table 1.1 — Core Analytical Dimensions of ${topic}`,
+                    t1Html: `<table class="acad-table">
+                        <thead><tr><th>Dimension / Parameter</th><th>Description & Scope</th><th>Approximate Focus (%)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Theoretical Foundations</td><td>Core concepts, definitions, and standard principles in ${escHtml(subject)}</td><td>~30%</td></tr>
+                            <tr><td>Literature & Prior Benchmarks</td><td>Synthesis of peer-reviewed empirical studies and cited models</td><td>~25%</td></tr>
+                            <tr><td>Methodology & Evaluation</td><td>Structured criteria, data integrity checks, and validation</td><td>~25%</td></tr>
+                            <tr><td>Practical Applications & Gaps</td><td>Industrial deployment, limitations, and future recommendations</td><td>~20%</td></tr>
+                        </tbody>
+                    </table>`,
+                    t3Cap: `Table 3.1. Methodological Parameters and Comparative Criteria`,
+                    t3Html: `<table class="acad-table">
+                        <thead><tr><th>Criterion</th><th>Traditional Approach</th><th>Modern Systematic Approach</th></tr></thead>
+                        <tbody>
+                            <tr><td>Accuracy & Reliability</td><td>Relies on manual estimation and local heuristics</td><td>High precision backed by standardized verification</td></tr>
+                            <tr><td>Execution Speed</td><td>Time-consuming and prone to manual bottlenecks</td><td>Streamlined, repeatable workflow</td></tr>
+                            <tr><td>Generalization & Scalability</td><td>Limited adaptability to unseen conditions</td><td>Consistent performance across diverse scenarios</td></tr>
+                            <tr><td>Documentation & Auditability</td><td>Fragmented records</td><td>Structured citations, tables, and reproducible outputs</td></tr>
+                        </tbody>
+                    </table>`
+                };
             }
-            return `
-            <table class="data-table">
-                <thead><tr><th>معيار المقارنة</th><th>الأساليب التقليدية</th><th>المنهج الحديث (${escHtml(topic)})</th></tr></thead>
-                <tbody>
-                    <tr><td>الدقة والموثوقية</td><td>تعتمد بشكل كبير على التقدير اليدوي</td><td>دقة عالية مدعومة بمعايير التحقق المنهجي</td></tr>
-                    <tr><td>السرعة وكفاءة الجهد</td><td>تستغرق وقتاً وجهداً أكبر</td><td>تنظيم أعلى وتقليل واضح في زمن الإنجاز</td></tr>
-                    <tr><td>المرونة والقابلية للتوسع</td><td>محدودة في مواكبة المتغيرات الجديدة</td><td>مرونة عالية وقابلية للتطوير المستمر</td></tr>
-                    <tr><td>التوثيق والمتابعة</td><td>سجلات متفرقة وصعبة المراجعة</td><td>مخرجات موثقة وقابلة للتدقيق والتكرار</td></tr>
-                </tbody>
-            </table>`;
+            return {
+                t1Cap: `جدول 1.1 — المحاور التحليلية الرئيسية لموضوع ${topic}`,
+                t1Html: `<table class="acad-table">
+                    <thead><tr><th>المحور / المعيار</th><th>الوصف والنطاق العلمي</th><th>النسبة التقريبية (%)</th></tr></thead>
+                    <tbody>
+                        <tr><td>الأسس النظرية والمفاهيم</td><td>التعاريف والمبادئ القياسية في ${escHtml(subject)}</td><td>~30%</td></tr>
+                        <tr><td>الدراسات السابقة والمصادر</td><td>مراجعة الأبحاث المحكّمة والنماذج الموثقة</td><td>~25%</td></tr>
+                        <tr><td>المنهجية ومعايير التقييم</td><td>إجراءات الفحص والتحقق والمقارنة العلمية</td><td>~25%</td></tr>
+                        <tr><td>التطبيقات والتحديات</td><td>التوظيف العملي، المعوقات، والتوصيات المستقبلية</td><td>~20%</td></tr>
+                    </tbody>
+                </table>`,
+                t3Cap: `جدول 3.1. معايير المنهجية والمقارنة التحليلية`,
+                t3Html: `<table class="acad-table">
+                    <thead><tr><th>المعيار</th><th>الأساليب التقليدية</th><th>المنهج العلمي الحديث</th></tr></thead>
+                    <tbody>
+                        <tr><td>الدقة والموثوقية</td><td>يعتمد غالباً على التقدير اليدوي</td><td>دقة عالية مدعومة بالتحقق المنهجي</td></tr>
+                        <tr><td>سرعة التنفيذ</td><td>يتطلب وقتاً وجهداً أكبر</td><td>إنجاز منظم وقابل للتكرار</td></tr>
+                        <tr><td>القابلية للتعميم</td><td>محدود في مواكبة الحالات الجديدة</td><td>أداء مستقر عبر ظروف متعددة</td></tr>
+                        <tr><td>التوثيق العلمي</td><td>سجلات متفرقة</td><td>مراجع موثقة وجداول تحليلية واضحة</td></tr>
+                    </tbody>
+                </table>`
+            };
         }
 
         function buildReportHTML(forWord = false) {
@@ -4684,20 +5197,25 @@
             const repLang = document.getElementById('repLang').value;
             const isEn = repLang === 'en';
             const dir = isEn ? 'ltr' : 'rtl';
-            const textAlignSide = isEn ? 'left' : 'right';
+            const alignSide = isEn ? 'left' : 'right';
 
-            const uni = document.getElementById('repUni').value.trim() || (isEn ? 'University / College' : 'الجامعة / الكلية');
-            const subject = document.getElementById('repSubject').value.trim() || (isEn ? 'Academic Course Report' : 'تقرير مادة دراسية');
-            const student = document.getElementById('repStudent').value.trim() || (isEn ? 'Student Name' : 'اسم الطالب');
-            const stage = document.getElementById('repStage').value.trim();
-            const prof = document.getElementById('repProf').value.trim();
-            const dateStr = document.getElementById('repDate').value.trim() || new Date().getFullYear();
+            const uni = document.getElementById('repUni').value.trim() || (isEn ? 'Iraqi University' : 'الجامعة العراقية');
+            const college = document.getElementById('repCollege').value.trim() || (isEn ? 'College of Engineering' : 'كلية الهندسة');
+            const subject = document.getElementById('repSubject').value.trim() || (isEn ? 'Academic Course' : 'المادة الدراسية');
+            const studentsRaw = document.getElementById('repStudent').value.trim() || (isEn ? 'Student Name' : 'اسم الطالب');
+            const studentLines = studentsRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const profRaw = document.getElementById('repProf').value.trim();
+            const profLines = profRaw ? profRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
+            const dateStr = document.getElementById('repDate').value.trim() || '2026-2027';
             const style = document.getElementById('repStyle').value;
             const includeToc = document.getElementById('repIncludeToc').checked;
+            const includeAck = document.getElementById('repIncludeAck').checked;
             const coverChoice = document.getElementById('repCoverChoice').value;
             const coverOverlay = document.getElementById('repCoverOverlay').checked;
 
+            const ackText = document.getElementById('repAck').value.trim();
             const absText = document.getElementById('repAbstract').value.trim();
+            const abbrText = document.getElementById('repAbbr').value.trim();
             const intro = document.getElementById('repIntro').value.trim();
             const body = document.getElementById('repBody').value.trim();
             const analysis = document.getElementById('repAnalysis').value.trim();
@@ -4705,150 +5223,334 @@
             const conc = document.getElementById('repConc').value.trim();
             const refs = document.getElementById('repRefs').value.trim();
 
-            const palette = style === 'formal'
-                ? { primary: '#111827', accent: '#374151', soft: '#f3f4f6' }
-                : style === 'modern'
-                    ? { primary: '#0f172a', accent: '#d97706', soft: '#fffbeb' }
-                    : { primary: '#1e3a8a', accent: '#b45309', soft: '#eff6ff' };
+            const thBg = style === 'formal' ? '#1f2937' : (style === 'modern' ? '#1e3a8a' : '#475569');
+            const accentCol = style === 'modern' ? '#b45309' : '#111827';
 
-            const formatParas = txt => txt.split(/\r?\n/).filter(l => l.trim()).map(l => {
-                const trimmed = l.trim();
-                if (/^(\d+\.\d+|[أا]ولاً|[ثت]انياً|[ثت]الثاً|[ر]ابعاً)/.test(trimmed)) {
-                    return `<p class="sub-head">${escHtml(trimmed)}</p>`;
-                }
-                if (trimmed.startsWith('- ')) {
-                    return `<p class="bullet-p">• ${escHtml(trimmed.slice(2))}</p>`;
-                }
-                return `<p>${escHtml(trimmed)}</p>`;
-            }).join('');
-
-            const L = isEn ? {
-                coverLabel: 'Academic Report Entitled:',
-                preparedBy: 'Prepared by',
-                stageLabel: 'Stage / Group',
-                supLabel: 'Supervised by',
-                dateLabel: 'Academic Year / Date',
-                tocTitle: 'Table of Contents',
-                sAbs: 'Abstract',
-                sIntro: 'Introduction, Significance & Objectives',
-                sBody: 'Theoretical Framework & Core Concepts',
-                sAnalysis: 'Methodology, Analysis & Comparison',
-                sApps: 'Practical Applications, Challenges & Solutions',
-                sFigs: 'Figures & Illustrations',
-                sConc: 'Findings, Conclusion & Recommendations',
-                sRefs: 'References',
-                figPrefix: 'Figure'
-            } : {
-                coverLabel: 'تقرير علمي بعنوان:',
-                preparedBy: 'إعداد الطالب',
-                stageLabel: 'المرحلة / الشعبة',
-                supLabel: 'بإشراف',
-                dateLabel: 'السنة / التاريخ',
-                tocTitle: 'فهرس المحتويات',
-                sAbs: 'المستخلص (Abstract)',
-                sIntro: 'المقدمة، الأهمية، وأهداف التقرير',
-                sBody: 'الإطار النظري والمفاهيم الأساسية',
-                sAnalysis: 'المنهجية، التحليل، والمقارنة',
-                sApps: 'التطبيقات العملية والتحديات والحلول',
-                sFigs: 'الصور والأشكال التوضيحية',
-                sConc: 'النتائج، الخاتمة، والتوصيات',
-                sRefs: 'المصادر والمراجع العلمية',
-                figPrefix: 'شكل'
+            const parseSubheads = txt => txt.split(/\r?\n/).filter(l => l.trim()).map(l => l.trim());
+            const formatAcademicParas = txt => {
+                return txt.split(/\r?\n/).filter(l => l.trim()).map(l => {
+                    const t = l.trim();
+                    if (/^(Preface|تمهيد|\d+\.\d+(\.\d+)?\s+)/i.test(t)) {
+                        return `<h3 class="sub-heading">${escHtml(t.replace(/:$/, ''))}</h3>`;
+                    }
+                    if (t.startsWith('- ')) {
+                        return `<p class="bullet-item">• ${escHtml(t.slice(2))}</p>`;
+                    }
+                    return `<p class="body-p">${escHtml(t)}</p>`;
+                }).join('');
             };
 
-            const sections = [];
-            let secNum = 1;
-            if (absText) sections.push({ title: L.sAbs, html: formatParas(absText), isAbs: true });
-            sections.push({ title: `${secNum++}. ${L.sIntro}`, html: formatParas(intro) });
-            sections.push({ title: `${secNum++}. ${L.sBody}`, html: formatParas(body) });
+            const extractSubsections = (txt) => {
+                const subs = [];
+                parseSubheads(txt).forEach(line => {
+                    if (/^(Preface|تمهيد|\d+\.\d+(\.\d+)?\s+)/i.test(line)) {
+                        subs.push(line.replace(/:$/, ''));
+                    }
+                });
+                return subs;
+            };
 
-            let analysisHtml = formatParas(analysis);
-            if (includeToc) analysisHtml += buildComparisonTableHtml(topic, isEn, palette);
-            sections.push({ title: `${secNum++}. ${L.sAnalysis}`, html: analysisHtml });
+            const L = isEn ? {
+                byLabel: 'By',
+                supLabel: 'Supervised by',
+                ackTitle: 'Acknowledgment',
+                absTitle: 'Abstract',
+                tocTitle: 'Table of Contents',
+                lofTitle: 'List of Figures',
+                lotTitle: 'List of Tables',
+                abbrTitle: 'Abbreviations list',
+                abbrCol1: 'Abbreviations',
+                abbrCol2: 'meaning',
+                ch1Num: 'Chapter 1', ch1Title: 'Introduction',
+                ch2Num: 'Chapter 2', ch2Title: 'Literature Review',
+                ch3Num: 'Chapter 3', ch3Title: 'Theoretical Background And Methodology',
+                ch4Num: 'Chapter 4', ch4Title: 'Results and Analysis',
+                ch5Num: 'Chapter 5', ch5Title: 'Conclusions and Recommendations',
+                refsTitle: 'References',
+                figWord: 'Figure'
+            } : {
+                byLabel: 'إعداد',
+                supLabel: 'بإشراف',
+                ackTitle: 'الشكر والتقدير (Acknowledgment)',
+                absTitle: 'المستخلص (Abstract)',
+                tocTitle: 'فهرس المحتويات (Table of Contents)',
+                lofTitle: 'قائمة الأشكال (List of Figures)',
+                lotTitle: 'قائمة الجداول (List of Tables)',
+                abbrTitle: 'قائمة الاختصارات (Abbreviations list)',
+                abbrCol1: 'الاختصار',
+                abbrCol2: 'المعنى',
+                ch1Num: 'الفصل الأول', ch1Title: 'المقدمة (Introduction)',
+                ch2Num: 'الفصل الثاني', ch2Title: 'الدراسات السابقة (Literature Review)',
+                ch3Num: 'الفصل الثالث', ch3Title: 'الإطار النظري والمنهجية (Methodology)',
+                ch4Num: 'الفصل الرابع', ch4Title: 'النتائج والمناقشة (Results & Analysis)',
+                ch5Num: 'الفصل الخامس', ch5Title: 'الاستنتاجات والتوصيات (Conclusions)',
+                refsTitle: 'المصادر والمراجع (References)',
+                figWord: 'شكل'
+            };
 
-            sections.push({ title: `${secNum++}. ${L.sApps}`, html: formatParas(apps) });
+            const tablesData = buildAcademicTables(topic, subject, isEn);
 
-            extraReportSections.forEach(es => {
+            // Calculate exact logical page numbers for Table of Contents, List of Figures, List of Tables
+            const ch1Subs = extractSubsections(intro);
+            const ch2Subs = extractSubsections(body);
+            const ch3Subs = extractSubsections(analysis);
+            const ch4Subs = extractSubsections(apps);
+            const ch5Subs = extractSubsections(conc);
+
+            const estimatePages = (txt) => Math.max(1, Math.ceil((txt || '').length / 1900));
+            let curPage = 1;
+            const pCh1 = curPage; curPage += 1 + estimatePages(intro);
+            const pCh2 = curPage; curPage += 1 + estimatePages(body);
+            const pCh3 = curPage; curPage += 1 + estimatePages(analysis);
+            const pCh4 = curPage; curPage += 1 + estimatePages(apps) + (reportFigures.length ? 1 : 0);
+            const pCh5 = curPage; curPage += 1 + estimatePages(conc);
+            const extraPageStarts = extraReportSections.map(es => {
+                const start = curPage;
+                curPage += 1 + estimatePages(es.body);
+                return start;
+            });
+            const pRefs = curPage;
+
+            const tocEntries = [
+                { title: `${L.ch1Num} ${L.ch1Title}`, page: pCh1, subs: ch1Subs.map((s, idx) => ({ title: s, page: pCh1 + 1 + Math.floor(idx * 0.6) })) },
+                { title: `${L.ch2Num} ${L.ch2Title}`, page: pCh2, subs: ch2Subs.map((s, idx) => ({ title: s, page: pCh2 + 1 + Math.floor(idx * 0.6) })) },
+                { title: `${L.ch3Num} ${L.ch3Title}`, page: pCh3, subs: ch3Subs.map((s, idx) => ({ title: s, page: pCh3 + 1 + Math.floor(idx * 0.6) })) },
+                { title: `${L.ch4Num} ${L.ch4Title}`, page: pCh4, subs: ch4Subs.map((s, idx) => ({ title: s, page: pCh4 + 1 + Math.floor(idx * 0.6) })) },
+                { title: `${L.ch5Num} ${L.ch5Title}`, page: pCh5, subs: ch5Subs.map((s, idx) => ({ title: s, page: pCh5 + 1 + Math.floor(idx * 0.6) })) }
+            ];
+            extraReportSections.forEach((es, i) => {
                 if (es.title.trim() || es.body.trim()) {
-                    sections.push({
-                        title: `${secNum++}. ${es.title.trim() || (isEn ? 'Additional Chapter' : 'فصل إضافي')}`,
-                        html: formatParas(es.body.trim())
-                    });
+                    tocEntries.push({ title: es.title.trim() || (isEn ? `Chapter ${6 + i}` : `فصل ${6 + i}`), page: extraPageStarts[i], subs: [] });
                 }
             });
+            tocEntries.push({ title: L.refsTitle, page: pRefs, subs: [] });
 
-            if (reportFigures.length) {
-                const figsHtml = reportFigures.map((f, i) => `
-                    <div class="fig-box">
-                        <img src="${f.dataUrl}" alt="Figure ${i + 1}">
-                        <div class="fig-cap">${escHtml(f.caption || (L.figPrefix + ' (' + (i + 1) + ')'))}</div>
-                    </div>
-                `).join('');
-                sections.push({ title: `${secNum++}. ${L.sFigs}`, html: figsHtml });
-            }
-            sections.push({ title: `${secNum++}. ${L.sConc}`, html: formatParas(conc) });
-            sections.push({ title: `${secNum++}. ${L.sRefs}`, html: formatParas(refs) });
+            // Build Cover Page (matching Page 1 of the thesis template)
+            const studentsHtml = studentLines.map((st, idx) =>
+                `<div class="cover-person">${escHtml(st)}${studentLines.length > 1 ? ` (${idx + 1})` : ''}</div>`
+            ).join('');
+            const profsHtml = profLines.map(pr => `<div class="cover-person">${escHtml(pr)}</div>`).join('');
 
-            const tocHtml = includeToc ? `
-                <div class="toc-page">
-                    <h2 class="sec-title">${escHtml(L.tocTitle)}</h2>
-                    <ul class="toc-list">
-                        ${sections.map(s => `<li><span>${escHtml(s.title)}</span></li>`).join('')}
-                    </ul>
-                </div>
-            ` : '';
-
-            const bodySectionsHtml = sections.map(s => `
-                <div class="rep-sec ${s.isAbs ? 'abs-box' : ''}">
-                    <h2 class="sec-title">${escHtml(s.title)}</h2>
-                    ${s.html}
-                </div>
-            `).join('');
-
-            const metaRows = `
-                <tr><td>${escHtml(L.preparedBy)}</td><td>${escHtml(student)}</td></tr>
-                ${stage ? `<tr><td>${escHtml(L.stageLabel)}</td><td>${escHtml(stage)}</td></tr>` : ''}
-                ${prof ? `<tr><td>${escHtml(L.supLabel)}</td><td>${escHtml(prof)}</td></tr>` : ''}
-                <tr><td>${escHtml(L.dateLabel)}</td><td>${escHtml(dateStr)}</td></tr>
-            `;
+            const leftLogoHtml = reportLogoLeftUrl
+                ? `<img src="${reportLogoLeftUrl}" class="cover-logo" alt="University Logo">`
+                : `<div class="logo-spacer"></div>`;
+            const rightLogoHtml = reportLogoRightUrl
+                ? `<img src="${reportLogoRightUrl}" class="cover-logo" alt="College Logo">`
+                : (coverChoice === 'logo' && reportCoverDataUrl
+                    ? `<img src="${reportCoverDataUrl}" class="cover-logo" alt="Logo">`
+                    : `<div class="logo-spacer"></div>`);
 
             let coverHtml = '';
             if (coverChoice === 'full' && reportCoverDataUrl) {
                 coverHtml = `
-                <div class="custom-cover-page">
+                <div class="cover-page custom-cover">
                     <img src="${reportCoverDataUrl}" class="custom-cover-bg" alt="Cover">
                     ${coverOverlay ? `
                     <div class="custom-cover-overlay">
-                        <div class="cover-title-box" style="margin:20px 0; background:rgba(255,255,255,0.92);">
-                            <div class="cover-label">${escHtml(L.coverLabel)}</div>
-                            <h1 class="cover-title">${escHtml(topic)}</h1>
-                        </div>
-                        <table class="meta-table" style="background:rgba(255,255,255,0.94);">
-                            ${metaRows}
-                        </table>
+                        <h1 class="cover-thesis-title">${escHtml(topic)}</h1>
+                        <div class="cover-by-block"><div class="cover-sublabel">${escHtml(L.byLabel)}</div>${studentsHtml}</div>
+                        ${profsHtml ? `<div class="cover-by-block"><div class="cover-sublabel">${escHtml(L.supLabel)}</div>${profsHtml}</div>` : ''}
                     </div>` : ''}
                 </div>`;
             } else {
-                const logoHtml = (coverChoice === 'logo' && reportCoverDataUrl)
-                    ? `<div style="margin-bottom:14px;"><img src="${reportCoverDataUrl}" alt="Logo" style="max-height:95px; max-width:160px; object-fit:contain;"></div>`
-                    : '';
                 coverHtml = `
                 <div class="cover-page">
-                    <div>
-                        ${logoHtml}
-                        <div class="uni-header">${escHtml(uni)}</div>
-                        <div class="subject-badge">${escHtml(subject)}</div>
+                    <div class="cover-top-row">
+                        <div class="logo-cell">${leftLogoHtml}</div>
+                        <div class="header-text-cell">
+                            <div>${escHtml(college)}</div>
+                            <div>${escHtml(uni)}</div>
+                        </div>
+                        <div class="logo-cell">${rightLogoHtml}</div>
                     </div>
-                    <div class="cover-title-box">
-                        <div class="cover-label">${escHtml(L.coverLabel)}</div>
-                        <h1 class="cover-title">${escHtml(topic)}</h1>
+
+                    <div class="cover-mid">
+                        <h1 class="cover-thesis-title">${escHtml(topic)}</h1>
+
+                        <div class="cover-by-block">
+                            <div class="cover-sublabel">${escHtml(L.byLabel)}</div>
+                            ${studentsHtml}
+                        </div>
+
+                        ${profsHtml ? `
+                        <div class="cover-by-block">
+                            <div class="cover-sublabel">${escHtml(L.supLabel)}</div>
+                            ${profsHtml}
+                        </div>` : ''}
                     </div>
-                    <table class="meta-table">
-                        ${metaRows}
-                    </table>
-                    <div class="cover-footer">${escHtml(dateStr)}</div>
+
+                    <div class="cover-bottom-block">
+                        <div>${escHtml(subject)}</div>
+                        <div>${escHtml(college)}</div>
+                        <div>${escHtml(uni)}</div>
+                        <div>${escHtml(dateStr)}</div>
+                    </div>
                 </div>`;
             }
+
+            // Build Front Matter Pages with Roman Numerals (II, III, IV, V, VI, VII)
+            let romanIdx = 2; // Page 1 is Cover
+            let frontMatterHtml = '';
+
+            if (includeAck && ackText) {
+                const ackLines = ackText.split(/\r?\n/).filter(l => l.trim()).map(l => `<p class="ack-p">${escHtml(l.trim())}</p>`).join('');
+                frontMatterHtml += `
+                <div class="front-page">
+                    <h2 class="centered-heading">${escHtml(L.ackTitle)}</h2>
+                    <div class="ack-body">${ackLines}</div>
+                    <div class="roman-num">${toRoman(romanIdx++)}</div>
+                </div>`;
+            }
+
+            if (absText) {
+                frontMatterHtml += `
+                <div class="front-page">
+                    <h2 class="centered-heading">${escHtml(L.absTitle)}</h2>
+                    <div>${formatAcademicParas(absText)}</div>
+                    <div class="roman-num">${toRoman(romanIdx++)}</div>
+                </div>`;
+            }
+
+            if (includeToc) {
+                const tocRowsHtml = tocEntries.map(ch => `
+                    <div class="toc-row toc-main">
+                        <span class="toc-txt">${escHtml(ch.title)}</span>
+                        <span class="toc-dots"></span>
+                        <span class="toc-pg">${ch.page}</span>
+                    </div>
+                    ${ch.subs.map(sub => `
+                        <div class="toc-row toc-sub">
+                            <span class="toc-txt">${escHtml(sub.title)}</span>
+                            <span class="toc-dots"></span>
+                            <span class="toc-pg">${sub.page}</span>
+                        </div>
+                    `).join('')}
+                `).join('');
+
+                frontMatterHtml += `
+                <div class="front-page">
+                    <h2 class="centered-heading">${escHtml(L.tocTitle)}</h2>
+                    <div class="toc-wrap">${tocRowsHtml}</div>
+                    <div class="roman-num">${toRoman(romanIdx++)}</div>
+                </div>`;
+
+                if (reportFigures.length) {
+                    const lofRows = reportFigures.map((f, i) => `
+                        <div class="toc-row">
+                            <span class="toc-txt"><em>${escHtml(f.caption || (`${L.figWord} 4.${i + 1}`))}</em></span>
+                            <span class="toc-dots"></span>
+                            <span class="toc-pg">${pCh4 + 1}</span>
+                        </div>
+                    `).join('');
+                    frontMatterHtml += `
+                    <div class="front-page">
+                        <h2 class="centered-heading">${escHtml(L.lofTitle)}</h2>
+                        <div class="toc-wrap">${lofRows}</div>
+                        <div class="roman-num">${toRoman(romanIdx++)}</div>
+                    </div>`;
+                }
+
+                const lotRows = `
+                    <div class="toc-row"><span class="toc-txt"><em>${escHtml(tablesData.t1Cap)}</em></span><span class="toc-dots"></span><span class="toc-pg">${pCh1 + 1}</span></div>
+                    <div class="toc-row"><span class="toc-txt"><em>${escHtml(tablesData.t3Cap)}</em></span><span class="toc-dots"></span><span class="toc-pg">${pCh3 + 1}</span></div>
+                `;
+                frontMatterHtml += `
+                <div class="front-page">
+                    <h2 class="centered-heading">${escHtml(L.lotTitle)}</h2>
+                    <div class="toc-wrap">${lotRows}</div>
+                    <div class="roman-num">${toRoman(romanIdx++)}</div>
+                </div>`;
+            }
+
+            if (abbrText) {
+                const abbrRows = abbrText.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+                    const parts = line.split(/\s*\|\s*|\s*:\s*/);
+                    return `<tr><td>${escHtml(parts[0] || '')}</td><td>${escHtml(parts.slice(1).join(' ') || '')}</td></tr>`;
+                }).join('');
+                if (abbrRows) {
+                    frontMatterHtml += `
+                    <div class="front-page">
+                        <h2 class="centered-heading">${escHtml(L.abbrTitle)}</h2>
+                        <table class="abbr-table">
+                            <thead><tr><th>${escHtml(L.abbrCol1)}</th><th>${escHtml(L.abbrCol2)}</th></tr></thead>
+                            <tbody>${abbrRows}</tbody>
+                        </table>
+                        <div class="roman-num">${toRoman(romanIdx++)}</div>
+                    </div>`;
+                }
+            }
+
+            // Build Body Chapters with Dedicated Chapter Divider Pages
+            const makeDivider = (numText, titleText, pageNum) => `
+                <div class="chapter-divider-page">
+                    <div class="chapter-divider-inner">
+                        <div class="ch-num">${escHtml(numText)}</div>
+                        <div class="ch-title">${escHtml(titleText)}</div>
+                    </div>
+                    <div class="arabic-num">${pageNum}</div>
+                </div>`;
+
+            const figsBlockHtml = reportFigures.length ? reportFigures.map((f, i) => `
+                <div class="fig-box">
+                    <img src="${f.dataUrl}" alt="Figure ${i + 1}">
+                    <div class="fig-cap"><em>${escHtml(f.caption || (`${L.figWord} 4.${i + 1}`))}</em></div>
+                </div>
+            `).join('') : '';
+
+            const extraChaptersHtml = extraReportSections.map((es, i) => {
+                if (!es.title.trim() && !es.body.trim()) return '';
+                const chLabel = isEn ? `Chapter ${6 + i}` : `الفصل ${6 + i}`;
+                return makeDivider(chLabel, es.title.trim() || chLabel, extraPageStarts[i]) +
+                    `<div class="chapter-body">${formatAcademicParas(es.body.trim())}</div>`;
+            }).join('');
+
+            const refsHtmlLines = refs.split(/\r?\n/).filter(l => l.trim()).map(l => {
+                const safeLine = escHtml(l.trim()).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" class="ref-link">$1</a>');
+                return `<p class="ref-entry">${safeLine}</p>`;
+            }).join('');
+
+            const bodyHtml = `
+                ${makeDivider(L.ch1Num, L.ch1Title, pCh1)}
+                <div class="chapter-body">
+                    ${formatAcademicParas(intro)}
+                    <div class="table-wrap">
+                        <div class="table-cap"><em>${escHtml(tablesData.t1Cap)}</em></div>
+                        ${tablesData.t1Html}
+                    </div>
+                </div>
+
+                ${makeDivider(L.ch2Num, L.ch2Title, pCh2)}
+                <div class="chapter-body">
+                    ${formatAcademicParas(body)}
+                </div>
+
+                ${makeDivider(L.ch3Num, L.ch3Title, pCh3)}
+                <div class="chapter-body">
+                    ${formatAcademicParas(analysis)}
+                    <div class="table-wrap">
+                        <div class="table-cap"><em>${escHtml(tablesData.t3Cap)}</em></div>
+                        ${tablesData.t3Html}
+                    </div>
+                </div>
+
+                ${makeDivider(L.ch4Num, L.ch4Title, pCh4)}
+                <div class="chapter-body">
+                    ${formatAcademicParas(apps)}
+                    ${figsBlockHtml}
+                </div>
+
+                ${makeDivider(L.ch5Num, L.ch5Title, pCh5)}
+                <div class="chapter-body">
+                    ${formatAcademicParas(conc)}
+                </div>
+
+                ${extraChaptersHtml}
+
+                <div class="refs-page">
+                    <h2 class="centered-heading">${escHtml(L.refsTitle)}</h2>
+                    ${refsHtmlLines}
+                </div>
+            `;
 
             const wordAttrs = forWord
                 ? `xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"`
@@ -4860,57 +5562,126 @@
 <meta charset="UTF-8">
 <title>${escHtml(topic)}</title>
 <style>
-    @page { size: A4; margin: 18mm; }
-    body, h1, h2, p, td, th, li, div, span { font-family: 'Times New Roman', Times, serif; }
-    body { color: #1f2937; line-height: 1.85; direction: ${dir}; margin: 0; padding: 0; }
+    @page { size: A4; margin: 22mm 22mm 22mm 25mm; }
+    body, h1, h2, h3, p, td, th, li, div, span, a { font-family: 'Times New Roman', Times, serif; color: #000000; }
+    body { line-height: 1.65; direction: ${dir}; margin: 0; padding: 0; background: #ffffff; }
+
+    /* Cover Page matching Academic Thesis Template */
     .cover-page {
-        border: 3px double ${palette.primary};
-        padding: 40px 35px;
+        padding: 15px 10px;
         text-align: center;
         ${forWord ? '' : 'min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between;'}
         page-break-after: always;
         box-sizing: border-box;
     }
-    .custom-cover-page {
+    .cover-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+    }
+    .logo-cell { width: 88px; text-align: center; }
+    .cover-logo { max-width: 82px; max-height: 82px; object-fit: contain; }
+    .logo-spacer { width: 82px; height: 1px; }
+    .header-text-cell { flex: 1; text-align: center; font-size: 14.5px; line-height: 1.45; }
+    .cover-mid { margin: 36px 0; }
+    .cover-thesis-title {
+        font-size: 20px;
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.55;
+        margin: 0 auto 48px;
+        max-width: 90%;
+    }
+    .cover-by-block { margin: 28px 0; font-style: italic; font-size: 16.5px; line-height: 1.65; }
+    .cover-sublabel { margin-bottom: 6px; font-style: italic; }
+    .cover-person { font-style: italic; }
+    .cover-bottom-block { font-style: italic; font-size: 15.5px; line-height: 1.55; margin-top: 24px; }
+
+    .custom-cover { position: relative; }
+    .custom-cover-bg { width: 100%; max-height: 252mm; object-fit: contain; display: block; margin: 0 auto; }
+    .custom-cover-overlay { ${forWord ? 'margin-top:16px;' : 'position:absolute; left:8%; right:8%; top:32%; background:rgba(255,255,255,0.92); padding:20px;'} }
+
+    /* Front Matter Pages */
+    .front-page {
         position: relative;
-        text-align: center;
         page-break-after: always;
-        ${forWord ? '' : 'min-height: 250mm;'}
+        ${forWord ? '' : 'min-height: 240mm; padding-bottom: 35px; box-sizing: border-box;'}
     }
-    .custom-cover-bg { width: 100%; max-height: 255mm; object-fit: contain; display: block; margin: 0 auto; }
-    .custom-cover-overlay {
-        ${forWord ? 'margin-top: 16px;' : 'position: absolute; left: 8%; right: 8%; top: 34%;'}
+    .centered-heading {
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 10px 0 24px;
+        color: ${accentCol};
     }
-    .uni-header { font-size: 21px; font-weight: 800; color: ${palette.primary}; border-bottom: 2px solid ${palette.accent}; padding-bottom: 14px; }
-    .subject-badge { display: inline-block; margin-top: 18px; padding: 6px 20px; background: ${palette.soft}; border: 1px solid ${palette.accent}; color: ${palette.primary}; border-radius: 999px; font-weight: 700; font-size: 16px; }
-    .cover-title-box { margin: 40px 0; padding: 26px 20px; background: ${palette.soft}; border-right: 5px solid ${isEn ? palette.accent : palette.primary}; border-left: 5px solid ${isEn ? palette.primary : palette.accent}; }
-    .cover-label { font-size: 15px; color: #6b7280; margin-bottom: 8px; }
-    .cover-title { font-size: 26px; font-weight: 900; color: ${palette.primary}; margin: 0; line-height: 1.4; }
-    .meta-table { width: 86%; margin: 0 auto; border-collapse: collapse; text-align: ${textAlignSide}; font-size: 16px; }
-    .meta-table td { padding: 10px 14px; border: 1px solid #d1d5db; }
-    .meta-table td:first-child { font-weight: 700; background: ${palette.soft}; color: ${palette.primary}; width: 38%; }
-    .cover-footer { font-size: 16px; font-weight: 700; color: ${palette.primary}; margin-top: 28px; }
-    .toc-page { page-break-after: always; padding-top: 10px; }
-    .toc-list { list-style: none; padding: 0; margin: 20px 0; }
-    .toc-list li { padding: 10px 14px; border-bottom: 1px dashed #d1d5db; font-size: 16px; font-weight: 600; color: #111827; }
-    .sec-title { font-size: 20px; font-weight: 800; color: ${palette.primary}; border-bottom: 2px solid ${palette.accent}; padding-bottom: 6px; margin: 24px 0 12px; page-break-after: avoid; }
-    .rep-sec p { font-size: 16px; text-align: justify; margin: 0 0 11px; }
-    .rep-sec p.sub-head { font-weight: 800; color: ${palette.primary}; margin-top: 14px; margin-bottom: 6px; font-size: 16.5px; }
-    .rep-sec p.bullet-p { padding-${textAlignSide}: 18px; }
-    .abs-box { background: ${palette.soft}; padding: 14px 18px; border-${textAlignSide}: 4px solid ${palette.primary}; border-radius: 6px; margin-bottom: 18px; }
-    .data-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; text-align: ${textAlignSide}; page-break-inside: avoid; }
-    .data-table th { background: ${palette.primary}; color: #ffffff; padding: 10px 12px; border: 1px solid ${palette.primary}; }
-    .data-table td { padding: 9px 12px; border: 1px solid #d1d5db; }
-    .data-table tr:nth-child(even) td { background: ${palette.soft}; }
+    .ack-body { text-align: center; font-size: 15.5px; line-height: 1.9; }
+    .ack-p { margin: 0 0 12px; }
+
+    .roman-num, .arabic-num {
+        ${forWord ? 'margin-top: 30px;' : 'position: absolute; bottom: 0;'}
+        ${alignSide}: 0;
+        font-size: 14px;
+    }
+
+    /* Dotted TOC, List of Figures, List of Tables */
+    .toc-wrap { width: 100%; }
+    .toc-row {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        margin-bottom: 7px;
+        font-size: 14.5px;
+    }
+    .toc-main { font-weight: 400; margin-top: 6px; }
+    .toc-sub { padding-${alignSide}: 24px; font-weight: 700; }
+    .toc-txt { flex-shrink: 0; max-width: 86%; }
+    .toc-dots { flex: 1; border-bottom: 1.5px dotted #111827; margin: 0 4px; min-width: 16px; }
+    .toc-pg { flex-shrink: 0; font-weight: 400; }
+
+    /* Abbreviations Table */
+    .abbr-table { width: 82%; margin: 10px auto; border-collapse: collapse; font-size: 14.5px; text-align: center; }
+    .abbr-table th, .abbr-table td { border: 1px solid #000000; padding: 6px 12px; }
+    .abbr-table th { font-weight: 700; }
+
+    /* Chapter Divider Page */
+    .chapter-divider-page {
+        position: relative;
+        page-break-after: always;
+        ${forWord ? 'padding: 120px 20px; text-align: center;' : 'min-height: 240mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;'}
+    }
+    .ch-num { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+    .ch-title { font-size: 28px; font-weight: 700; line-height: 1.35; }
+
+    /* Chapter Content */
+    .chapter-body { page-break-after: always; }
+    .sub-heading { font-size: 16px; font-weight: 700; margin: 18px 0 8px; page-break-after: avoid; }
+    .body-p { font-size: 15px; text-align: justify; margin: 0 0 11px; line-height: 1.65; }
+    .bullet-item { font-size: 15px; text-align: justify; margin: 0 0 8px; padding-${alignSide}: 20px; }
+
+    /* Academic Tables (Dark Slate Header + Italic Caption Above) */
+    .table-wrap { margin: 18px 0; page-break-inside: avoid; }
+    .table-cap { text-align: center; font-size: 13.5px; color: #374151; margin-bottom: 6px; }
+    .acad-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: ${alignSide}; }
+    .acad-table th { background: ${thBg}; color: #ffffff; font-weight: 700; padding: 7px 10px; border: 1px solid #334155; }
+    .acad-table td { padding: 7px 10px; border: 1px solid #475569; }
+
+    /* Figures (Italic Caption Below) */
     .fig-box { text-align: center; margin: 18px 0; page-break-inside: avoid; }
-    .fig-box img { max-width: 85%; max-height: 360px; border: 1px solid #d1d5db; border-radius: 6px; padding: 4px; }
-    .fig-cap { font-size: 14px; font-weight: 700; color: #4b5563; margin-top: 6px; }
+    .fig-box img { max-width: 88%; max-height: 360px; display: block; margin: 0 auto; }
+    .fig-cap { font-size: 13.5px; color: #374151; margin-top: 6px; }
+
+    /* References */
+    .refs-page { padding-top: 4px; }
+    .ref-entry { font-size: 14.5px; text-align: justify; margin: 0 0 12px; line-height: 1.55; }
+    .ref-link { color: #1d4ed8; text-decoration: underline; word-break: break-all; }
 </style>
 </head>
 <body>
     ${coverHtml}
-    ${tocHtml}
-    ${bodySectionsHtml}
+    ${frontMatterHtml}
+    ${bodyHtml}
 </body>
 </html>`;
         }
