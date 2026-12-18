@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>علي جبار - أدوات رقمية احترافية</title>
-    <meta name="description" content="منصة علي جبار: 17 أداة رقمية احترافية مجانية — منشئ التقارير الجامعية، مولد QR، ضغط الصور، وتحويل PDF بسرعة وسهولة.">
+    <meta name="description" content="منصة علي جبار: 22 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
     <meta name="theme-color" content="#f0c419">
     <meta property="og:type" content="website">
     <meta property="og:title" content="علي جبار - أدوات رقمية احترافية">
     <meta property="og:description" content="منصة أدوات مجانية: إنشاء تقارير جامعية، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="علي جبار - أدوات رقمية احترافية">
-    <meta name="twitter:description" content="17 أداة رقمية احترافية مجانية تعمل مباشرة في المتصفح.">
+    <meta name="twitter:description" content="22 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <style>
@@ -1310,6 +1310,398 @@
             }
         }
 
+        /* Draw & Learn Studio */
+        .dl-canvas-stage {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .dl-canvas-stage canvas {
+            max-width: 100%;
+            max-height: 380px;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+            touch-action: none;
+            display: inline-block;
+        }
+
+        .dl-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .dl-stage-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .dl-stage-pill {
+            padding: 8px 6px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .dl-stage-pill.active {
+            border-color: var(--gold);
+            background: rgba(240, 196, 25, 0.14);
+        }
+
+        .dl-sheets-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .dl-sheet-card {
+            background: var(--bg-dark);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: right;
+            transition: var(--transition);
+        }
+
+        .dl-sheet-card.uploaded {
+            border-style: solid;
+            border-color: var(--gold);
+            background: rgba(240, 196, 25, 0.05);
+        }
+
+        .dl-sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .dl-sheet-badge {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .dl-sheet-card.uploaded .dl-sheet-badge {
+            background: rgba(74, 222, 128, 0.18);
+            color: #4ade80;
+        }
+
+        .dl-sheet-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .dl-sheet-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            display: none;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .dl-align-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+
+        .dl-align-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 680px) {
+            .dl-sheets-grid { grid-template-columns: 1fr; }
+        }
+            color: var(--gold);
+        }
+
+        .dl-stages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .dl-stage-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dl-stage-card img {
+            width: 100%;
+            max-height: 185px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 6px;
+        }
+
+        .dl-compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .dl-compare-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .dl-compare-box img {
+            width: 100%;
+            max-height: 240px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .dl-slider-box {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto 12px;
+            max-width: 100%;
+            user-select: none;
+        }
+
+        .dl-slider-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
+        }
+
+        .dl-slider-top {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .dl-slider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(0,0,0,0.6);
+            pointer-events: none;
+        }
+
+        .dl-video-preview {
+            display: none;
+            background: var(--bg-dark);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .dl-video-preview video {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .dl-progress-bar {
+            height: 8px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .dl-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), #4ade80);
+            transition: width 0.1s linear;
+        }
+
+        @media (max-width: 768px) {
+            .dl-stage-pills,
+            .dl-stages-grid,
+            .dl-compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 3D CAD Viewer & Engineering Tools */
+        .cad-layout {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cad-viewport {
+            position: relative;
+            background: radial-gradient(circle at center, #1a1f2e 0%, #090b10 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 330px;
+        }
+
+        .cad-viewport canvas {
+            width: 100%;
+            height: 340px;
+            display: block;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .cad-viewport canvas:active {
+            cursor: grabbing;
+        }
+
+        .cad-hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            font-size: 0.78rem;
+            color: var(--gold);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+        }
+
+        .cad-tree {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            max-height: 342px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cad-part-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 7px 9px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cad-part-row.selected {
+            border-color: var(--gold);
+            background: rgba(240, 196, 25, 0.12);
+        }
+
+        .cad-part-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .parts-catalog-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+
+        .part-catalog-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: start;
+            font-family: inherit;
+            color: var(--text-main);
+        }
+
+        .part-catalog-card:hover,
+        .part-catalog-card.active {
+            border-color: var(--gold);
+            background: rgba(240, 196, 25, 0.1);
+        }
+
+        .part-catalog-card small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.76rem;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .cad-layout,
+            .parts-catalog-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .setting-row {
             display: flex;
             justify-content: space-between;
@@ -1689,7 +2081,7 @@
                         <div class="icon">🏠</div>
                         <span data-i18n="catAll">الرئيسية</span>
                     </div>
-                    <small class="category-count" id="count-all">17</small>
+                    <small class="category-count" id="count-all">22</small>
                 </button>
                 <button type="button" class="category-item" data-cat="favorites" onclick="filterCategory('favorites', this)">
                     <div class="category-left">
@@ -1698,19 +2090,26 @@
                     </div>
                     <small class="category-count" id="count-fav">0</small>
                 </button>
-                <button type="button" class="category-item" data-cat="tools" onclick="filterCategory('tools', this)">
+                <button type="button" class="category-item" data-cat="cad" onclick="filterCategory('cad', this)">
                     <div class="category-left">
-                        <div class="icon">🔧</div>
-                        <span data-i18n="catTools">النصوص والأدوات</span>
+                        <div class="icon">⚙️</div>
+                        <span data-i18n="catCad">الهندسة و 3D</span>
                     </div>
-                    <small class="category-count" id="count-tools">9</small>
+                    <small class="category-count" id="count-cad">3</small>
+                </button>
+                <button type="button" class="category-item" data-cat="pdf" onclick="filterCategory('pdf', this)">
+                    <div class="category-left">
+                        <div class="icon">📄</div>
+                        <span data-i18n="catPdf">المستندات و PDF</span>
+                    </div>
+                    <small class="category-count" id="count-pdf">4</small>
                 </button>
                 <button type="button" class="category-item" data-cat="design" onclick="filterCategory('design', this)">
                     <div class="category-left">
                         <div class="icon">🎨</div>
                         <span data-i18n="catDesign">التصميم</span>
                     </div>
-                    <small class="category-count" id="count-design">1</small>
+                    <small class="category-count" id="count-design">2</small>
                 </button>
                 <button type="button" class="category-item" data-cat="images" onclick="filterCategory('images', this)">
                     <div class="category-left">
@@ -1719,19 +2118,19 @@
                     </div>
                     <small class="category-count" id="count-images">1</small>
                 </button>
-                <button type="button" class="category-item" data-cat="pdf" onclick="filterCategory('pdf', this)">
-                    <div class="category-left">
-                        <div class="icon">📄</div>
-                        <span data-i18n="catPdf">PDF</span>
-                    </div>
-                    <small class="category-count" id="count-pdf">3</small>
-                </button>
                 <button type="button" class="category-item" data-cat="developers" onclick="filterCategory('developers', this)">
                     <div class="category-left">
                         <div class="icon">💻</div>
                         <span data-i18n="catDev">المطورين</span>
                     </div>
                     <small class="category-count" id="count-developers">3</small>
+                </button>
+                <button type="button" class="category-item" data-cat="tools" onclick="filterCategory('tools', this)">
+                    <div class="category-left">
+                        <div class="icon">🔧</div>
+                        <span data-i18n="catTools">النصوص والأدوات</span>
+                    </div>
+                    <small class="category-count" id="count-tools">9</small>
                 </button>
             </div>
         </aside>
@@ -1751,10 +2150,210 @@
                     <h2 id="toolsHeading" data-i18n="toolsHeading">أدوات علي جبار</h2>
                     <p id="toolsSubheading" data-i18n="toolsSubheading">مجموعة من الأدوات الرقمية المتطورة التي تعمل محلياً بالكامل</p>
                 </div>
-                <div class="tools-count-badge" id="visibleToolsBadge">17 أداة</div>
+                <div class="tools-count-badge" id="visibleToolsBadge">22 أداة</div>
             </div>
 
             <div class="tools-grid" id="toolsGrid">
+                <!-- ===== 1. Engineering & 3D Tools ===== -->
+                <!-- Card 19: 3D & Exploded CAD Viewer -->
+                <div class="tool-card" data-cat="cad" data-modal="modal19" data-hash="cad-viewer" onclick="openModal('modal19')">
+                    <div class="card-header">
+                        <div class="tool-icon">🧊</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal19" onclick="toggleFav(event, 'modal19')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t19Title">عارض CAD و 3D المتفكك</h3>
+                    <p data-i18n="t19Desc">اعرض نماذج STL/OBJ/PLY/3MF وSTEP/IGES، فكّك الأجزاء (Exploded View)، اعرض شجرة القطع وقس المسافات.</p>
+                </div>
+
+                <!-- Card 20: STEP Parts Catalog & Parametric Generator -->
+                <div class="tool-card" data-cat="cad" data-modal="modal20" data-hash="step-parts" onclick="openModal('modal20')">
+                    <div class="card-header">
+                        <div class="tool-icon">🔩</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal20" onclick="toggleFav(event, 'modal20')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t20Title">مكتبة ومولد قطع STEP القياسية</h3>
+                    <p data-i18n="t20Desc">تصفح القطع الهندسية (براغي DIN/ISO، رولمانات، بروفايلات، مراوح) وصدّر ملفات STEP و STL بارامترية فوراً.</p>
+                </div>
+
+                <!-- Card 21: 3D Model Inspector & Converter -->
+                <div class="tool-card" data-cat="cad" data-modal="modal21" data-hash="models-3d" onclick="openModal('modal21')">
+                    <div class="card-header">
+                        <div class="tool-icon">📐</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal21" onclick="toggleFav(event, 'modal21')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t21Title">فاحص ومحوّل صيغ 3D</h3>
+                    <p data-i18n="t21Desc">افحص أبعاد ومثلثات وحجم ملفات STL و OBJ و PLY و 3MF وحوّل بينها مباشرة داخل المتصفح.</p>
+                </div>
+
+                <!-- ===== 2. Documents & PDF Tools ===== -->
+                <!-- Card 22: Universal Document Converter -->
+                <div class="tool-card" data-cat="pdf" data-modal="modal22" data-hash="doc-converter" onclick="openModal('modal22')">
+                    <div class="card-header">
+                        <div class="tool-icon">🔄</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal22" onclick="toggleFav(event, 'modal22')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t22Title">محوّل المستندات الشامل</h3>
+                    <p data-i18n="t22Desc">اقرأ وحوّل ملفات DOCX و HTML و Markdown و CSV و TXT إلى Word و PDF و HTML محلياً بدون سيرفر.</p>
+                </div>
+
+                <!-- Card 10: PDF Creator -->
+                <div class="tool-card" data-cat="pdf" data-modal="modal10" data-hash="pdf" onclick="openModal('modal10')">
+                    <div class="card-header">
+                        <div class="tool-icon">📄</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal10" onclick="toggleFav(event, 'modal10')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t10Title">منشئ PDF من النص</h3>
+                    <p data-i18n="t10Desc">اكتب أو الصق نصاً مع عنوان مرتب وصدّره فوراً كملف PDF للطباعة والحفظ بدون سيرفر.</p>
+                </div>
+
+                <!-- Card 12: Images to PDF -->
+                <div class="tool-card" data-cat="pdf" data-modal="modal12" data-hash="img2pdf" onclick="openModal('modal12')">
+                    <div class="card-header">
+                        <div class="tool-icon">📑</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal12" onclick="toggleFav(event, 'modal12')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t12Title">تحويل الصور إلى PDF</h3>
+                    <p data-i18n="t12Desc">ادمج عدة صور في ملف PDF واحد مرتب مع التحكم بالترتيب واتجاه الصفحة بدون إنترنت.</p>
+                </div>
+
+                <!-- Card 17: University Report Builder -->
+                <div class="tool-card" data-cat="pdf" data-modal="modal17" data-hash="report" onclick="openModal('modal17')">
+                    <div class="card-header">
+                        <div class="tool-icon">🎓</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal17" onclick="toggleFav(event, 'modal17')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t17Title">منشئ التقارير الجامعية (قريباً)</h3>
+                    <p data-i18n="t17Desc">هذه الأداة قيد التطوير حالياً — قريباً سيكتمل إطلاقها بشكل احترافي متكامل.</p>
+                </div>
+
+                <!-- ===== 3. Design & Image Tools ===== -->
+                <!-- Card 18: Draw & Learn Studio -->
+                <div class="tool-card" data-cat="design" data-modal="modal18" data-hash="draw-learn" onclick="openModal('modal18')">
+                    <div class="card-header">
+                        <div class="tool-icon">🖌️</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal18" onclick="toggleFav(event, 'modal18')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t18Title">ارسم وتعلّم — تصدير فيديو وصور</h3>
+                    <p data-i18n="t18Desc">ارفع أي صورة أو رسمة لإعادة رسمها خطوة بخطوة مع تصدير فيديو MP4، صور PNG/JPG، مقارنة، وPDF.</p>
+                </div>
+
+                <!-- Card 9: Image Studio -->
+                <div class="tool-card" data-cat="images" data-modal="modal9" data-hash="image" onclick="openModal('modal9')">
+                    <div class="card-header">
+                        <div class="tool-icon">🖼️</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal9" onclick="toggleFav(event, 'modal9')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t9Title">استوديو ضغط وتعديل الصور</h3>
+                    <p data-i18n="t9Desc">ضغط الصور، تدويرها، إضافة علامة مائية، وتحويل صيغتها (PNG / JPG / WEBP) محلياً.</p>
+                </div>
+
+                <!-- Card 8: Color & Gradient -->
+                <div class="tool-card" data-cat="design" data-modal="modal8" data-hash="colors" onclick="openModal('modal8')">
+                    <div class="card-header">
+                        <div class="tool-icon">🎨</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal8" onclick="toggleFav(event, 'modal8')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t8Title">منتقي الألوان والتدرجات</h3>
+                    <p data-i18n="t8Desc">تحويل الألوان بين HEX و RGB و HSL وإنشاء تدرجات CSS جاهزة للنسخ.</p>
+                </div>
+
+                <!-- ===== 4. Developer Tools ===== -->
+                <!-- Card 4: QR Generator -->
+                <div class="tool-card" data-cat="developers" data-modal="modal4" data-hash="qr" onclick="openModal('modal4')">
+                    <div class="card-header">
+                        <div class="tool-icon">📱</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal4" onclick="toggleFav(event, 'modal4')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t4Title">مولد رمز QR المتكامل</h3>
+                    <p data-i18n="t4Desc">أنشئ رموز QR حقيقية للروابط وشبكات Wi-Fi وجهات الاتصال (vCard) بصيغة SVG أو PNG.</p>
+                </div>
+
+                <!-- Card 11: JSON & Base64 -->
+                <div class="tool-card" data-cat="developers" data-modal="modal11" data-hash="json" onclick="openModal('modal11')">
+                    <div class="card-header">
+                        <div class="tool-icon">💻</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal11" onclick="toggleFav(event, 'modal11')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t11Title">منسق JSON و Base64</h3>
+                    <p data-i18n="t11Desc">تنسيق وفحص أكواد JSON وتشفير أو فك تشفير نصوص Base64 بدعم كامل للعربية.</p>
+                </div>
+
+                <!-- Card 15: Text Diff -->
+                <div class="tool-card" data-cat="developers" data-modal="modal15" data-hash="diff" onclick="openModal('modal15')">
+                    <div class="card-header">
+                        <div class="tool-icon">🔍</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal15" onclick="toggleFav(event, 'modal15')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t15Title">مقارن النصوص والأكواد</h3>
+                    <p data-i18n="t15Desc">قارن بين نصين أو ملفين برمجيين واكتشف الأسطر المضافة والمحذوفة بالألوان.</p>
+                </div>
+
+                <!-- ===== 5. Text & Productivity Tools ===== -->
+                <!-- Card 7: Word Counter -->
+                <div class="tool-card" data-cat="tools" data-modal="modal7" data-hash="wordcount" onclick="openModal('modal7')">
+                    <div class="card-header">
+                        <div class="tool-icon">📊</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal7" onclick="toggleFav(event, 'modal7')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t7Title">عداد الكلمات والأحرف</h3>
+                    <p data-i18n="t7Desc">احسب عدد الكلمات والأحرف والأسطر والجمل ووقت القراءة المقدر بشكل فوري.</p>
+                </div>
+
+                <!-- Card 13: Arabic Cleaner & Extractor -->
+                <div class="tool-card" data-cat="tools" data-modal="modal13" data-hash="cleaner" onclick="openModal('modal13')">
+                    <div class="card-header">
+                        <div class="tool-icon">🧹</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal13" onclick="toggleFav(event, 'modal13')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t13Title">منظّف النصوص واستخراج البيانات</h3>
+                    <p data-i18n="t13Desc">إزالة التشكيل، حذف التكرارات، توحيد الحروف، أو استخراج الروابط والإيميلات والأرقام فوراً.</p>
+                </div>
+
                 <!-- Card 1 -->
                 <div class="tool-card" data-cat="tools" data-modal="modal1" data-hash="reverse" onclick="openModal('modal1')">
                     <div class="card-header">
@@ -1794,19 +2393,6 @@
                     <p data-i18n="t3Desc">تحويل النصوص إلى أنماط Unicode مميزة وفريدة من نوعها (إنجليزي وعربي).</p>
                 </div>
 
-                <!-- Card 4 -->
-                <div class="tool-card" data-cat="developers" data-modal="modal4" data-hash="qr" onclick="openModal('modal4')">
-                    <div class="card-header">
-                        <div class="tool-icon">📱</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal4" onclick="toggleFav(event, 'modal4')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t4Title">مولد رمز QR المتكامل</h3>
-                    <p data-i18n="t4Desc">أنشئ رموز QR حقيقية للروابط وشبكات Wi-Fi وجهات الاتصال (vCard) بصيغة SVG أو PNG.</p>
-                </div>
-
                 <!-- Card 5 -->
                 <div class="tool-card" data-cat="tools" data-modal="modal5" data-hash="separators" onclick="openModal('modal5')">
                     <div class="card-header">
@@ -1833,97 +2419,6 @@
                     <p data-i18n="t6Desc">تحويل النصوص الإنجليزية إلى أنماط Small Caps باستخدام Unicode بسهولة وسرعة.</p>
                 </div>
 
-                <!-- Card 7 -->
-                <div class="tool-card" data-cat="tools" data-modal="modal7" data-hash="wordcount" onclick="openModal('modal7')">
-                    <div class="card-header">
-                        <div class="tool-icon">📊</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal7" onclick="toggleFav(event, 'modal7')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t7Title">عداد الكلمات والأحرف</h3>
-                    <p data-i18n="t7Desc">احسب عدد الكلمات والأحرف والأسطر والجمل ووقت القراءة المقدر بشكل فوري.</p>
-                </div>
-
-                <!-- Card 8 -->
-                <div class="tool-card" data-cat="design" data-modal="modal8" data-hash="colors" onclick="openModal('modal8')">
-                    <div class="card-header">
-                        <div class="tool-icon">🎨</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal8" onclick="toggleFav(event, 'modal8')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t8Title">منتقي الألوان والتدرجات</h3>
-                    <p data-i18n="t8Desc">تحويل الألوان بين HEX و RGB و HSL وإنشاء تدرجات CSS جاهزة للنسخ.</p>
-                </div>
-
-                <!-- Card 9 -->
-                <div class="tool-card" data-cat="images" data-modal="modal9" data-hash="image" onclick="openModal('modal9')">
-                    <div class="card-header">
-                        <div class="tool-icon">🖼️</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal9" onclick="toggleFav(event, 'modal9')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t9Title">استوديو ضغط وتعديل الصور</h3>
-                    <p data-i18n="t9Desc">ضغط الصور، تدويرها، إضافة علامة مائية، وتحويل صيغتها (PNG / JPG / WEBP) محلياً.</p>
-                </div>
-
-                <!-- Card 10 -->
-                <div class="tool-card" data-cat="pdf" data-modal="modal10" data-hash="pdf" onclick="openModal('modal10')">
-                    <div class="card-header">
-                        <div class="tool-icon">📄</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal10" onclick="toggleFav(event, 'modal10')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t10Title">منشئ PDF من النص</h3>
-                    <p data-i18n="t10Desc">اكتب أو الصق نصاً مع عنوان مرتب وصدّره فوراً كملف PDF للطباعة والحفظ بدون سيرفر.</p>
-                </div>
-
-                <!-- Card 11 -->
-                <div class="tool-card" data-cat="developers" data-modal="modal11" data-hash="json" onclick="openModal('modal11')">
-                    <div class="card-header">
-                        <div class="tool-icon">💻</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal11" onclick="toggleFav(event, 'modal11')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t11Title">منسق JSON و Base64</h3>
-                    <p data-i18n="t11Desc">تنسيق وفحص أكواد JSON وتشفير أو فك تشفير نصوص Base64 بدعم كامل للعربية.</p>
-                </div>
-
-                <!-- Card 12: Images to PDF -->
-                <div class="tool-card" data-cat="pdf" data-modal="modal12" data-hash="img2pdf" onclick="openModal('modal12')">
-                    <div class="card-header">
-                        <div class="tool-icon">📑</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal12" onclick="toggleFav(event, 'modal12')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t12Title">تحويل الصور إلى PDF</h3>
-                    <p data-i18n="t12Desc">ادمج عدة صور في ملف PDF واحد مرتب مع التحكم بالترتيب واتجاه الصفحة بدون إنترنت.</p>
-                </div>
-
-                <!-- Card 13: Arabic Cleaner & Extractor -->
-                <div class="tool-card" data-cat="tools" data-modal="modal13" data-hash="cleaner" onclick="openModal('modal13')">
-                    <div class="card-header">
-                        <div class="tool-icon">🧹</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal13" onclick="toggleFav(event, 'modal13')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t13Title">منظّف النصوص واستخراج البيانات</h3>
-                    <p data-i18n="t13Desc">إزالة التشكيل، حذف التكرارات، توحيد الحروف، أو استخراج الروابط والإيميلات والأرقام فوراً.</p>
-                </div>
-
                 <!-- Card 14: Password Generator -->
                 <div class="tool-card" data-cat="tools" data-modal="modal14" data-hash="password" onclick="openModal('modal14')">
                     <div class="card-header">
@@ -1937,19 +2432,6 @@
                     <p data-i18n="t14Desc">توليد كلمات سر عشوائية آمنة تشفيرياً مع مقياس فوري لقوة كلمة المرور.</p>
                 </div>
 
-                <!-- Card 15: Text Diff -->
-                <div class="tool-card" data-cat="developers" data-modal="modal15" data-hash="diff" onclick="openModal('modal15')">
-                    <div class="card-header">
-                        <div class="tool-icon">🔍</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal15" onclick="toggleFav(event, 'modal15')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t15Title">مقارن النصوص والأكواد</h3>
-                    <p data-i18n="t15Desc">قارن بين نصين أو ملفين برمجيين واكتشف الأسطر المضافة والمحذوفة بالألوان.</p>
-                </div>
-
                 <!-- Card 16: Hijri <-> Gregorian Date Converter -->
                 <div class="tool-card" data-cat="tools" data-modal="modal16" data-hash="date" onclick="openModal('modal16')">
                     <div class="card-header">
@@ -1961,19 +2443,6 @@
                     </div>
                     <h3 data-i18n="t16Title">محول التاريخ (ميلادي ↔ هجري)</h3>
                     <p data-i18n="t16Desc">تحويل دقيق بين التاريخ الميلادي والهجري (أم القرى) مع عرض اليوم بالاسم محلياً.</p>
-                </div>
-
-                <!-- Card 17: University Report Builder -->
-                <div class="tool-card" data-cat="pdf" data-modal="modal17" data-hash="report" onclick="openModal('modal17')">
-                    <div class="card-header">
-                        <div class="tool-icon">🎓</div>
-                        <div class="card-actions-right">
-                            <button type="button" class="fav-btn" data-fav="modal17" onclick="toggleFav(event, 'modal17')" title="مفضلة">☆</button>
-                            <div class="tool-arrow">←</div>
-                        </div>
-                    </div>
-                    <h3 data-i18n="t17Title">منشئ التقارير الجامعية (قريباً)</h3>
-                    <p data-i18n="t17Desc">هذه الأداة قيد التطوير حالياً — قريباً سيكتمل إطلاقها بشكل احترافي متكامل.</p>
                 </div>
             </div>
 
@@ -1989,7 +2458,7 @@
             <p data-i18n="aboutP2">موقع "علي جبار" يجمع بين التصميم الأنيق والأداء العالي مع عمل جميع الأدوات محلياً في متصفحك بدون الحاجة لأي سيرفر.</p>
             <div class="about-stats">
                 <div class="stat-item">
-                    <span class="stat-number">17+</span>
+                    <span class="stat-number">22+</span>
                     <span class="stat-label" data-i18n="statTools">أداة فورية</span>
                 </div>
                 <div class="stat-item">
@@ -2539,6 +3008,344 @@
         </div>
     </div>
 
+    <!-- Modal 18: Draw & Learn Studio -->
+    <div class="modal-overlay" id="modal18">
+        <div class="modal" style="max-width: 820px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal18')">&times;</button>
+            <div class="modal-title" data-i18n="t18Title">ارسم وتعلّم — تصدير فيديو وصور</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="dlResetTool()" data-i18n="dlResetBtn">مسح الورقتين</button>
+                </div>
+
+                <div class="dl-sheets-grid">
+                    <div class="dl-sheet-card" id="dlSheet1Card">
+                        <div class="dl-sheet-head">
+                            <label class="tool-label" for="dlDrawingInput" style="margin-bottom:0; color:var(--gold);" data-i18n="dlSheet1Title">1. صورة الرسمة (المراد تعلمها)</label>
+                            <span class="dl-sheet-badge" id="dlSheet1Badge">اختياري / أساسي</span>
+                        </div>
+                        <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;" data-i18n="dlSheet1Hint">ارفع الرسمة أو الصورة التي تريد تعلّم رسمها بدقة</div>
+                        <div class="dl-sheet-preview-row">
+                            <img id="dlDrawingThumb" class="dl-sheet-thumb" alt="Drawing preview">
+                            <input type="file" id="dlDrawingInput" accept="image/*" class="tool-input" onchange="dlHandleSheetUpload('drawing', event)" style="padding:8px; margin-bottom:0; font-size:0.8rem;">
+                        </div>
+                    </div>
+
+                    <div class="dl-sheet-card" id="dlSheet2Card">
+                        <div class="dl-sheet-head">
+                            <label class="tool-label" for="dlPaperInput" style="margin-bottom:0; color:var(--gold);" data-i18n="dlSheet2Title">2. الصورة الحقيقية للورقة</label>
+                            <span class="dl-sheet-badge" id="dlSheet2Badge">الورقة المستهدفة</span>
+                        </div>
+                        <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;" data-i18n="dlSheet2Hint">ارفع صورة ورقتك الحقيقية لنعلّمك الرسم بداخلها مباشرة</div>
+                        <div class="dl-sheet-preview-row">
+                            <img id="dlPaperThumb" class="dl-sheet-thumb" alt="Real paper preview">
+                            <input type="file" id="dlPaperInput" accept="image/*" class="tool-input" onchange="dlHandleSheetUpload('paper', event)" style="padding:8px; margin-bottom:0; font-size:0.8rem;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-tabs">
+                    <button type="button" class="mode-tab active" onclick="dlSwitchTab('studio', this)" data-i18n="dlTabStudio">1. الرسم والتشغيل</button>
+                    <button type="button" class="mode-tab" onclick="dlSwitchTab('compare', this)" data-i18n="dlTabCompare">2. المراحل والمقارنة</button>
+                    <button type="button" class="mode-tab" onclick="dlSwitchTab('export', this)" data-i18n="dlTabExport">3. تصدير MP4 / صور / PDF</button>
+                </div>
+
+                <!-- Tab 1: Interactive Studio & Animation -->
+                <div id="dlPane-studio">
+                    <div class="dl-stage-pills">
+                        <button type="button" class="dl-stage-pill active" data-stage="1" onclick="dlJumpStage(1)" data-i18n="dlS1Short">1. الخطوط الأساسية</button>
+                        <button type="button" class="dl-stage-pill" data-stage="2" onclick="dlJumpStage(2)" data-i18n="dlS2Short">2. الهيكل الرئيسي</button>
+                        <button type="button" class="dl-stage-pill" data-stage="3" onclick="dlJumpStage(3)" data-i18n="dlS3Short">3. التفاصيل</button>
+                        <button type="button" class="dl-stage-pill" data-stage="4" onclick="dlJumpStage(4)" data-i18n="dlS4Short">4. التلوين والإنهاء</button>
+                    </div>
+
+                    <div class="dl-canvas-stage">
+                        <canvas id="dlMainCanvas" width="800" height="600"></canvas>
+                        <div id="dlDimBadge" style="margin-top:8px; font-size:0.82rem; color:var(--text-muted);"></div>
+                    </div>
+
+                    <div class="dl-align-panel">
+                        <div class="dl-align-item">
+                            <label for="dlDetailSel"><span data-i18n="dlDetailLbl">دقة الخطوط:</span></label>
+                            <select id="dlDetailSel" class="tool-select" style="margin-bottom:0; padding:6px 8px; font-size:0.82rem;" onchange="dlReanalyzeDrawing()">
+                                <option value="clean" selected>مرتب وحاد (الأفضل)</option>
+                                <option value="balanced">متوازن</option>
+                                <option value="fine">تفاصيل دقيقة جداً</option>
+                            </select>
+                        </div>
+                        <div class="dl-align-item">
+                            <label for="dlScaleRange"><span data-i18n="dlScaleLbl">حجم الرسمة على الورقة:</span> <strong id="dlScaleVal" style="color:var(--gold)">84%</strong></label>
+                            <input type="range" id="dlScaleRange" min="30" max="100" value="84" oninput="dlUpdateTransform()" style="width:100%; accent-color:var(--gold);">
+                        </div>
+                        <div class="dl-align-item">
+                            <label for="dlOffsetXRange"><span data-i18n="dlOffXLbl">إزاحة أفقية (X):</span> <strong id="dlOffXVal" style="color:var(--gold)">0%</strong></label>
+                            <input type="range" id="dlOffsetXRange" min="-35" max="35" value="0" oninput="dlUpdateTransform()" style="width:100%; accent-color:var(--gold);">
+                        </div>
+                        <div class="dl-align-item">
+                            <label for="dlOffsetYRange"><span data-i18n="dlOffYLbl">إزاحة عمودية (Y):</span> <strong id="dlOffYVal" style="color:var(--gold)">0%</strong></label>
+                            <input type="range" id="dlOffsetYRange" min="-35" max="35" value="0" oninput="dlUpdateTransform()" style="width:100%; accent-color:var(--gold);">
+                        </div>
+                        <div class="dl-align-item">
+                            <label for="dlGhostRange"><span data-i18n="dlGhostLbl">شفافية مرجع التتبع:</span> <strong id="dlGhostVal" style="color:var(--gold)">0%</strong></label>
+                            <input type="range" id="dlGhostRange" min="0" max="50" value="0" oninput="dlUpdateTransform()" style="width:100%; accent-color:var(--gold);">
+                        </div>
+                    </div>
+
+                    <div class="dl-controls-row">
+                        <button type="button" class="tool-btn" id="dlPlayBtn" onclick="dlTogglePlay()" data-i18n="dlPlayBtn">▶ تشغيل خطوات الرسم</button>
+                        <select id="dlSpeedSel" class="tool-select" style="width:auto; min-width:110px; margin-bottom:0;" aria-label="Animation Speed">
+                            <option value="1">1x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x</option>
+                        </select>
+                        <label class="check-pill" style="margin-bottom:0;">
+                            <span data-i18n="dlPenMode">رسم يدوي فوق اللوحة</span>
+                            <input type="checkbox" id="dlPenEnabled">
+                        </label>
+                        <input type="color" id="dlPenColor" class="color-picker-input" value="#1e293b" title="Pen Color" style="height:38px; width:46px;">
+                        <button type="button" class="mini-bar-btn" onclick="dlClearUserStrokes()" data-i18n="dlClearPen">مسح رسمي اليدوي</button>
+                    </div>
+
+                    <label class="setting-row" style="margin-bottom:0;">
+                        <span data-i18n="dlIncludeLabels">تضمين أسماء المراحل والأبعاد على الصور والفيديو عند التصدير</span>
+                        <input type="checkbox" id="dlIncludeLabels" onchange="dlRenderCurrentFrame(); dlRefreshDerivedViews();">
+                    </label>
+                </div>
+
+                <!-- Tab 2: Comparison View & Individual Stages -->
+                <div id="dlPane-compare" style="display:none;">
+                    <div class="dl-controls-row" style="justify-content:space-between;">
+                        <strong style="color:var(--gold); font-size:0.95rem;" data-i18n="dlCompareTitle">مقارنة الرسمة الأصلية مع الرسمة المعاد إنشاؤها:</strong>
+                        <button type="button" class="mini-bar-btn" id="dlCompareModeBtn" onclick="dlToggleCompareMode()" data-i18n="dlSliderSwitch">تبديل: سحب للمقارنة</button>
+                    </div>
+
+                    <div class="dl-compare-grid" id="dlCompareSideBySide">
+                        <div class="dl-compare-box">
+                            <div class="tool-label" data-i18n="dlOrigLbl">الصورة الأصلية المرفوعة</div>
+                            <img id="dlOrigPreviewImg" alt="Original Uploaded">
+                        </div>
+                        <div class="dl-compare-box">
+                            <div class="tool-label" data-i18n="dlRecreatedLbl">الرسمة المكتملة المعاد إنشاؤها</div>
+                            <img id="dlCompletedPreviewImg" alt="Completed Recreated Drawing">
+                        </div>
+                    </div>
+
+                    <div id="dlCompareSliderWrap" style="display:none;">
+                        <div class="dl-slider-box" id="dlSliderBox">
+                            <img id="dlSliderBaseImg" alt="Completed">
+                            <div class="dl-slider-top" id="dlSliderTop">
+                                <img id="dlSliderTopImg" alt="Original">
+                            </div>
+                            <div class="dl-slider-line" id="dlSliderLine"></div>
+                        </div>
+                        <input type="range" id="dlCompareRange" min="0" max="100" value="50" oninput="dlUpdateCompareSlider(this.value)" style="width:100%; accent-color:var(--gold); margin-bottom:14px;">
+                    </div>
+
+                    <div class="tool-label" style="margin-top:8px;" data-i18n="dlStagesGalleryLbl">حفظ كل مرحلة من مراحل الرسم كصورة مستقلة:</div>
+                    <div class="dl-stages-grid" id="dlStagesGrid"></div>
+                    <button type="button" class="copy-btn" style="width:100%;" onclick="dlDownloadAllStages()" data-i18n="dlSaveAllStages">تحميل جميع المراحل الـ 4 كصور مستقلة 🖼️</button>
+                </div>
+
+                <!-- Tab 3: Video MP4, High-Quality Image, Share & PDF Export -->
+                <div id="dlPane-export" style="display:none;">
+                    <div class="dl-progress-bar" id="dlVideoProgressBar">
+                        <div class="dl-progress-fill" id="dlVideoProgressFill"></div>
+                    </div>
+
+                    <div class="dl-video-preview" id="dlVideoPreviewBox">
+                        <div class="tool-label" style="color:var(--gold);" data-i18n="dlVideoReadyLbl">معاينة فيديو خطوات الرسم:</div>
+                        <video id="dlVideoPlayer" controls playsinline></video>
+                    </div>
+
+                    <div class="tool-actions">
+                        <button type="button" class="tool-btn" id="dlBtnExportVideo" onclick="dlExportVideoMP4()" data-i18n="dlExportMp4">🎬 تصدير وتحميل فيديو الرسم (MP4)</button>
+                        <button type="button" class="copy-btn" onclick="dlDownloadCompleted('png')" data-i18n="dlExportPng">🖼️ تحميل الرسمة المكتملة (PNG)</button>
+                        <button type="button" class="copy-btn" onclick="dlDownloadCompleted('jpg')" data-i18n="dlExportJpg">📷 تحميل الرسمة المكتملة (JPG)</button>
+                        <button type="button" class="copy-btn" onclick="dlShareCompleted()" data-i18n="dlShareBtn">📤 مشاركة الرسمة النهائية</button>
+                        <button type="button" class="copy-btn" onclick="dlExportProcessPDF()" data-i18n="dlExportPdf">📄 تصدير عملية الرسم كاملة (PDF)</button>
+                    </div>
+                </div>
+
+                <div class="status-msg" id="status18"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 19: 3D & Exploded CAD Viewer -->
+    <div class="modal-overlay" id="modal19">
+        <div class="modal" style="max-width: 880px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal19')">&times;</button>
+            <div class="modal-title" data-i18n="t19Title">عارض CAD و 3D المتفكك</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="cadLoadPreset('servo')" data-i18n="cadSample1">نموذج: محرك سيرفو وحامل</button>
+                    <button type="button" class="mini-bar-btn" onclick="cadLoadPreset('gearbox')" data-i18n="cadSample2">نموذج: علبة تروس ورولمان</button>
+                    <button type="button" class="mini-bar-btn" onclick="cadResetView()" data-i18n="cadResetView">إعادة الكاميرا</button>
+                </div>
+
+                <label class="tool-label" for="cadFileInput" data-i18n="cadUploadLbl">ارفع ملف ثلاثي الأبعاد (STL / OBJ / PLY / 3MF / STEP / IGES / BREP):</label>
+                <input type="file" id="cadFileInput" accept=".stl,.obj,.ply,.3mf,.step,.stp,.iges,.igs,.brep" class="tool-input" onchange="cadHandleFileUpload(event)" style="padding:11px;">
+
+                <div class="cad-layout">
+                    <div class="cad-viewport">
+                        <div class="cad-hud">
+                            <span id="cadHudInfo">Assembly Ready</span>
+                            <span id="cadMeasureHud"></span>
+                        </div>
+                        <canvas id="cadCanvas" width="600" height="340"></canvas>
+                    </div>
+                    <div class="cad-tree" id="cadPartsTree"></div>
+                </div>
+
+                <div class="color-row">
+                    <div style="flex:1.4; min-width:170px;">
+                        <label class="tool-label" for="cadExplodeRange"><span data-i18n="cadExplodeLbl">تفكيك الأجزاء (Exploded View):</span> <strong id="cadExplodeVal" style="color:var(--gold)">0%</strong></label>
+                        <input type="range" id="cadExplodeRange" min="0" max="100" value="0" oninput="cadSetExplode(this.value)" style="width:100%; accent-color:var(--gold);">
+                    </div>
+                    <div style="flex:1; min-width:130px;">
+                        <label class="tool-label" for="cadRenderMode" data-i18n="cadModeLbl">نمط العرض:</label>
+                        <select id="cadRenderMode" class="tool-select" style="margin-bottom:0;" onchange="cadRender()">
+                            <option value="solid">مجسم مظلّل (Solid)</option>
+                            <option value="wire">سلكي (Wireframe)</option>
+                            <option value="xray">شفاف هندسي (X-Ray)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tool-actions">
+                    <button type="button" class="copy-btn" id="cadMeasureBtn" onclick="cadToggleMeasure()" data-i18n="cadMeasureBtn">📏 قياس المسافة بين نقطتين</button>
+                    <button type="button" class="tool-btn" onclick="cadTakeScreenshot()" data-i18n="cadShotBtn">📸 لقطة شاشة (PNG)</button>
+                </div>
+                <div class="status-msg" id="status19"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 20: STEP Parts Catalog & Parametric Generator -->
+    <div class="modal-overlay" id="modal20">
+        <div class="modal" style="max-width: 780px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal20')">&times;</button>
+            <div class="modal-title" data-i18n="t20Title">مكتبة ومولد قطع STEP القياسية</div>
+            <div class="tool-content">
+                <div class="color-row">
+                    <input type="text" class="tool-input" id="partsSearchInput" placeholder="ابحث بالاسم أو الكود القياسي (DIN 913, M3, 608, 2020)..." oninput="renderPartsCatalog()" style="flex:2; margin-bottom:0;">
+                    <select id="partsCatFilter" class="tool-select" onchange="renderPartsCatalog()" style="flex:1; margin-bottom:0;">
+                        <option value="all">كل الفئات</option>
+                        <option value="fastener">براغي وصواميل (Fasteners)</option>
+                        <option value="bearing">رولمانات (Bearings)</option>
+                        <option value="profile">هياكل وبروفايلات (Profiles)</option>
+                        <option value="motion">حركة وتروس (Motion)</option>
+                        <option value="thermal">مراوح وتبريد (Thermal)</option>
+                    </select>
+                </div>
+
+                <div class="parts-catalog-list" id="partsCatalogList"></div>
+
+                <div class="report-section-card" id="partParamsBox">
+                    <div style="font-weight:700; color:var(--gold); margin-bottom:8px;" id="selectedPartTitle">اختر قطعة قياسية</div>
+                    <div class="color-row" style="margin-bottom:0;">
+                        <div style="flex:1; min-width:120px;">
+                            <label class="tool-label" for="partDiameter">القطر / المقاس (mm):</label>
+                            <input type="number" id="partDiameter" class="tool-input" value="6" min="2" max="120" step="0.5" style="margin-bottom:0;">
+                        </div>
+                        <div style="flex:1; min-width:120px;">
+                            <label class="tool-label" for="partLength">الطول / السماكة (mm):</label>
+                            <input type="number" id="partLength" class="tool-input" value="20" min="2" max="300" step="1" style="margin-bottom:0;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-actions">
+                    <button type="button" class="tool-btn" onclick="exportSelectedPart('step')">📦 تصدير ملف STEP (.step)</button>
+                    <button type="button" class="copy-btn" onclick="exportSelectedPart('stl')">🧱 تصدير ملف STL (.stl)</button>
+                    <button type="button" class="copy-btn" onclick="previewSelectedPartIn3D()">🧊 معاينة بالعارض 3D</button>
+                </div>
+                <div class="status-msg" id="status20"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 21: 3D Model Inspector & Converter -->
+    <div class="modal-overlay" id="modal21">
+        <div class="modal" style="max-width: 720px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal21')">&times;</button>
+            <div class="modal-title" data-i18n="t21Title">فاحص ومحوّل صيغ 3D</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="m3dLoadSample()">نموذج اختبار جاهز</button>
+                </div>
+                <label class="tool-label" for="m3dFileInput">ارفع نموذج ثلاثي الأبعاد لفحصه أو تحويل صيغته (STL / OBJ / PLY / 3MF):</label>
+                <input type="file" id="m3dFileInput" accept=".stl,.obj,.ply,.3mf" class="tool-input" onchange="m3dHandleUpload(event)" style="padding:11px;">
+
+                <div class="stats-grid">
+                    <div class="mini-stat"><strong id="m3dTris">0</strong><span>مثلث</span></div>
+                    <div class="mini-stat"><strong id="m3dVerts">0</strong><span>نقطة</span></div>
+                    <div class="mini-stat"><strong id="m3dVol">0</strong><span>الحجم (cm³)</span></div>
+                    <div class="mini-stat"><strong id="m3dFormat">—</strong><span>الصيغة</span></div>
+                </div>
+
+                <div class="tool-output" id="m3dBoundsOut" style="min-height:60px;">ارفع نموذجاً لعرض الأبعاد الدقيقة (X × Y × Z) ومساحة السطح...</div>
+
+                <div class="tool-actions">
+                    <button type="button" class="tool-btn" onclick="m3dConvertAndDownload('stl-bin')">تحويل إلى STL Binary</button>
+                    <button type="button" class="copy-btn" onclick="m3dConvertAndDownload('stl-ascii')">تحويل إلى STL ASCII</button>
+                    <button type="button" class="copy-btn" onclick="m3dConvertAndDownload('obj')">تحويل إلى OBJ</button>
+                    <button type="button" class="copy-btn" onclick="m3dConvertAndDownload('ply')">تحويل إلى PLY</button>
+                    <button type="button" class="copy-btn" onclick="m3dOpenInViewer()">🧊 فتح بالعارض 3D</button>
+                </div>
+                <div class="status-msg" id="status21"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 22: Universal Document Converter -->
+    <div class="modal-overlay" id="modal22">
+        <div class="modal" style="max-width: 780px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal22')">&times;</button>
+            <div class="modal-title" data-i18n="t22Title">محوّل المستندات الشامل</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="docLoadExample()">مثال مستند جاهز</button>
+                    <button type="button" class="mini-bar-btn" onclick="clearTool('docSourceInput', 'docPreviewOut', 'status22')">مسح</button>
+                </div>
+                <label class="tool-label" for="docFileInput">استيراد ملف (DOCX / HTML / Markdown / CSV / JSON / TXT) أو اكتب مباشرة:</label>
+                <input type="file" id="docFileInput" accept=".docx,.html,.htm,.md,.markdown,.csv,.json,.txt" class="tool-input" onchange="docHandleUpload(event)" style="padding:11px;">
+
+                <div class="color-row">
+                    <div style="flex:1; min-width:140px;">
+                        <label class="tool-label" for="docFromFmt">الصيغة الحالية:</label>
+                        <select id="docFromFmt" class="tool-select" style="margin-bottom:0;" onchange="docConvertPreview()">
+                            <option value="md">Markdown (.md)</option>
+                            <option value="html">HTML (.html)</option>
+                            <option value="txt">Plain Text (.txt)</option>
+                            <option value="csv">CSV Table (.csv)</option>
+                        </select>
+                    </div>
+                    <div style="flex:1; min-width:140px;">
+                        <label class="tool-label" for="docToFmt">التحويل إلى:</label>
+                        <select id="docToFmt" class="tool-select" style="margin-bottom:0;" onchange="docConvertPreview()">
+                            <option value="html">HTML (.html)</option>
+                            <option value="doc">Word Document (.doc)</option>
+                            <option value="md">Markdown (.md)</option>
+                            <option value="txt">Plain Text (.txt)</option>
+                            <option value="json">JSON (.json)</option>
+                            <option value="pdf">PDF (طباعة / حفظ)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <textarea class="tool-input" id="docSourceInput" style="margin-top:12px;" oninput="docConvertPreview()" placeholder="ألصق نصاً أو Markdown أو HTML أو CSV أو استورد ملف .docx..."></textarea>
+                <div class="tool-output" id="docPreviewOut" style="max-height:170px; overflow-y:auto;"></div>
+
+                <div class="tool-actions">
+                    <button type="button" class="tool-btn" onclick="docDownloadConverted()">⬇️ تحويل وتحميل الملف</button>
+                    <button type="button" class="copy-btn" onclick="copyText('docPreviewOut', 'status22')">نسخ النتيجة</button>
+                </div>
+                <div class="status-msg" id="status22"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Settings Modal -->
     <div class="modal-overlay" id="modalSettings">
         <div class="modal">
@@ -2570,7 +3377,7 @@
             <div class="modal-title">وضع التشغيل المحلي (Offline)</div>
             <div class="tool-content">
                 <div class="tool-output" style="color: #4ade80; text-align:center;">
-✓ جميع الأدوات الـ 17 تعمل 100% داخل متصفحك بدون سيرفر أو اتصال بالإنترنت.
+✓ جميع الأدوات الـ 22 تعمل 100% داخل متصفحك بدون سيرفر أو اتصال بالإنترنت.
 ✓ خصوصية كاملة: لا يتم إرسال أي نص أو صورة أو ملف خارج جهازك.
                 </div>
                 <button type="button" class="tool-btn" style="width:100%;" onclick="closeModal('modalLocal')">حسناً</button>
@@ -2633,10 +3440,11 @@
                 categoriesTitle: 'الفئات',
                 catAll: 'الرئيسية',
                 catFav: 'المفضلة',
+                catCad: 'الهندسة و 3D',
                 catTools: 'النصوص والأدوات',
                 catDesign: 'التصميم',
                 catImages: 'الصور',
-                catPdf: 'PDF',
+                catPdf: 'المستندات و PDF',
                 catDev: 'المطورين',
                 toolsHeading: 'أدوات علي جبار',
                 toolsSubheading: 'مجموعة من الأدوات الرقمية المتطورة التي تعمل محلياً بالكامل',
@@ -2689,6 +3497,57 @@
                 t17SoonHeading: 'قريباً سيكتمل...',
                 t17SoonBody: 'أداة منشئ التقارير الجامعية قيد التطوير والتدقيق حالياً لضمان أعلى دقة وجودة أكاديمية. سيتم تفعيلها قريباً جداً!',
                 t17SoonBtn: 'حسناً',
+                t18Title: 'ارسم وتعلّم — على ورقتك الحقيقية',
+                t18Desc: 'ارفع ورقتين (صورة الرسمة + الصورة الحقيقية للورقة) لنعلّمك الرسم بداخلها بدقة عالية مع تصدير فيديو MP4 وصور وPDF.',
+                dlResetBtn: 'مسح الورقتين',
+                dlSheet1Title: '1. صورة الرسمة (المراد تعلمها)',
+                dlSheet1Hint: 'ارفع الرسمة أو الصورة التي تريد تعلّم رسمها بدقة',
+                dlSheet2Title: '2. الصورة الحقيقية للورقة',
+                dlSheet2Hint: 'ارفع صورة ورقتك الحقيقية لنعلّمك الرسم بداخلها مباشرة',
+                dlDetailLbl: 'دقة الخطوط:',
+                dlScaleLbl: 'حجم الرسمة على الورقة:',
+                dlOffXLbl: 'إزاحة أفقية (X):',
+                dlOffYLbl: 'إزاحة عمودية (Y):',
+                dlGhostLbl: 'شفافية مرجع التتبع:',
+                dlTabStudio: '1. الرسم والتشغيل',
+                dlTabCompare: '2. المراحل والمقارنة',
+                dlTabExport: '3. تصدير MP4 / صور / PDF',
+                dlS1Short: '1. الخطوط الأساسية',
+                dlS2Short: '2. الهيكل الرئيسي',
+                dlS3Short: '3. التفاصيل',
+                dlS4Short: '4. التلوين والإنهاء',
+                dlPlayBtn: '▶ تشغيل خطوات الرسم',
+                dlPenMode: 'رسم يدوي فوق اللوحة',
+                dlClearPen: 'مسح رسمي اليدوي',
+                dlIncludeLabels: 'تضمين أسماء المراحل والأبعاد على الصور والفيديو عند التصدير',
+                dlCompareTitle: 'مقارنة الرسمة الأصلية مع الرسمة المعاد إنشاؤها:',
+                dlSliderSwitch: 'تبديل: سحب للمقارنة',
+                dlOrigLbl: 'الصورة الأصلية المرفوعة',
+                dlRecreatedLbl: 'الرسمة المكتملة المعاد إنشاؤها',
+                dlStagesGalleryLbl: 'حفظ كل مرحلة من مراحل الرسم كصورة مستقلة:',
+                dlSaveAllStages: 'تحميل جميع المراحل الـ 4 كصور مستقلة 🖼️',
+                dlVideoReadyLbl: 'معاينة فيديو خطوات الرسم:',
+                dlExportMp4: '🎬 تصدير وتحميل فيديو الرسم (MP4)',
+                dlExportPng: '🖼️ تحميل الرسمة المكتملة (PNG)',
+                dlExportJpg: '📷 تحميل الرسمة المكتملة (JPG)',
+                dlShareBtn: '📤 مشاركة الرسمة النهائية',
+                dlExportPdf: '📄 تصدير عملية الرسم كاملة (PDF)',
+                t19Title: 'عارض CAD و 3D المتفكك',
+                t19Desc: 'اعرض نماذج STL/OBJ/PLY/3MF وSTEP/IGES، فكّك الأجزاء (Exploded View)، اعرض شجرة القطع وقس المسافات.',
+                cadSample1: 'نموذج: محرك سيرفو وحامل',
+                cadSample2: 'نموذج: علبة تروس ورولمان',
+                cadResetView: 'إعادة الكاميرا',
+                cadUploadLbl: 'ارفع ملف ثلاثي الأبعاد (STL / OBJ / PLY / 3MF / STEP / IGES / BREP):',
+                cadExplodeLbl: 'تفكيك الأجزاء (Exploded View):',
+                cadModeLbl: 'نمط العرض:',
+                cadMeasureBtn: '📏 قياس المسافة بين نقطتين',
+                cadShotBtn: '📸 لقطة شاشة (PNG)',
+                t20Title: 'مكتبة ومولد قطع STEP القياسية',
+                t20Desc: 'تصفح القطع الهندسية (براغي DIN/ISO، رولمانات، بروفايلات، مراوح) وصدّر ملفات STEP و STL بارامترية فوراً.',
+                t21Title: 'فاحص ومحوّل صيغ 3D',
+                t21Desc: 'افحص أبعاد ومثلثات وحجم ملفات STL و OBJ و PLY و 3MF وحوّل بينها مباشرة داخل المتصفح.',
+                t22Title: 'محوّل المستندات الشامل',
+                t22Desc: 'اقرأ وحوّل ملفات DOCX و HTML و Markdown و CSV و TXT إلى Word و PDF و HTML محلياً بدون سيرفر.',
                 btnReverse: 'قلب النص',
                 btnCopy: 'نسخ النتيجة',
                 btnApply: 'تطبيق الخط',
@@ -2706,10 +3565,11 @@
                 categoriesTitle: 'Categories',
                 catAll: 'All Tools',
                 catFav: 'Favorites',
+                catCad: 'Engineering & 3D',
                 catTools: 'Text & Tools',
                 catDesign: 'Design',
                 catImages: 'Images',
-                catPdf: 'PDF',
+                catPdf: 'Docs & PDF',
                 catDev: 'Developers',
                 toolsHeading: 'Ali Jabbar Tools',
                 toolsSubheading: 'A suite of fast, offline-first digital tools built for daily productivity',
@@ -2762,6 +3622,57 @@
                 t17SoonHeading: 'Coming Soon...',
                 t17SoonBody: 'The University Report Builder is currently under development and review to ensure top academic accuracy and quality. It will be available soon!',
                 t17SoonBtn: 'Got it',
+                t18Title: 'Draw & Learn — On Your Real Paper',
+                t18Desc: 'Upload two sheets (the reference drawing + your real paper photo) to learn drawing cleanly inside your paper and export MP4, PNG/JPG & PDF.',
+                dlResetBtn: 'Clear Both Sheets',
+                dlSheet1Title: '1. Drawing Image (To Learn)',
+                dlSheet1Hint: 'Upload the drawing or subject you want to learn',
+                dlSheet2Title: '2. Real Paper / Surface Photo',
+                dlSheet2Hint: 'Upload a photo of your real paper so steps draw directly inside it',
+                dlDetailLbl: 'Line Precision:',
+                dlScaleLbl: 'Scale on Paper:',
+                dlOffXLbl: 'Offset X:',
+                dlOffYLbl: 'Offset Y:',
+                dlGhostLbl: 'Trace Guide Opacity:',
+                dlTabStudio: '1. Draw & Animate',
+                dlTabCompare: '2. Stages & Compare',
+                dlTabExport: '3. Export MP4 / Image / PDF',
+                dlS1Short: '1. Guidelines',
+                dlS2Short: '2. Main Outlines',
+                dlS3Short: '3. Details',
+                dlS4Short: '4. Shading & Color',
+                dlPlayBtn: '▶ Play Drawing Steps',
+                dlPenMode: 'Freehand Pen Overlay',
+                dlClearPen: 'Clear My Strokes',
+                dlIncludeLabels: 'Preserve stage labels and dimensions on exported images & video',
+                dlCompareTitle: 'Original Uploaded Image vs. Recreated Completed Drawing:',
+                dlSliderSwitch: 'Switch: Drag Slider',
+                dlOrigLbl: 'Original Uploaded Image',
+                dlRecreatedLbl: 'Completed Recreated Drawing',
+                dlStagesGalleryLbl: 'Save individual drawing stages as separate images:',
+                dlSaveAllStages: 'Download All 4 Stages Separately 🖼️',
+                dlVideoReadyLbl: 'Tutorial Video Preview:',
+                dlExportMp4: '🎬 Export & Download MP4 Video',
+                dlExportPng: '🖼️ Export Completed Drawing (PNG)',
+                dlExportJpg: '📷 Export Completed Drawing (JPG)',
+                dlShareBtn: '📤 Share Final Drawing',
+                dlExportPdf: '📄 Export Complete Process (PDF)',
+                t19Title: '3D & Exploded CAD Viewer',
+                t19Desc: 'View STL/OBJ/PLY/3MF & STEP/IGES assemblies with Exploded View slider, parts tree, distance measurement & PNG capture.',
+                cadSample1: 'Sample: Servo & Mount',
+                cadSample2: 'Sample: Gear & Bearing',
+                cadResetView: 'Reset Camera',
+                cadUploadLbl: 'Upload a 3D / CAD file (STL / OBJ / PLY / 3MF / STEP / IGES / BREP):',
+                cadExplodeLbl: 'Exploded View:',
+                cadModeLbl: 'Display Mode:',
+                cadMeasureBtn: '📏 Measure Distance (2 Points)',
+                cadShotBtn: '📸 PNG Screenshot',
+                t20Title: 'STEP Parts Catalog & Generator',
+                t20Desc: 'Browse standard DIN/ISO fasteners, bearings, extrusions & fans, export real STEP/STL files & preview in 3D.',
+                t21Title: '3D Model Inspector & Converter',
+                t21Desc: 'Inspect triangles, dimensions & volume of STL, OBJ, PLY & 3MF files and convert formats locally.',
+                t22Title: 'Universal Document Converter',
+                t22Desc: 'Import DOCX, HTML, Markdown, CSV & TXT and convert locally to Word, PDF, HTML, Markdown or JSON.',
                 btnReverse: 'Reverse Text',
                 btnCopy: 'Copy Result',
                 btnApply: 'Apply Style',
@@ -2917,6 +3828,18 @@
             }
             if (card && typeof window.va === 'function') {
                 try { window.va('event', { name: 'open_tool', data: { tool: card.getAttribute('data-hash') || modalId } }); } catch (e) {}
+            }
+            if (modalId === 'modal18' && !dlState.initialized) {
+                dlInitEmptyCanvas();
+            }
+            if (modalId === 'modal19' && !cadState.initialized) {
+                cadLoadPreset('servo');
+            }
+            if (modalId === 'modal20' && !partsState.initialized) {
+                partsInit();
+            }
+            if (modalId === 'modal21' && !m3dState.mesh) {
+                m3dLoadSample();
             }
         }
 
@@ -4068,6 +4991,2355 @@
         }
 
         /* ===================== Tool 17: University Report Builder (Coming Soon) ===================== */
+
+        /* ===================== Tool 18: Draw & Learn Studio (Video MP4 + Image + Stages + Compare + Share + PDF) ===================== */
+        const dlState = {
+            drawingCanvas: null,
+            drawingDataUrl: '',
+            drawingW: 800,
+            drawingH: 600,
+            hasDrawing: false,
+            paperCanvas: null,
+            paperDataUrl: '',
+            paperW: 800,
+            paperH: 600,
+            hasPaper: false,
+            paintLayerCanvas: null,
+            origCanvas: null,
+            origDataUrl: '',
+            origW: 800,
+            origH: 600,
+            exportW: 800,
+            exportH: 600,
+            stages: [[], [], [], []],
+            userStrokes: [],
+            transform: { scale: 0.84, offX: 0, offY: 0, ghost: 0, detail: 'clean' },
+            currentStage: 4,
+            stageProgress: 1,
+            playing: false,
+            rafId: 0,
+            animClock: 0,
+            lastTs: 0,
+            compareSliderMode: false,
+            lastVideoUrl: '',
+            lastVideoBlob: null,
+            initialized: false
+        };
+
+        const DL_STAGE_LABELS = {
+            ar: [
+                'المرحلة 1: التخطيط الأولي والنسب',
+                'المرحلة 2: الخطوط الرئيسية للرسمة',
+                'المرحلة 3: التفاصيل الدقيقة والملامح',
+                'المرحلة 4: التظليل والإنهاء على الورقة'
+            ],
+            en: [
+                'Stage 1: Light Construction Contours',
+                'Stage 2: Main Ink Outlines',
+                'Stage 3: Fine Details & Features',
+                'Stage 4: Shading & Finish on Paper'
+            ]
+        };
+
+        function dlComputeEvenExportDims(natW, natH, maxSide = 1280) {
+            const ratio = natW / Math.max(1, natH);
+            let w = natW;
+            let h = natH;
+            if (Math.max(w, h) > maxSide) {
+                if (w >= h) { w = maxSide; h = Math.round(maxSide / ratio); }
+                else { h = maxSide; w = Math.round(maxSide * ratio); }
+            } else if (Math.max(w, h) < 640) {
+                if (w >= h) { w = 800; h = Math.round(800 / ratio); }
+                else { h = 800; w = Math.round(800 * ratio); }
+            }
+            w = Math.max(16, Math.round(w / 2) * 2);
+            h = Math.max(16, Math.round(h / 2) * 2);
+            return { w, h };
+        }
+
+        function dlRequireUploadMsg() {
+            const msg = settings.lang === 'en'
+                ? 'Please upload Sheet 1 (Drawing) and/or Sheet 2 (Real Paper Photo) first.'
+                : 'يرجى رفع الورقة 1 (صورة الرسمة) والورقة 2 (الصورة الحقيقية للورقة) أولاً.';
+            setStatus('status18', msg, false);
+            return false;
+        }
+
+        function dlInitEmptyCanvas() {
+            dlStopAnimation();
+            dlState.initialized = true;
+            const mainC = document.getElementById('dlMainCanvas');
+            if (!mainC) return;
+            mainC.width = 800;
+            mainC.height = 560;
+            const ctx = mainC.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, mainC.width, mainC.height);
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 20px Segoe UI, Tahoma, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(
+                settings.lang === 'en'
+                    ? 'Upload Sheet 1 (Drawing) & Sheet 2 (Real Paper) above'
+                    : 'ارفع الورقتين أعلاه: صورة الرسمة + الصورة الحقيقية للورقة',
+                mainC.width / 2,
+                mainC.height / 2 - 14
+            );
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '14px Segoe UI, Tahoma, Arial, sans-serif';
+            ctx.fillText(
+                settings.lang === 'en'
+                    ? 'Clean paper — no extra drawings will be added'
+                    : 'ورقة صافية ومرتبة — بدون أي رسوم إضافية',
+                mainC.width / 2,
+                mainC.height / 2 + 20
+            );
+            const badge = document.getElementById('dlDimBadge');
+            if (badge) badge.textContent = settings.lang === 'en' ? 'Waiting for your two sheets...' : 'بانتظار رفع الورقتين...';
+        }
+
+        function dlHandleSheetUpload(kind, e) {
+            const file = e && e.target && e.target.files ? e.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = img.naturalWidth;
+                    c.height = img.naturalHeight;
+                    c.getContext('2d').drawImage(img, 0, 0);
+                    const dataUrl = ev.target.result;
+
+                    if (kind === 'drawing') {
+                        dlState.drawingCanvas = c;
+                        dlState.drawingDataUrl = dataUrl;
+                        dlState.drawingW = c.width;
+                        dlState.drawingH = c.height;
+                        dlState.hasDrawing = true;
+                        const th = document.getElementById('dlDrawingThumb');
+                        if (th) { th.src = dataUrl; th.style.display = 'block'; }
+                        const card = document.getElementById('dlSheet1Card');
+                        if (card) card.classList.add('uploaded');
+                        const b = document.getElementById('dlSheet1Badge');
+                        if (b) b.textContent = `${c.width}×${c.height}`;
+                    } else {
+                        dlState.paperCanvas = c;
+                        dlState.paperDataUrl = dataUrl;
+                        dlState.paperW = c.width;
+                        dlState.paperH = c.height;
+                        dlState.hasPaper = true;
+                        const th = document.getElementById('dlPaperThumb');
+                        if (th) { th.src = dataUrl; th.style.display = 'block'; }
+                        const card = document.getElementById('dlSheet2Card');
+                        if (card) card.classList.add('uploaded');
+                        const b = document.getElementById('dlSheet2Badge');
+                        if (b) b.textContent = `${c.width}×${c.height}`;
+                    }
+
+                    dlProcessTwoSheets();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function dlReanalyzeDrawing() {
+            const sel = document.getElementById('dlDetailSel');
+            dlState.transform.detail = sel ? sel.value : 'clean';
+            if (dlState.hasDrawing || dlState.hasPaper) {
+                dlProcessTwoSheets();
+            }
+        }
+
+        function dlUpdateTransform() {
+            const scEl = document.getElementById('dlScaleRange');
+            const oxEl = document.getElementById('dlOffsetXRange');
+            const oyEl = document.getElementById('dlOffsetYRange');
+            const ghEl = document.getElementById('dlGhostRange');
+
+            const sc = scEl ? parseInt(scEl.value, 10) : 84;
+            const ox = oxEl ? parseInt(oxEl.value, 10) : 0;
+            const oy = oyEl ? parseInt(oyEl.value, 10) : 0;
+            const gh = ghEl ? parseInt(ghEl.value, 10) : 0;
+
+            dlState.transform.scale = sc / 100;
+            dlState.transform.offX = ox / 100;
+            dlState.transform.offY = oy / 100;
+            dlState.transform.ghost = gh;
+
+            const sv = document.getElementById('dlScaleVal'); if (sv) sv.textContent = sc + '%';
+            const xv = document.getElementById('dlOffXVal'); if (xv) xv.textContent = ox + '%';
+            const yv = document.getElementById('dlOffYVal'); if (yv) yv.textContent = oy + '%';
+            const gv = document.getElementById('dlGhostVal'); if (gv) gv.textContent = gh + '%';
+
+            if (dlState.hasDrawing || dlState.hasPaper) {
+                dlRenderCurrentFrame();
+                dlRefreshDerivedViews();
+            }
+        }
+
+        function dlGetPlacementBox(w, h) {
+            // Preserve reference drawing proportions cleanly inside target canvas/real paper
+            const srcW = dlState.origW || w;
+            const srcH = dlState.origH || h;
+            const sc = dlState.hasPaper ? dlState.transform.scale : 0.96;
+            const fit = Math.min((w * sc) / Math.max(1, srcW), (h * sc) / Math.max(1, srcH));
+            const bw = srcW * fit;
+            const bh = srcH * fit;
+            const cx = w * (0.5 + (dlState.hasPaper ? dlState.transform.offX : 0));
+            const cy = h * (0.5 + (dlState.hasPaper ? dlState.transform.offY : 0));
+            return { bx: cx - bw / 2, by: cy - bh / 2, bw, bh };
+        }
+
+        function dlBuildPaintLayerCanvas(srcCanvas) {
+            const maxDim = 1080;
+            const sc = Math.min(1, maxDim / Math.max(1, srcCanvas.width, srcCanvas.height));
+            const w = Math.max(32, Math.round(srcCanvas.width * sc));
+            const h = Math.max(32, Math.round(srcCanvas.height * sc));
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(srcCanvas, 0, 0, w, h);
+
+            const img = ctx.getImageData(0, 0, w, h);
+            const d = img.data;
+            // Sample corners to estimate white/light paper background brightness
+            const samplePts = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[Math.floor(w/2),0],[0,Math.floor(h/2)]];
+            let bgSum = 0, bgCnt = 0;
+            for (const [sx, sy] of samplePts) {
+                const p = (sy * w + sx) * 4;
+                const l = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
+                if (l > 165) { bgSum += l; bgCnt++; }
+            }
+            const bgLum = bgCnt ? (bgSum / bgCnt) : 244;
+            const cutHigh = Math.min(244, bgLum - 8);
+            const cutLow = Math.max(165, cutHigh - 34);
+
+            for (let i = 0; i < d.length; i += 4) {
+                const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+                if (a === 0) continue;
+                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                if (lum >= cutHigh && sat < 26) {
+                    d[i + 3] = 0;
+                } else if (lum > cutLow && sat < 26) {
+                    const keep = (cutHigh - lum) / Math.max(1, cutHigh - cutLow);
+                    d[i + 3] = Math.round(a * Math.max(0, Math.min(1, keep)));
+                } else {
+                    // Gently boost color/shading clarity without crushing shadows
+                    d[i] = Math.max(0, Math.min(255, Math.round((r - 128) * 1.08 + 128)));
+                    d[i + 1] = Math.max(0, Math.min(255, Math.round((g - 128) * 1.08 + 128)));
+                    d[i + 2] = Math.max(0, Math.min(255, Math.round((b - 128) * 1.08 + 128)));
+                }
+            }
+            ctx.putImageData(img, 0, 0);
+            return c;
+        }
+
+        function dlChaikinSmooth(pts, passes = 2) {
+            let cur = pts;
+            for (let p = 0; p < passes; p++) {
+                if (cur.length < 3) break;
+                const nxt = [cur[0]];
+                for (let i = 0; i < cur.length - 1; i++) {
+                    const a = cur[i], b = cur[i + 1];
+                    nxt.push({ x: 0.75 * a.x + 0.25 * b.x, y: 0.75 * a.y + 0.25 * b.y });
+                    nxt.push({ x: 0.25 * a.x + 0.75 * b.x, y: 0.25 * a.y + 0.75 * b.y });
+                }
+                nxt.push(cur[cur.length - 1]);
+                cur = nxt;
+            }
+            return cur;
+        }
+
+        function dlExtractPrecisionStrokes(srcCanvas, detailMode = 'clean') {
+            const maxAna = detailMode === 'fine' ? 560 : (detailMode === 'balanced' ? 500 : 440);
+            const scale = Math.min(1, maxAna / Math.max(1, srcCanvas.width, srcCanvas.height));
+            const aw = Math.max(64, Math.round(srcCanvas.width * scale));
+            const ah = Math.max(64, Math.round(srcCanvas.height * scale));
+            const aCan = document.createElement('canvas');
+            aCan.width = aw;
+            aCan.height = ah;
+            const aCtx = aCan.getContext('2d');
+            aCtx.fillStyle = '#ffffff';
+            aCtx.fillRect(0, 0, aw, ah);
+            aCtx.drawImage(srcCanvas, 0, 0, aw, ah);
+            const imgData = aCtx.getImageData(0, 0, aw, ah).data;
+
+            const nPix = aw * ah;
+            const rawLum = new Float32Array(nPix);
+            for (let i = 0; i < nPix; i++) {
+                const p = i * 4;
+                rawLum[i] = 0.299 * imgData[p] + 0.587 * imgData[p + 1] + 0.114 * imgData[p + 2];
+            }
+
+            // 3x3 Gaussian blur removes paper grain & camera noise before edge detection
+            const lum = new Float32Array(nPix);
+            for (let y = 1; y < ah - 1; y++) {
+                const row = y * aw;
+                for (let x = 1; x < aw - 1; x++) {
+                    lum[row + x] = (
+                        rawLum[row - aw + x - 1] + 2 * rawLum[row - aw + x] + rawLum[row - aw + x + 1] +
+                        2 * rawLum[row + x - 1] + 4 * rawLum[row + x] + 2 * rawLum[row + x + 1] +
+                        rawLum[row + aw + x - 1] + 2 * rawLum[row + aw + x] + rawLum[row + aw + x + 1]
+                    ) * 0.0625;
+                }
+            }
+
+            const grad = new Float32Array(nPix);
+            const qDir = new Uint8Array(nPix);
+            for (let y = 2; y < ah - 2; y++) {
+                const row = y * aw;
+                for (let x = 2; x < aw - 2; x++) {
+                    const gx =
+                        -lum[row - aw + x - 1] + lum[row - aw + x + 1]
+                        - 2 * lum[row + x - 1] + 2 * lum[row + x + 1]
+                        - lum[row + aw + x - 1] + lum[row + aw + x + 1];
+                    const gy =
+                        -lum[row - aw + x - 1] - 2 * lum[row - aw + x] - lum[row - aw + x + 1]
+                        + lum[row + aw + x - 1] + 2 * lum[row + aw + x] + lum[row + aw + x + 1];
+                    const g = Math.hypot(gx, gy);
+                    grad[row + x] = g;
+                    let ang = Math.atan2(gy, gx) * (180 / Math.PI);
+                    if (ang < 0) ang += 180;
+                    qDir[row + x] = (ang < 22.5 || ang >= 157.5) ? 0 : (ang < 67.5 ? 1 : (ang < 112.5 ? 2 : 3));
+                }
+            }
+
+            // Non-Maximum Suppression (1-pixel sharp centerlines)
+            const nms = new Float32Array(nPix);
+            const ridgeVals = [];
+            for (let y = 2; y < ah - 2; y++) {
+                const row = y * aw;
+                for (let x = 2; x < aw - 2; x++) {
+                    const idx = row + x;
+                    const g = grad[idx];
+                    if (g < 18) continue;
+                    const d = qDir[idx];
+                    let n1 = 0, n2 = 0;
+                    if (d === 0) { n1 = grad[idx - 1]; n2 = grad[idx + 1]; }
+                    else if (d === 1) { n1 = grad[idx - aw + 1]; n2 = grad[idx + aw - 1]; }
+                    else if (d === 2) { n1 = grad[idx - aw]; n2 = grad[idx + aw]; }
+                    else { n1 = grad[idx - aw - 1]; n2 = grad[idx + aw + 1]; }
+                    if (g >= n1 && g >= n2) {
+                        nms[idx] = g;
+                        ridgeVals.push(g);
+                    }
+                }
+            }
+
+            ridgeVals.sort((a, b) => a - b);
+            const rLen = ridgeVals.length;
+            const highP = detailMode === 'fine' ? 0.45 : (detailMode === 'balanced' ? 0.56 : 0.65);
+            const lowP = detailMode === 'fine' ? 0.22 : (detailMode === 'balanced' ? 0.30 : 0.38);
+            const highThresh = rLen ? Math.max(36, Math.min(180, ridgeVals[Math.floor(rLen * highP)])) : 48;
+            const lowThresh = rLen ? Math.max(20, Math.min(highThresh * 0.55, ridgeVals[Math.floor(rLen * lowP)])) : 24;
+
+            const visited = new Uint8Array(nPix);
+            const dirs = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];
+            const chains = [];
+            const minPts = detailMode === 'fine' ? 4 : (detailMode === 'balanced' ? 5 : 7);
+
+            const traceFrom = (sx, sy, initDx, initDy) => {
+                const branch = [];
+                let cx = sx, cy = sy;
+                let pdx = initDx, pdy = initDy;
+                let sumG = 0;
+                while (branch.length < 320) {
+                    let bestN = null, bestScore = -1;
+                    for (const [dx, dy] of dirs) {
+                        const nx = cx + dx, ny = cy + dy;
+                        if (nx < 2 || nx >= aw - 2 || ny < 2 || ny >= ah - 2) continue;
+                        const nIdx = ny * aw + nx;
+                        const val = nms[nIdx];
+                        if (visited[nIdx] || val < lowThresh) continue;
+                        const lenD = Math.hypot(dx, dy);
+                        const dot = (pdx === 0 && pdy === 0) ? 0.5 : (dx * pdx + dy * pdy) / lenD;
+                        const sc = val * (1 + 0.42 * dot);
+                        if (sc > bestScore) {
+                            bestScore = sc;
+                            bestN = [nx, ny, dx / lenD, dy / lenD, nIdx, val];
+                        }
+                    }
+                    if (!bestN) break;
+                    visited[bestN[4]] = 1;
+                    sumG += bestN[5];
+                    cx = bestN[0]; cy = bestN[1];
+                    pdx = bestN[2]; pdy = bestN[3];
+                    branch.push({ ix: cx, iy: cy });
+                }
+                return { branch, sumG };
+            };
+
+            for (let y = 2; y < ah - 2; y++) {
+                for (let x = 2; x < aw - 2; x++) {
+                    const idx = y * aw + x;
+                    if (visited[idx] || nms[idx] < highThresh) continue;
+                    visited[idx] = 1;
+                    const fwd = traceFrom(x, y, 0, 0);
+                    let initBx = 0, initBy = 0;
+                    if (fwd.branch.length) {
+                        initBx = x - fwd.branch[0].ix;
+                        initBy = y - fwd.branch[0].iy;
+                        const bl = Math.hypot(initBx, initBy) || 1;
+                        initBx /= bl; initBy /= bl;
+                    }
+                    const bwd = traceFrom(x, y, initBx, initBy);
+                    const combined = bwd.branch.reverse().concat([{ ix: x, iy: y }], fwd.branch);
+                    if (combined.length < minPts) continue;
+
+                    // Sample clean ink color around the contour pixels
+                    let rSum = 0, gSum = 0, bSum = 0, cCnt = 0;
+                    const normPts = combined.map((pt, k) => {
+                        if (k % 3 === 0) {
+                            const p = (pt.iy * aw + pt.ix) * 4;
+                            const rr = imgData[p], gg = imgData[p + 1], bb = imgData[p + 2];
+                            if (0.299 * rr + 0.587 * gg + 0.114 * bb < 215) {
+                                rSum += rr; gSum += gg; bSum += bb; cCnt++;
+                            }
+                        }
+                        return { x: pt.ix / (aw - 1), y: pt.iy / (ah - 1) };
+                    });
+
+                    // Decimate every 2 pixels then Chaikin-smooth for silky curves
+                    const sparse = [];
+                    for (let k = 0; k < normPts.length; k += 2) sparse.push(normPts[k]);
+                    if (sparse[sparse.length - 1] !== normPts[normPts.length - 1]) sparse.push(normPts[normPts.length - 1]);
+                    const smoothPts = dlChaikinSmooth(sparse, 2);
+
+                    let inkCol = '#0f172a';
+                    if (cCnt > 0) {
+                        const mr = Math.min(85, Math.round(rSum / cCnt));
+                        const mg = Math.min(85, Math.round(gSum / cCnt));
+                        const mb = Math.min(95, Math.round(bSum / cCnt));
+                        inkCol = `rgb(${mr},${mg},${mb})`;
+                    }
+
+                    const avgG = (nms[idx] + fwd.sumG + bwd.sumG) / combined.length;
+                    chains.push({
+                        pts: smoothPts,
+                        inkCol,
+                        score: combined.length * Math.sqrt(avgG),
+                        avgY: smoothPts[0].y
+                    });
+                }
+            }
+
+            chains.sort((a, b) => b.score - a.score);
+            const maxKeep = detailMode === 'fine' ? 920 : (detailMode === 'balanced' ? 660 : 480);
+            const kept = chains.slice(0, maxKeep);
+
+            const n = kept.length;
+            const cut1 = Math.max(1, Math.floor(n * 0.20));
+            const cut2 = Math.max(cut1 + 1, Math.floor(n * 0.56));
+
+            // Cleanly allocate strokes across Stages 1..3 purely from the user's drawing (NO external shapes)
+            const s1 = [], s2 = [], s3 = [];
+            kept.forEach((ch, idx) => {
+                if (idx < cut1) {
+                    s1.push({ pts: ch.pts, color: '#64748b', width: 1.45, alpha: 0.68, isGuide: true });
+                } else if (idx < cut2) {
+                    s2.push({ pts: ch.pts, color: ch.inkCol, width: 2.15, alpha: 0.95, isGuide: false });
+                } else {
+                    s3.push({ pts: ch.pts, color: ch.inkCol, width: 1.32, alpha: 0.90, isGuide: false });
+                }
+            });
+
+            // Sort within each stage top-to-bottom for a natural drawing sequence
+            const byTop = (a, b) => a.pts[0].y - b.pts[0].y;
+            s1.sort(byTop); s2.sort(byTop); s3.sort(byTop);
+            return [s1, s2, s3, []];
+        }
+
+        function dlProcessTwoSheets() {
+            dlStopAnimation();
+            const sourceForLines = dlState.hasDrawing ? dlState.drawingCanvas : dlState.paperCanvas;
+            if (!sourceForLines) {
+                dlInitEmptyCanvas();
+                return;
+            }
+
+            // Comparison original is Sheet 1 Drawing if provided, else Sheet 2
+            dlState.origCanvas = sourceForLines;
+            dlState.origW = sourceForLines.width;
+            dlState.origH = sourceForLines.height;
+            dlState.origDataUrl = dlState.hasDrawing ? dlState.drawingDataUrl : dlState.paperDataUrl;
+
+            // Output / Export canvas matches Sheet 2 (Real Paper) dimensions when Sheet 2 is uploaded!
+            const targetCanvas = dlState.hasPaper ? dlState.paperCanvas : sourceForLines;
+            const dims = dlComputeEvenExportDims(targetCanvas.width, targetCanvas.height, 1280);
+            dlState.exportW = dims.w;
+            dlState.exportH = dims.h;
+            dlState.paintLayerCanvas = dlBuildPaintLayerCanvas(sourceForLines);
+            dlState.stages = dlExtractPrecisionStrokes(sourceForLines, dlState.transform.detail || 'clean');
+            dlState.userStrokes = [];
+            dlState.initialized = true;
+            dlState.currentStage = 4;
+            dlState.stageProgress = 1;
+
+            const mainC = document.getElementById('dlMainCanvas');
+            mainC.width = dims.w;
+            mainC.height = dims.h;
+            const modeTxt = (dlState.hasDrawing && dlState.hasPaper)
+                ? (settings.lang === 'en' ? 'Drawing + Real Paper' : 'الرسمة على الورقة الحقيقية')
+                : (dlState.hasPaper ? (settings.lang === 'en' ? 'Real Sheet Mode' : 'وضع الصورة الحقيقية') : (settings.lang === 'en' ? 'Clean Drawing Sheet' : 'ورقة صافية'));
+            document.getElementById('dlDimBadge').textContent = `${dims.w} × ${dims.h} px • ${modeTxt}`;
+
+            dlSyncStagePills();
+            dlRenderCurrentFrame();
+            dlRefreshDerivedViews();
+
+            const statusTxt = (dlState.hasDrawing && dlState.hasPaper)
+                ? (settings.lang === 'en' ? 'Both sheets aligned! High-precision steps drawn cleanly on your real paper ✓' : 'تم دمج الورقتين وتعليم الرسمة بدقة عالية داخل ورقتك الحقيقية ✓')
+                : (dlState.hasDrawing
+                    ? (settings.lang === 'en' ? 'Drawing extracted cleanly! Upload Sheet 2 (Real Paper) anytime to draw directly inside it ✓' : 'تم استخراج الرسمة بدقة! يمكنك رفع الورقة الحقيقية (2) الآن ليتم التعليم بداخلها ✓')
+                    : (settings.lang === 'en' ? 'Real sheet loaded! Upload Sheet 1 (Drawing) to teach its strokes onto this sheet ✓' : 'تم تحميل ورقتك الحقيقية! ارفع الآن الورقة 1 (صورة الرسمة) لتعليمها بداخلها ✓'));
+            setStatus('status18', statusTxt, true);
+        }
+
+        function dlDrawStrokeSubset(ctx, box, stroke, ratio, isCanvasSpace = false) {
+            const pts = stroke.pts;
+            if (!pts || pts.length < 2 || ratio <= 0) return null;
+            const totalSegs = pts.length - 1;
+            const exact = Math.min(totalSegs, Math.max(0.01, ratio * totalSegs));
+            const fullSegs = Math.floor(exact);
+            const frac = exact - fullSegs;
+
+            const toX = (nx) => isCanvasSpace ? nx * box.w : box.bx + nx * box.bw;
+            const toY = (ny) => isCanvasSpace ? ny * box.h : box.by + ny * box.bh;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.globalAlpha = stroke.alpha || 1;
+            ctx.strokeStyle = stroke.color || '#0f172a';
+            const scaleFactor = Math.max(0.7, Math.min(box.bw, box.bh) / 600);
+            ctx.lineWidth = Math.max(0.8, (stroke.width || 1.8) * scaleFactor);
+            if (stroke.isGuide) ctx.setLineDash([4 * scaleFactor, 4 * scaleFactor]);
+
+            ctx.moveTo(toX(pts[0].x), toY(pts[0].y));
+            let tip = { x: toX(pts[0].x), y: toY(pts[0].y) };
+            for (let i = 1; i <= fullSegs; i++) {
+                const px = toX(pts[i].x), py = toY(pts[i].y);
+                ctx.lineTo(px, py);
+                tip = { x: px, y: py };
+            }
+            if (frac > 0 && fullSegs < totalSegs) {
+                const p0 = pts[fullSegs], p1 = pts[fullSegs + 1];
+                const ix = toX(p0.x + (p1.x - p0.x) * frac);
+                const iy = toY(p0.y + (p1.y - p0.y) * frac);
+                ctx.lineTo(ix, iy);
+                tip = { x: ix, y: iy };
+            }
+            ctx.stroke();
+            ctx.restore();
+            return tip;
+        }
+
+        function dlRenderStateToCanvas(ctx, w, h, targetStage, progressInStage, opts = {}) {
+            const showLabels = typeof opts.showLabels === 'boolean'
+                ? opts.showLabels
+                : document.getElementById('dlIncludeLabels').checked;
+            const showPenTip = !!opts.showPenTip;
+
+            // 1. Background: Real uploaded Paper (Sheet 2) or pure clean white sheet (NO clutter!)
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            if (dlState.hasPaper && dlState.paperCanvas) {
+                ctx.drawImage(dlState.paperCanvas, 0, 0, w, h);
+            }
+            ctx.restore();
+
+            if (!dlState.hasDrawing && !dlState.hasPaper) return;
+
+            const box = dlGetPlacementBox(w, h);
+            const canvasBox = { bx: 0, by: 0, bw: box.bw, bh: box.bh, w, h };
+
+            // 2. Optional faint trace ghost (0% by default so paper stays 100% pure unless turned up)
+            const ghostAlpha = (dlState.transform.ghost || 0) / 100;
+            if (ghostAlpha > 0.005 && dlState.paintLayerCanvas) {
+                ctx.save();
+                ctx.globalAlpha = ghostAlpha;
+                if (dlState.hasPaper) ctx.globalCompositeOperation = 'multiply';
+                ctx.drawImage(dlState.paintLayerCanvas, box.bx, box.by, box.bw, box.bh);
+                ctx.restore();
+            }
+
+            let lastTip = null;
+            const drawGroup = (arr, prog, isCanvasSpace = false) => {
+                if (!arr || !arr.length || prog <= 0) return;
+                const countF = prog * arr.length;
+                const full = Math.floor(countF);
+                const part = countF - full;
+                for (let i = 0; i < full && i < arr.length; i++) {
+                    lastTip = dlDrawStrokeSubset(ctx, isCanvasSpace ? canvasBox : box, arr[i], 1, isCanvasSpace) || lastTip;
+                }
+                if (full < arr.length && part > 0) {
+                    lastTip = dlDrawStrokeSubset(ctx, isCanvasSpace ? canvasBox : box, arr[full], part, isCanvasSpace) || lastTip;
+                }
+            };
+
+            // Stage 1: Primary light pencil silhouette of the drawing (fades neatly by final ink finish)
+            if (targetStage < 4 || progressInStage < 0.85) {
+                drawGroup(dlState.stages[0], targetStage === 1 ? progressInStage : 1);
+            }
+
+            // Stage 4: Progressive clean paper-cutout color/tone transfer UNDER crisp ink outlines!
+            if (targetStage === 4 && dlState.paintLayerCanvas && progressInStage > 0.01) {
+                const revealH = Math.max(1, box.bh * Math.min(1, progressInStage));
+                const srcRevealH = Math.max(1, dlState.paintLayerCanvas.height * Math.min(1, progressInStage));
+                ctx.save();
+                ctx.globalAlpha = Math.min(0.92, 0.25 + 0.67 * progressInStage);
+                if (dlState.hasPaper) ctx.globalCompositeOperation = 'multiply';
+                ctx.drawImage(
+                    dlState.paintLayerCanvas,
+                    0, 0, dlState.paintLayerCanvas.width, srcRevealH,
+                    box.bx, box.by, box.bw, revealH
+                );
+                ctx.restore();
+            }
+
+            // Stage 2: Main Ink Outlines
+            if (targetStage >= 2) {
+                drawGroup(dlState.stages[1], targetStage === 2 ? progressInStage : 1);
+            }
+
+            // Stage 3: Fine Details
+            if (targetStage >= 3) {
+                drawGroup(dlState.stages[2], targetStage === 3 ? progressInStage : 1);
+            }
+
+            // User's interactive practice pen strokes
+            if (dlState.userStrokes.length && (targetStage === 4 || !opts.hideUserStrokes)) {
+                drawGroup(dlState.userStrokes, 1, true);
+            }
+
+            // Subtle animated pen tip during tutorial playback
+            if (showPenTip && lastTip) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(lastTip.x, lastTip.y, Math.max(4, Math.min(w, h) * 0.0085), 0, Math.PI * 2);
+                ctx.fillStyle = '#f0c419';
+                ctx.fill();
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = '#0a0a0a';
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Stage Label & Dimensions Bar (only rendered when checked)
+            if (showLabels) {
+                const lang = settings.lang === 'en' ? 'en' : 'ar';
+                const labels = DL_STAGE_LABELS[lang];
+                const labelTxt = opts.customLabel || labels[Math.max(0, Math.min(3, targetStage - 1))];
+                const padH = Math.max(28, Math.round(h * 0.05));
+                ctx.save();
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+                ctx.fillRect(0, h - padH, w, padH);
+                ctx.fillStyle = '#f0c419';
+                const fontPx = Math.max(12, Math.round(padH * 0.46));
+                ctx.font = `bold ${fontPx}px Segoe UI, Tahoma, Arial, sans-serif`;
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = 'center';
+                ctx.fillText(labelTxt, w / 2, h - padH / 2);
+                ctx.restore();
+            }
+        }
+
+        function dlRenderCurrentFrame() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) {
+                dlInitEmptyCanvas();
+                return;
+            }
+            const c = document.getElementById('dlMainCanvas');
+            const ctx = c.getContext('2d');
+            dlRenderStateToCanvas(ctx, c.width, c.height, dlState.currentStage, dlState.stageProgress, {
+                showPenTip: dlState.playing
+            });
+        }
+
+        function dlSyncStagePills() {
+            document.querySelectorAll('.dl-stage-pill').forEach(btn => {
+                const s = parseInt(btn.getAttribute('data-stage'), 10);
+                btn.classList.toggle('active', s === dlState.currentStage);
+            });
+        }
+
+        function dlJumpStage(stageNum) {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            dlStopAnimation();
+            dlState.currentStage = stageNum;
+            dlState.stageProgress = 1;
+            dlSyncStagePills();
+            dlRenderCurrentFrame();
+        }
+
+        function dlStopAnimation() {
+            dlState.playing = false;
+            if (dlState.rafId) cancelAnimationFrame(dlState.rafId);
+            dlState.rafId = 0;
+            const btn = document.getElementById('dlPlayBtn');
+            if (btn) btn.textContent = settings.lang === 'ar' ? '▶ تشغيل خطوات الرسم' : '▶ Play Drawing Steps';
+        }
+
+        function dlTogglePlay() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            if (dlState.playing) {
+                dlStopAnimation();
+                dlRenderCurrentFrame();
+                return;
+            }
+            dlState.playing = true;
+            dlState.animClock = 0;
+            dlState.lastTs = performance.now();
+            document.getElementById('dlPlayBtn').textContent = settings.lang === 'ar' ? '⏸ إيقاف مؤقت' : '⏸ Pause';
+
+            const totalSecs = 6.0;
+            const tick = (now) => {
+                if (!dlState.playing) return;
+                const speed = parseFloat(document.getElementById('dlSpeedSel').value) || 1;
+                const dt = Math.min(0.1, (now - dlState.lastTs) / 1000) * speed;
+                dlState.lastTs = now;
+                dlState.animClock += dt;
+                const norm = Math.min(1, dlState.animClock / totalSecs);
+                const scaled = norm * 4;
+                const st = Math.min(4, Math.floor(scaled) + 1);
+                const prog = norm >= 1 ? 1 : (scaled - Math.floor(scaled));
+                dlState.currentStage = st;
+                dlState.stageProgress = prog;
+                dlSyncStagePills();
+                dlRenderCurrentFrame();
+                if (norm < 1) {
+                    dlState.rafId = requestAnimationFrame(tick);
+                } else {
+                    dlStopAnimation();
+                    dlRenderCurrentFrame();
+                }
+            };
+            dlState.rafId = requestAnimationFrame(tick);
+        }
+
+        // Interactive Freehand Pen Overlay
+        (function setupDlPenCanvas() {
+            const c = document.getElementById('dlMainCanvas');
+            if (!c) return;
+            let activePenStroke = null;
+            const getNormPos = (e) => {
+                const rect = c.getBoundingClientRect();
+                return {
+                    x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+                    y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+                };
+            };
+            c.addEventListener('pointerdown', (e) => {
+                if (!document.getElementById('dlPenEnabled').checked || !dlState.initialized) return;
+                c.setPointerCapture(e.pointerId);
+                activePenStroke = {
+                    pts: [getNormPos(e)],
+                    color: document.getElementById('dlPenColor').value || '#1e293b',
+                    width: 3.2,
+                    alpha: 1,
+                    isGuide: false
+                };
+                dlState.userStrokes.push(activePenStroke);
+            });
+            c.addEventListener('pointermove', (e) => {
+                if (!activePenStroke) return;
+                activePenStroke.pts.push(getNormPos(e));
+                dlRenderCurrentFrame();
+            });
+            const endStroke = () => {
+                if (!activePenStroke) return;
+                activePenStroke = null;
+                dlRefreshDerivedViews();
+            };
+            c.addEventListener('pointerup', endStroke);
+            c.addEventListener('pointercancel', endStroke);
+        })();
+
+        function dlClearUserStrokes() {
+            dlState.userStrokes = [];
+            dlRenderCurrentFrame();
+            dlRefreshDerivedViews();
+        }
+
+        function dlSwitchTab(tab, btn) {
+            if (!dlState.initialized) dlInitEmptyCanvas();
+            document.querySelectorAll('#modal18 .mode-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            ['studio', 'compare', 'export'].forEach(t => {
+                document.getElementById('dlPane-' + t).style.display = t === tab ? 'block' : 'none';
+            });
+            if (tab === 'compare') dlRefreshDerivedViews();
+        }
+
+        function dlRenderStageDataUrl(stageNum, mime = 'image/png', quality = 0.95) {
+            const c = document.createElement('canvas');
+            c.width = dlState.exportW;
+            c.height = dlState.exportH;
+            const ctx = c.getContext('2d');
+            dlRenderStateToCanvas(ctx, c.width, c.height, stageNum, 1, {
+                showPenTip: false
+            });
+            return c.toDataURL(mime, quality);
+        }
+
+        function dlRenderCompletedBlob(mime = 'image/png', quality = 0.95) {
+            return new Promise((resolve) => {
+                const c = document.createElement('canvas');
+                c.width = dlState.exportW;
+                c.height = dlState.exportH;
+                const ctx = c.getContext('2d');
+                const lang = settings.lang === 'en' ? 'en' : 'ar';
+                dlRenderStateToCanvas(ctx, c.width, c.height, 4, 1, {
+                    showPenTip: false,
+                    customLabel: lang === 'en'
+                        ? `Completed Drawing (${dlState.exportW}×${dlState.exportH})`
+                        : `الرسمة المكتملة (${dlState.exportW}×${dlState.exportH})`
+                });
+                c.toBlob(resolve, mime, quality);
+            });
+        }
+
+        function dlRefreshDerivedViews() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) return;
+            const completedUrl = dlRenderStageDataUrl(4, 'image/png', 0.95);
+            document.getElementById('dlOrigPreviewImg').src = dlState.origDataUrl;
+            document.getElementById('dlCompletedPreviewImg').src = completedUrl;
+            document.getElementById('dlSliderBaseImg').src = completedUrl;
+            document.getElementById('dlSliderTopImg').src = dlState.origDataUrl;
+
+            const grid = document.getElementById('dlStagesGrid');
+            grid.innerHTML = '';
+            const lang = settings.lang === 'en' ? 'en' : 'ar';
+            const labels = DL_STAGE_LABELS[lang];
+            for (let s = 1; s <= 4; s++) {
+                const url = dlRenderStageDataUrl(s, 'image/png', 0.95);
+                const card = document.createElement('div');
+                card.className = 'dl-stage-card';
+                const lbl = document.createElement('div');
+                lbl.className = 'tool-label';
+                lbl.style.marginBottom = '0';
+                lbl.textContent = labels[s - 1];
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = labels[s - 1];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'copy-btn';
+                btn.style.padding = '8px 10px';
+                btn.textContent = lang === 'en' ? `Save Stage ${s} (PNG)` : `حفظ المرحلة ${s} (PNG)`;
+                btn.onclick = () => dlTriggerDownload(url, `draw-learn-stage-${s}.png`, true);
+                card.appendChild(lbl);
+                card.appendChild(img);
+                card.appendChild(btn);
+                grid.appendChild(card);
+            }
+        }
+
+        function dlToggleCompareMode() {
+            dlState.compareSliderMode = !dlState.compareSliderMode;
+            document.getElementById('dlCompareSideBySide').style.display = dlState.compareSliderMode ? 'none' : 'grid';
+            document.getElementById('dlCompareSliderWrap').style.display = dlState.compareSliderMode ? 'block' : 'none';
+            document.getElementById('dlCompareModeBtn').textContent = dlState.compareSliderMode
+                ? (settings.lang === 'en' ? 'Switch: Side-by-Side' : 'تبديل: عرض متجاور')
+                : (settings.lang === 'en' ? 'Switch: Drag Slider' : 'تبديل: سحب للمقارنة');
+        }
+
+        function dlUpdateCompareSlider(val) {
+            const pct = Math.max(0, Math.min(100, parseFloat(val) || 50));
+            document.getElementById('dlSliderTop').style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+            document.getElementById('dlSliderLine').style.left = pct + '%';
+        }
+
+        function dlTriggerDownload(urlOrBlob, filename, isDataUrl = false) {
+            const a = document.createElement('a');
+            let objUrl = '';
+            if (isDataUrl) {
+                a.href = urlOrBlob;
+            } else {
+                objUrl = URL.createObjectURL(urlOrBlob);
+                a.href = objUrl;
+            }
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            if (objUrl) setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+        }
+
+        async function dlDownloadCompleted(fmt) {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            const isJpg = fmt === 'jpg';
+            const mime = isJpg ? 'image/jpeg' : 'image/png';
+            const blob = await dlRenderCompletedBlob(mime, 0.95);
+            dlTriggerDownload(blob, `ali-jabbar-drawing.${isJpg ? 'jpg' : 'png'}`);
+            setStatus('status18', `تم تصدير الرسمة المكتملة بصيغة ${fmt.toUpperCase()} (${dlState.exportW}×${dlState.exportH}) ✓`, true);
+            showToast(`تم تحميل ${fmt.toUpperCase()} ✓`);
+        }
+
+        function dlDownloadAllStages() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            for (let s = 1; s <= 4; s++) {
+                setTimeout(() => {
+                    const url = dlRenderStageDataUrl(s, 'image/png', 0.95);
+                    dlTriggerDownload(url, `draw-learn-stage-${s}.png`, true);
+                }, (s - 1) * 260);
+            }
+            setStatus('status18', 'جاري حفظ جميع المراحل الـ 4 كصور منفصلة ✓', true);
+        }
+
+        async function dlShareCompleted() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            const blob = await dlRenderCompletedBlob('image/png', 0.95);
+            const file = new File([blob], 'ali-jabbar-drawing.png', { type: 'image/png' });
+
+            if (navigator.share) {
+                try {
+                    if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: 'Draw & Learn — Completed Drawing',
+                            text: 'Created with Ali Jabbar Draw & Learn',
+                            files: [file]
+                        });
+                        setStatus('status18', 'تمت المشاركة بنجاح ✓', true);
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            // Fallback: copy image to clipboard if supported, else download
+            if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+                try {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                    setStatus('status18', 'المشاركة المباشرة غير مدعومة على هذا المتصفح — تم نسخ الصورة للحافظة للمشاركة الفورية ✓', true);
+                    showToast('تم نسخ الصورة للحافظة ✓');
+                    return;
+                } catch (e) {}
+            }
+            dlTriggerDownload(blob, 'ali-jabbar-drawing.png');
+            setStatus('status18', 'تم تحميل الصورة لمشاركتها يدوياً (متصفحك لا يدعم Share Sheet للملفات)', true);
+        }
+
+        function dlExportProcessPDF() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            const origUrl = dlState.origDataUrl;
+            const completedUrl = dlRenderStageDataUrl(4, 'image/png', 0.95);
+            const lang = settings.lang === 'en' ? 'en' : 'ar';
+            const labels = DL_STAGE_LABELS[lang];
+            const stageUrls = [1, 2, 3, 4].map(s => dlRenderStageDataUrl(s, 'image/png', 0.95));
+
+            const win = window.open('', '_blank', 'width=920,height=780');
+            if (!win) {
+                setStatus('status18', 'يرجى السماح بالنوافذ المنبثقة لحفظ العملية كـ PDF', false);
+                return;
+            }
+            const title = lang === 'en' ? 'Draw & Learn — Complete Drawing Process' : 'ارسم وتعلّم — عملية الرسم الكاملة';
+            win.document.write(`<!DOCTYPE html>
+<html lang="${lang}" dir="${lang === 'en' ? 'ltr' : 'rtl'}">
+<head>
+<meta charset="UTF-8">
+<title>${title}</title>
+<style>
+    @page { size: A4; margin: 14mm; }
+    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #111827; margin: 0; padding: 12px; }
+    h1 { text-align: center; border-bottom: 2px solid #d4a017; padding-bottom: 8px; margin-bottom: 8px; font-size: 20px; }
+    .meta { text-align: center; color: #4b5563; font-size: 13px; margin-bottom: 18px; }
+    h2 { font-size: 16px; color: #1e293b; margin: 18px 0 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; page-break-inside: avoid; }
+    .stages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; text-align: center; page-break-inside: avoid; }
+    .card img { max-width: 100%; max-height: 270px; object-fit: contain; display: block; margin: 0 auto 6px; }
+    .cap { font-size: 13px; font-weight: 700; color: #1f2937; }
+</style>
+</head>
+<body>
+    <h1>${title}</h1>
+    <div class="meta">${dlState.exportW} × ${dlState.exportH} px • Ali Jabbar Draw & Learn</div>
+    <h2>${lang === 'en' ? 'Original vs. Completed Drawing' : 'المقارنة: الأصلية مقابل الرسمة المكتملة'}</h2>
+    <div class="cmp-grid">
+        <div class="card"><img src="${origUrl}"><div class="cap">${lang === 'en' ? 'Original Uploaded Image' : 'الصورة الأصلية المرفوعة'}</div></div>
+        <div class="card"><img src="${completedUrl}"><div class="cap">${lang === 'en' ? 'Completed Recreated Drawing' : 'الرسمة المكتملة المعاد إنشاؤها'}</div></div>
+    </div>
+    <h2>${lang === 'en' ? 'Step-by-Step Drawing Stages' : 'مراحل الرسم خطوة بخطوة'}</h2>
+    <div class="stages-grid">
+        ${stageUrls.map((u, idx) => `<div class="card"><img src="${u}"><div class="cap">${labels[idx]}</div></div>`).join('')}
+    </div>
+    <script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script>
+</body>
+</html>`);
+            win.document.close();
+            setStatus('status18', 'اختر "Save as PDF" لحفظ كامل خطوات الرسم والمقارنة ✓', true);
+        }
+
+        /* -------- Pure-JS ISO BMFF (MP4) Fast-Start Muxer for H.264 (avc1) -------- */
+        function mp4Concat(...arrays) {
+            let len = 0;
+            for (const a of arrays) len += a.length;
+            const out = new Uint8Array(len);
+            let off = 0;
+            for (const a of arrays) { out.set(a, off); off += a.length; }
+            return out;
+        }
+        function mp4Str(s) {
+            const b = new Uint8Array(s.length);
+            for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+            return b;
+        }
+        function mp4U16(v) { return new Uint8Array([(v >> 8) & 0xff, v & 0xff]); }
+        function mp4U32(v) { return new Uint8Array([(v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff]); }
+        function mp4Box(type, ...parts) {
+            const body = mp4Concat(...parts);
+            return mp4Concat(mp4U32(8 + body.length), mp4Str(type), body);
+        }
+        function mp4FullBox(type, ver, flags, ...parts) {
+            return mp4Box(type, new Uint8Array([ver & 0xff, (flags >> 16) & 0xff, (flags >> 8) & 0xff, flags & 0xff]), ...parts);
+        }
+
+        function buildMp4FromH264Chunks(chunks, avcCBytes, width, height, fps = 30) {
+            const timescale = 90000;
+            const tickPerFrame = Math.round(timescale / fps);
+            const totalDuration = chunks.length * tickPerFrame;
+
+            const ftyp = mp4Box('ftyp', mp4Str('isom'), mp4U32(0x200), mp4Str('isom'), mp4Str('iso2'), mp4Str('avc1'), mp4Str('mp41'));
+            const identityMatrix = mp4Concat(
+                mp4U32(0x00010000), mp4U32(0), mp4U32(0),
+                mp4U32(0), mp4U32(0x00010000), mp4U32(0),
+                mp4U32(0), mp4U32(0), mp4U32(0x40000000)
+            );
+
+            const mvhd = mp4FullBox('mvhd', 0, 0,
+                mp4U32(0), mp4U32(0), mp4U32(timescale), mp4U32(totalDuration),
+                mp4U32(0x00010000), mp4U16(0x0100), new Uint8Array(10),
+                identityMatrix, new Uint8Array(24), mp4U32(2)
+            );
+
+            const tkhd = mp4FullBox('tkhd', 0, 3,
+                mp4U32(0), mp4U32(0), mp4U32(1), mp4U32(0), mp4U32(totalDuration),
+                new Uint8Array(8), mp4U16(0), mp4U16(0), mp4U16(0), mp4U16(0),
+                identityMatrix, mp4U32(width << 16), mp4U32(height << 16)
+            );
+
+            const mdhd = mp4FullBox('mdhd', 0, 0,
+                mp4U32(0), mp4U32(0), mp4U32(timescale), mp4U32(totalDuration),
+                mp4U16(0x55c4), mp4U16(0)
+            );
+
+            const hdlr = mp4FullBox('hdlr', 0, 0,
+                mp4U32(0), mp4Str('vide'), new Uint8Array(12), mp4Str('VideoHandler\0')
+            );
+
+            const vmhd = mp4FullBox('vmhd', 0, 1, mp4U16(0), mp4U16(0), mp4U16(0), mp4U16(0));
+            const urlBox = mp4FullBox('url ', 0, 1);
+            const dref = mp4FullBox('dref', 0, 0, mp4U32(1), urlBox);
+            const dinf = mp4Box('dinf', dref);
+
+            const avc1 = mp4Box('avc1',
+                new Uint8Array(6), mp4U16(1),
+                mp4U16(0), mp4U16(0), new Uint8Array(12),
+                mp4U16(width), mp4U16(height),
+                mp4U32(0x00480000), mp4U32(0x00480000),
+                mp4U32(0), mp4U16(1), new Uint8Array(32),
+                mp4U16(0x0018), mp4U16(0xffff),
+                mp4Box('avcC', avcCBytes)
+            );
+            const stsd = mp4FullBox('stsd', 0, 0, mp4U32(1), avc1);
+            const stts = mp4FullBox('stts', 0, 0, mp4U32(1), mp4U32(chunks.length), mp4U32(tickPerFrame));
+
+            const keyIndices = [];
+            chunks.forEach((c, idx) => { if (c.isKey) keyIndices.push(idx + 1); });
+            if (!keyIndices.length) keyIndices.push(1);
+            const stss = mp4FullBox('stss', 0, 0, mp4U32(keyIndices.length), ...keyIndices.map(mp4U32));
+            const stsc = mp4FullBox('stsc', 0, 0, mp4U32(1), mp4U32(1), mp4U32(1), mp4U32(1));
+            const stsz = mp4FullBox('stsz', 0, 0, mp4U32(0), mp4U32(chunks.length), ...chunks.map(c => mp4U32(c.data.length)));
+
+            const buildMoovWithOffsets = (offsets) => {
+                const stco = mp4FullBox('stco', 0, 0, mp4U32(offsets.length), ...offsets.map(mp4U32));
+                const stbl = mp4Box('stbl', stsd, stts, stss, stsc, stsz, stco);
+                const minf = mp4Box('minf', vmhd, dinf, stbl);
+                const mdia = mp4Box('mdia', mdhd, hdlr, minf);
+                const trak = mp4Box('trak', tkhd, mdia);
+                return mp4Box('moov', mvhd, trak);
+            };
+
+            const dummyMoov = buildMoovWithOffsets(new Array(chunks.length).fill(0));
+            const mdatDataStart = ftyp.length + dummyMoov.length + 8;
+            const realOffsets = [];
+            let rel = 0;
+            for (const c of chunks) {
+                realOffsets.push(mdatDataStart + rel);
+                rel += c.data.length;
+            }
+            const realMoov = buildMoovWithOffsets(realOffsets);
+            const mdat = mp4Box('mdat', ...chunks.map(c => c.data));
+            return new Blob([ftyp, realMoov, mdat], { type: 'video/mp4' });
+        }
+
+        async function dlExportVideoMP4() {
+            if (!dlState.hasDrawing && !dlState.hasPaper) { dlRequireUploadMsg(); return; }
+            const btn = document.getElementById('dlBtnExportVideo');
+            const bar = document.getElementById('dlVideoProgressBar');
+            const fill = document.getElementById('dlVideoProgressFill');
+            const origBtnText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = settings.lang === 'ar' ? '⏳ جاري إنشاء فيديو الرسم MP4...' : '⏳ Encoding MP4 Video...';
+            bar.style.display = 'block';
+            fill.style.width = '4%';
+
+            try {
+                // Keep exact aspect ratio and even dimensions capped at max side 960 for H.264 compatibility
+                const vidDims = dlComputeEvenExportDims(dlState.origW, dlState.origH, 960);
+                const vw = vidDims.w, vh = vidDims.h;
+                const fps = 30;
+                const animFrames = 150; // 5s animated drawing
+                const holdFrames = 30;  // 1s completed drawing hold
+                const totalFrames = animFrames + holdFrames;
+
+                const offCan = document.createElement('canvas');
+                offCan.width = vw;
+                offCan.height = vh;
+                const offCtx = offCan.getContext('2d');
+
+                let finalBlob = null;
+                let fileExt = 'mp4';
+
+                // Tier 1: Frame-accurate WebCodecs H.264 -> True MP4
+                if (typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined') {
+                    const codecsToTry = ['avc1.420028', 'avc1.42001f', 'avc1.42E01E', 'avc1.4d0028'];
+                    let chosenCodec = null;
+                    for (const cStr of codecsToTry) {
+                        try {
+                            const sup = await VideoEncoder.isConfigSupported({
+                                codec: cStr, width: vw, height: vh, bitrate: 2500000, framerate: fps
+                            });
+                            if (sup && sup.supported) { chosenCodec = cStr; break; }
+                        } catch (e) {}
+                    }
+
+                    if (chosenCodec) {
+                        const encodedChunks = [];
+                        let avcCBytes = null;
+                        let encError = null;
+                        const encoder = new VideoEncoder({
+                            output: (chunk, metadata) => {
+                                const buf = new Uint8Array(chunk.byteLength);
+                                chunk.copyTo(buf);
+                                encodedChunks.push({ data: buf, isKey: chunk.type === 'key' });
+                                if (!avcCBytes && metadata && metadata.decoderConfig && metadata.decoderConfig.description) {
+                                    const d = metadata.decoderConfig.description;
+                                    avcCBytes = d instanceof ArrayBuffer ? new Uint8Array(d) : new Uint8Array(d.buffer, d.byteOffset, d.byteLength);
+                                }
+                            },
+                            error: (err) => { encError = err; }
+                        });
+                        encoder.configure({
+                            codec: chosenCodec,
+                            width: vw,
+                            height: vh,
+                            bitrate: 2500000,
+                            framerate: fps,
+                            avc: { format: 'avc' }
+                        });
+
+                        const frameDurUs = Math.round(1_000_000 / fps);
+                        for (let f = 0; f < totalFrames; f++) {
+                            if (encError) throw encError;
+                            const norm = Math.min(1, f / (animFrames - 1));
+                            const scaled = norm * 4;
+                            const stage = f >= animFrames ? 4 : Math.min(4, Math.floor(scaled) + 1);
+                            const prog = f >= animFrames ? 1 : (norm >= 1 ? 1 : scaled - Math.floor(scaled));
+
+                            dlRenderStateToCanvas(offCtx, vw, vh, stage, prog, {
+                                showPenTip: f < animFrames
+                            });
+                            const vf = new VideoFrame(offCan, { timestamp: f * frameDurUs, duration: frameDurUs });
+                            encoder.encode(vf, { keyFrame: f % 30 === 0 });
+                            vf.close();
+
+                            if (f % 6 === 0) {
+                                fill.style.width = Math.round(((f + 1) / totalFrames) * 90) + '%';
+                                await new Promise(r => setTimeout(r, 0));
+                            }
+                        }
+                        await encoder.flush();
+                        encoder.close();
+
+                        if (encodedChunks.length && avcCBytes) {
+                            finalBlob = buildMp4FromH264Chunks(encodedChunks, avcCBytes, vw, vh, fps);
+                        }
+                    }
+                }
+
+                // Tier 2 Fallback: MediaRecorder with native MP4 (e.g. Safari/iOS) or WebM
+                if (!finalBlob && typeof MediaRecorder !== 'undefined' && offCan.captureStream) {
+                    const mimeCandidates = [
+                        { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
+                        { mime: 'video/mp4', ext: 'mp4' },
+                        { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+                        { mime: 'video/webm', ext: 'webm' }
+                    ];
+                    const picked = mimeCandidates.find(c => MediaRecorder.isTypeSupported(c.mime));
+                    if (picked) {
+                        fileExt = picked.ext;
+                        const stream = offCan.captureStream(fps);
+                        const recChunks = [];
+                        const rec = new MediaRecorder(stream, { mimeType: picked.mime, videoBitsPerSecond: 2500000 });
+                        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+                        const donePromise = new Promise(res => { rec.onstop = res; });
+                        rec.start(150);
+
+                        for (let f = 0; f < totalFrames; f++) {
+                            const norm = Math.min(1, f / (animFrames - 1));
+                            const scaled = norm * 4;
+                            const stage = f >= animFrames ? 4 : Math.min(4, Math.floor(scaled) + 1);
+                            const prog = f >= animFrames ? 1 : (norm >= 1 ? 1 : scaled - Math.floor(scaled));
+                            dlRenderStateToCanvas(offCtx, vw, vh, stage, prog, { showPenTip: f < animFrames });
+                            fill.style.width = Math.round(((f + 1) / totalFrames) * 95) + '%';
+                            await new Promise(r => setTimeout(r, 1000 / fps));
+                        }
+                        rec.stop();
+                        await donePromise;
+                        finalBlob = new Blob(recChunks, { type: picked.mime.split(';')[0] });
+                    }
+                }
+
+                if (!finalBlob) {
+                    throw new Error(settings.lang === 'en' ? 'Video encoding is not supported in this browser' : 'هذا المتصفح لا يدعم ترميز الفيديو');
+                }
+
+                fill.style.width = '100%';
+                if (dlState.lastVideoUrl) URL.revokeObjectURL(dlState.lastVideoUrl);
+                dlState.lastVideoBlob = finalBlob;
+                dlState.lastVideoUrl = URL.createObjectURL(finalBlob);
+
+                const player = document.getElementById('dlVideoPlayer');
+                player.src = dlState.lastVideoUrl;
+                document.getElementById('dlVideoPreviewBox').style.display = 'block';
+
+                dlTriggerDownload(finalBlob, `ali-jabbar-draw-tutorial.${fileExt}`);
+                const sizeMb = (finalBlob.size / (1024 * 1024)).toFixed(2);
+                setStatus('status18', `تم تصدير وتحميل فيديو خطوات الرسم (${fileExt.toUpperCase()} — ${vw}×${vh} — ${sizeMb} MB) ✓`, true);
+                showToast(`تم تحميل فيديو ${fileExt.toUpperCase()} ✓`);
+            } catch (err) {
+                setStatus('status18', 'تعذر تصدير الفيديو: ' + (err.message || 'خطأ غير متوقع'), false);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = origBtnText;
+                setTimeout(() => { bar.style.display = 'none'; fill.style.width = '0%'; }, 800);
+            }
+        }
+
+        function dlResetTool() {
+            dlStopAnimation();
+            dlState.drawingCanvas = null;
+            dlState.drawingDataUrl = '';
+            dlState.hasDrawing = false;
+            dlState.paperCanvas = null;
+            dlState.paperDataUrl = '';
+            dlState.hasPaper = false;
+            dlState.paintLayerCanvas = null;
+            dlState.origCanvas = null;
+            dlState.origDataUrl = '';
+            dlState.stages = [[], [], [], []];
+            dlState.userStrokes = [];
+            const dIn = document.getElementById('dlDrawingInput'); if (dIn) dIn.value = '';
+            const pIn = document.getElementById('dlPaperInput'); if (pIn) pIn.value = '';
+            const dTh = document.getElementById('dlDrawingThumb'); if (dTh) { dTh.src = ''; dTh.style.display = 'none'; }
+            const pTh = document.getElementById('dlPaperThumb'); if (pTh) { pTh.src = ''; pTh.style.display = 'none'; }
+            const s1c = document.getElementById('dlSheet1Card'); if (s1c) s1c.classList.remove('uploaded');
+            const s2c = document.getElementById('dlSheet2Card'); if (s2c) s2c.classList.remove('uploaded');
+            const s1b = document.getElementById('dlSheet1Badge'); if (s1b) s1b.textContent = 'اختياري / أساسي';
+            const s2b = document.getElementById('dlSheet2Badge'); if (s2b) s2b.textContent = 'الورقة المستهدفة';
+            document.getElementById('dlVideoPreviewBox').style.display = 'none';
+            const oImg = document.getElementById('dlOrigPreviewImg'); if (oImg) oImg.removeAttribute('src');
+            const cImg = document.getElementById('dlCompletedPreviewImg'); if (cImg) cImg.removeAttribute('src');
+            const stGrid = document.getElementById('dlStagesGrid'); if (stGrid) stGrid.innerHTML = '';
+            setStatus('status18', '');
+            dlInitEmptyCanvas();
+        }
+
+        /* ===================== Shared Zero-Bloat Mesh & ZIP Helpers (.3mf / .docx / .stl / .obj / .ply) ===================== */
+        async function readZipEntriesTextMap(arrayBuffer, filterFn) {
+            const view = new DataView(arrayBuffer);
+            const bytes = new Uint8Array(arrayBuffer);
+            // Find End of Central Directory (0x06054b50)
+            let eocd = -1;
+            for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65560); i--) {
+                if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+            }
+            if (eocd < 0) throw new Error('Invalid ZIP container');
+            const total = view.getUint16(eocd + 10, true);
+            let cdOff = view.getUint32(eocd + 16, true);
+            const decoder = new TextDecoder('utf-8');
+            const out = {};
+
+            for (let idx = 0; idx < total; idx++) {
+                if (view.getUint32(cdOff, true) !== 0x02014b50) break;
+                const method = view.getUint16(cdOff + 10, true);
+                const compSize = view.getUint32(cdOff + 20, true);
+                const nameLen = view.getUint16(cdOff + 28, true);
+                const extraLen = view.getUint16(cdOff + 30, true);
+                const commLen = view.getUint16(cdOff + 32, true);
+                const lfhOff = view.getUint32(cdOff + 42, true);
+                const name = decoder.decode(bytes.subarray(cdOff + 46, cdOff + 46 + nameLen));
+                cdOff += 46 + nameLen + extraLen + commLen;
+
+                if (filterFn && !filterFn(name)) continue;
+                if (view.getUint32(lfhOff, true) !== 0x04034b50) continue;
+                const lNameLen = view.getUint16(lfhOff + 26, true);
+                const lExtraLen = view.getUint16(lfhOff + 28, true);
+                const dataStart = lfhOff + 30 + lNameLen + lExtraLen;
+                const compBytes = bytes.subarray(dataStart, dataStart + compSize);
+
+                if (method === 0) {
+                    out[name] = decoder.decode(compBytes);
+                } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+                    const ds = new DecompressionStream('deflate-raw');
+                    const stream = new Blob([compBytes]).stream().pipeThrough(ds);
+                    const ab = await new Response(stream).arrayBuffer();
+                    out[name] = decoder.decode(ab);
+                }
+            }
+            return out;
+        }
+
+        function parseSTLBuffer(buffer) {
+            const bytes = new Uint8Array(buffer);
+            const dv = new DataView(buffer);
+            const tris = [];
+            let isBinary = false;
+            if (buffer.byteLength >= 84) {
+                const count = dv.getUint32(80, true);
+                if (84 + count * 50 === buffer.byteLength) isBinary = true;
+            }
+            if (!isBinary) {
+                const head = new TextDecoder().decode(bytes.subarray(0, Math.min(256, bytes.length))).trimStart();
+                if (!head.startsWith('solid') && buffer.byteLength >= 84) isBinary = true;
+            }
+            if (isBinary) {
+                const count = dv.getUint32(80, true);
+                let off = 84;
+                for (let i = 0; i < count && off + 50 <= buffer.byteLength; i++) {
+                    const v0 = [dv.getFloat32(off + 12, true), dv.getFloat32(off + 16, true), dv.getFloat32(off + 20, true)];
+                    const v1 = [dv.getFloat32(off + 24, true), dv.getFloat32(off + 28, true), dv.getFloat32(off + 32, true)];
+                    const v2 = [dv.getFloat32(off + 36, true), dv.getFloat32(off + 40, true), dv.getFloat32(off + 44, true)];
+                    tris.push([v0, v1, v2]);
+                    off += 50;
+                }
+            } else {
+                const text = new TextDecoder().decode(bytes);
+                const re = /vertex\s+([-+eE0-9.]+)\s+([-+eE0-9.]+)\s+([-+eE0-9.]+)/g;
+                const verts = [];
+                let m;
+                while ((m = re.exec(text)) !== null) {
+                    verts.push([parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])]);
+                    if (verts.length === 3) { tris.push([verts[0], verts[1], verts[2]]); verts.length = 0; }
+                }
+            }
+            return tris;
+        }
+
+        function parseOBJText(text) {
+            const verts = [];
+            const groups = {};
+            let curGroup = 'Main Body';
+            const lines = text.split(/\r?\n/);
+            for (const raw of lines) {
+                const l = raw.trim();
+                if (!l || l.startsWith('#')) continue;
+                const parts = l.split(/\s+/);
+                if (parts[0] === 'v' && parts.length >= 4) {
+                    verts.push([parseFloat(parts[1]), parseFloat(parts[2]), parseFloat(parts[3])]);
+                } else if ((parts[0] === 'g' || parts[0] === 'o') && parts[1]) {
+                    curGroup = parts.slice(1).join(' ');
+                } else if (parts[0] === 'f' && parts.length >= 4) {
+                    const idx = parts.slice(1).map(tok => {
+                        let k = parseInt(tok.split('/')[0], 10);
+                        return k < 0 ? verts.length + k : k - 1;
+                    });
+                    if (!groups[curGroup]) groups[curGroup] = [];
+                    for (let i = 1; i < idx.length - 1; i++) {
+                        const a = verts[idx[0]], b = verts[idx[i]], c = verts[idx[i + 1]];
+                        if (a && b && c) groups[curGroup].push([a, b, c]);
+                    }
+                }
+            }
+            return groups;
+        }
+
+        function parsePLYText(text) {
+            const lines = text.split(/\r?\n/);
+            let vCount = 0, fCount = 0, headerEnd = 0, isAscii = true;
+            for (let i = 0; i < lines.length; i++) {
+                const l = lines[i].trim();
+                if (l.startsWith('format ') && !l.includes('ascii')) isAscii = false;
+                if (l.startsWith('element vertex ')) vCount = parseInt(l.split(/\s+/)[2], 10) || 0;
+                if (l.startsWith('element face ')) fCount = parseInt(l.split(/\s+/)[2], 10) || 0;
+                if (l === 'end_header') { headerEnd = i + 1; break; }
+            }
+            if (!isAscii) throw new Error('Only ASCII PLY is supported locally; try STL/OBJ for binary');
+            const verts = [];
+            for (let i = 0; i < vCount && headerEnd + i < lines.length; i++) {
+                const p = lines[headerEnd + i].trim().split(/\s+/);
+                if (p.length >= 3) verts.push([parseFloat(p[0]), parseFloat(p[1]), parseFloat(p[2])]);
+            }
+            const tris = [];
+            for (let i = 0; i < fCount && headerEnd + vCount + i < lines.length; i++) {
+                const p = lines[headerEnd + vCount + i].trim().split(/\s+/).map(Number);
+                const cnt = p[0];
+                for (let k = 1; k < cnt - 1; k++) {
+                    const a = verts[p[1]], b = verts[p[1 + k]], c = verts[p[2 + k]];
+                    if (a && b && c) tris.push([a, b, c]);
+                }
+            }
+            return tris;
+        }
+
+        async function parse3MFBuffer(buffer) {
+            const files = await readZipEntriesTextMap(buffer, n => n.toLowerCase().endsWith('.model'));
+            const xmlText = Object.values(files)[0];
+            if (!xmlText) throw new Error('No .model found inside 3MF');
+            const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+            const objects = Array.from(doc.querySelectorAll('object'));
+            const parts = [];
+            objects.forEach((obj, idx) => {
+                const verts = [];
+                obj.querySelectorAll('vertices > vertex').forEach(v => {
+                    verts.push([parseFloat(v.getAttribute('x') || 0), parseFloat(v.getAttribute('y') || 0), parseFloat(v.getAttribute('z') || 0)]);
+                });
+                const tris = [];
+                obj.querySelectorAll('triangles > triangle').forEach(t => {
+                    const a = verts[parseInt(t.getAttribute('v1'), 10)];
+                    const b = verts[parseInt(t.getAttribute('v2'), 10)];
+                    const c = verts[parseInt(t.getAttribute('v3'), 10)];
+                    if (a && b && c) tris.push([a, b, c]);
+                });
+                if (tris.length) parts.push({ name: obj.getAttribute('name') || `3MF Part ${idx + 1}`, tris });
+            });
+            return parts;
+        }
+
+        // Parametric Geometry Builders (Zero-Bloat Primitives -> Real Triangulated Meshes)
+        function makeBoxTris(cx, cy, cz, sx, sy, sz) {
+            const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+            const p = [
+                [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz], [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+                [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz], [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+            ];
+            const quads = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[3,0,4,7]];
+            const tris = [];
+            for (const [a,b,c,d] of quads) { tris.push([p[a],p[b],p[c]], [p[a],p[c],p[d]]); }
+            return tris;
+        }
+
+        function makeCylinderTris(cx, cy, cz, rOuter, height, segs = 20, rInner = 0) {
+            const y0 = cy - height / 2, y1 = cy + height / 2;
+            const tris = [];
+            for (let i = 0; i < segs; i++) {
+                const a0 = (i / segs) * Math.PI * 2;
+                const a1 = ((i + 1) / segs) * Math.PI * 2;
+                const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+                const ob0 = [cx + rOuter * c0, y0, cz + rOuter * s0], ob1 = [cx + rOuter * c1, y0, cz + rOuter * s1];
+                const ot0 = [cx + rOuter * c0, y1, cz + rOuter * s0], ot1 = [cx + rOuter * c1, y1, cz + rOuter * s1];
+                tris.push([ob0, ot0, ot1], [ob0, ot1, ob1]);
+                if (rInner > 0.01) {
+                    const ib0 = [cx + rInner * c0, y0, cz + rInner * s0], ib1 = [cx + rInner * c1, y0, cz + rInner * s1];
+                    const it0 = [cx + rInner * c0, y1, cz + rInner * s0], it1 = [cx + rInner * c1, y1, cz + rInner * s1];
+                    tris.push([ib0, it1, it0], [ib0, ib1, it1]);
+                    tris.push([ot0, it0, it1], [ot0, it1, ot1]);
+                    tris.push([ob0, ib1, ib0], [ob0, ob1, ib1]);
+                } else {
+                    tris.push([[cx, y1, cz], ot0, ot1]);
+                    tris.push([[cx, y0, cz], ob1, ob0]);
+                }
+            }
+            return tris;
+        }
+
+        function computeTrisMetrics(tris) {
+            let minX = Infinity, minY = Infinity, minZ = Infinity;
+            let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+            let area = 0, vol6 = 0;
+            for (const [a, b, c] of tris) {
+                for (const p of [a, b, c]) {
+                    if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+                    if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+                    if (p[2] < minZ) minZ = p[2]; if (p[2] > maxZ) maxZ = p[2];
+                }
+                const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+                const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+                const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+                area += 0.5 * Math.hypot(cx, cy, cz);
+                vol6 += a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+            }
+            return {
+                min: [minX, minY, minZ],
+                max: [maxX, maxY, maxZ],
+                center: [(minX + maxX) / 2, (minY + maxY) / 2, (minZ + maxZ) / 2],
+                size: [maxX - minX, maxY - minY, maxZ - minZ],
+                area,
+                volCm3: Math.abs(vol6 / 6) / 1000
+            };
+        }
+
+        function exportTrisToSTLBinary(tris) {
+            const buf = new ArrayBuffer(84 + tris.length * 50);
+            const dv = new DataView(buf);
+            const hdr = 'AliJabbar-3D-Export';
+            for (let i = 0; i < hdr.length; i++) dv.setUint8(i, hdr.charCodeAt(i));
+            dv.setUint32(80, tris.length, true);
+            let off = 84;
+            for (const [a, b, c] of tris) {
+                const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+                const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+                let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+                const len = Math.hypot(nx, ny, nz) || 1;
+                dv.setFloat32(off, nx / len, true); dv.setFloat32(off + 4, ny / len, true); dv.setFloat32(off + 8, nz / len, true);
+                dv.setFloat32(off + 12, a[0], true); dv.setFloat32(off + 16, a[1], true); dv.setFloat32(off + 20, a[2], true);
+                dv.setFloat32(off + 24, b[0], true); dv.setFloat32(off + 28, b[1], true); dv.setFloat32(off + 32, b[2], true);
+                dv.setFloat32(off + 36, c[0], true); dv.setFloat32(off + 40, c[1], true); dv.setFloat32(off + 44, c[2], true);
+                dv.setUint16(off + 48, 0, true);
+                off += 50;
+            }
+            return new Blob([buf], { type: 'application/octet-stream' });
+        }
+
+        function exportTrisToSTLText(tris, name = 'model') {
+            const lines = [`solid ${name}`];
+            for (const [a, b, c] of tris) {
+                const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+                const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+                let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+                const len = Math.hypot(nx, ny, nz) || 1;
+                lines.push(`  facet normal ${(nx / len).toFixed(5)} ${(ny / len).toFixed(5)} ${(nz / len).toFixed(5)}`);
+                lines.push('    outer loop');
+                lines.push(`      vertex ${a[0].toFixed(4)} ${a[1].toFixed(4)} ${a[2].toFixed(4)}`);
+                lines.push(`      vertex ${b[0].toFixed(4)} ${b[1].toFixed(4)} ${b[2].toFixed(4)}`);
+                lines.push(`      vertex ${c[0].toFixed(4)} ${c[1].toFixed(4)} ${c[2].toFixed(4)}`);
+                lines.push('    endloop');
+                lines.push('  endfacet');
+            }
+            lines.push(`endsolid ${name}`);
+            return new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        }
+
+        function exportTrisToOBJ(tris, name = 'model') {
+            const lines = [`# Ali Jabbar 3D Converter`, `o ${name}`];
+            let vIdx = 1;
+            for (const [a, b, c] of tris) {
+                lines.push(`v ${a[0].toFixed(4)} ${a[1].toFixed(4)} ${a[2].toFixed(4)}`);
+                lines.push(`v ${b[0].toFixed(4)} ${b[1].toFixed(4)} ${b[2].toFixed(4)}`);
+                lines.push(`v ${c[0].toFixed(4)} ${c[1].toFixed(4)} ${c[2].toFixed(4)}`);
+                lines.push(`f ${vIdx} ${vIdx + 1} ${vIdx + 2}`);
+                vIdx += 3;
+            }
+            return new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        }
+
+        function exportTrisToPLY(tris) {
+            const header = [
+                'ply',
+                'format ascii 1.0',
+                `element vertex ${tris.length * 3}`,
+                'property float x',
+                'property float y',
+                'property float z',
+                `element face ${tris.length}`,
+                'property list uchar int vertex_indices',
+                'end_header'
+            ];
+            const verts = [], faces = [];
+            let idx = 0;
+            for (const [a, b, c] of tris) {
+                verts.push(`${a[0].toFixed(4)} ${a[1].toFixed(4)} ${a[2].toFixed(4)}`);
+                verts.push(`${b[0].toFixed(4)} ${b[1].toFixed(4)} ${b[2].toFixed(4)}`);
+                verts.push(`${c[0].toFixed(4)} ${c[1].toFixed(4)} ${c[2].toFixed(4)}`);
+                faces.push(`3 ${idx} ${idx + 1} ${idx + 2}`);
+                idx += 3;
+            }
+            return new Blob([header.concat(verts, faces).join('\n')], { type: 'text/plain;charset=utf-8' });
+        }
+
+        /* ===================== Tool 19: 3D & Exploded CAD Viewer ===================== */
+        const CAD_PALETTE = ['#f0c419', '#60a5fa', '#4ade80', '#f87171', '#c084fc', '#fb923c', '#2dd4bf'];
+        const cadState = {
+            parts: [], // { name, tris, color, visible, center, explodeOffset }
+            assemblyCenter: [0, 0, 0],
+            assemblyRadius: 1,
+            explodeFactor: 0,
+            yaw: 0.65,
+            pitch: 0.45,
+            zoom: 1,
+            selectedIdx: -1,
+            measureMode: false,
+            measurePts: [],
+            screenHits: [],
+            initialized: false
+        };
+
+        function cadLoadAssembly(partsList, label) {
+            cadState.initialized = true;
+            cadState.selectedIdx = -1;
+            cadState.measurePts = [];
+            document.getElementById('cadMeasureHud').textContent = '';
+
+            // Decimate very dense meshes for smooth 60fps pure-JS software rendering
+            const allTris = [];
+            cadState.parts = partsList.map((p, idx) => {
+                let tris = p.tris;
+                if (tris.length > 3500) {
+                    const stride = Math.ceil(tris.length / 3500);
+                    tris = tris.filter((_, k) => k % stride === 0);
+                }
+                tris.forEach(t => allTris.push(t));
+                const m = computeTrisMetrics(tris.length ? tris : [[[0,0,0],[1,0,0],[0,1,0]]]);
+                return {
+                    name: p.name || `Part ${idx + 1}`,
+                    tris,
+                    color: p.color || CAD_PALETTE[idx % CAD_PALETTE.length],
+                    visible: true,
+                    center: m.center,
+                    explodeOffset: [0, 0, 0]
+                };
+            });
+
+            const globalM = computeTrisMetrics(allTris.length ? allTris : [[[0,0,0],[1,0,0],[0,1,0]]]);
+            cadState.assemblyCenter = globalM.center;
+            cadState.assemblyRadius = Math.max(1, Math.hypot(...globalM.size) * 0.5);
+            const explodeScale = cadState.assemblyRadius * 1.15;
+
+            cadState.parts.forEach((p, idx) => {
+                const dx = p.center[0] - globalM.center[0];
+                const dy = p.center[1] - globalM.center[1];
+                const dz = p.center[2] - globalM.center[2];
+                const len = Math.hypot(dx, dy, dz);
+                if (len > 1e-4) {
+                    p.explodeOffset = [(dx / len) * explodeScale, (dy / len) * explodeScale, (dz / len) * explodeScale];
+                } else {
+                    const ang = (idx / Math.max(1, cadState.parts.length)) * Math.PI * 2;
+                    p.explodeOffset = [Math.cos(ang) * explodeScale * 0.6, (idx - 1) * explodeScale * 0.4, Math.sin(ang) * explodeScale * 0.6];
+                }
+            });
+
+            cadState.explodeFactor = 0;
+            document.getElementById('cadExplodeRange').value = 0;
+            document.getElementById('cadExplodeVal').textContent = '0%';
+            document.getElementById('cadHudInfo').textContent =
+                `${label} • ${cadState.parts.length} parts • ${allTris.length} tris (${globalM.size.map(v => v.toFixed(1)).join('×')} mm)`;
+
+            cadRenderTree();
+            cadResetView();
+        }
+
+        function cadLoadPreset(kind) {
+            if (kind === 'gearbox') {
+                const parts = [
+                    { name: 'Outer Housing Ring', color: '#64748b', tris: makeCylinderTris(0, 0, 0, 42, 24, 24, 32) },
+                    { name: 'Center Sun Gear', color: '#f0c419', tris: makeCylinderTris(0, 0, 0, 14, 28, 14, 5) },
+                    { name: 'Planet Gear A', color: '#60a5fa', tris: makeCylinderTris(23, 0, 0, 9, 22, 12, 3) },
+                    { name: 'Planet Gear B', color: '#4ade80', tris: makeCylinderTris(-11.5, 0, 20, 9, 22, 12, 3) },
+                    { name: 'Planet Gear C', color: '#fb923c', tris: makeCylinderTris(-11.5, 0, -20, 9, 22, 12, 3) },
+                    { name: 'Drive Shaft', color: '#cbd5e1', tris: makeCylinderTris(0, 20, 0, 5, 56, 16, 0) }
+                ];
+                cadLoadAssembly(parts, 'Planetary Gearbox');
+            } else {
+                const parts = [
+                    { name: 'Base Mounting Bracket', color: '#64748b', tris: makeBoxTris(0, -18, 0, 68, 8, 44) },
+                    { name: 'Motor Holder Frame', color: '#60a5fa', tris: makeBoxTris(0, 2, -10, 48, 36, 22) },
+                    { name: 'Servo Body Core', color: '#1e293b', tris: makeBoxTris(0, 4, 8, 40, 28, 20) },
+                    { name: 'Output Horn / Gear', color: '#f0c419', tris: makeCylinderTris(10, 22, 8, 10, 7, 18, 2) },
+                    { name: 'M3 Bolt Left', color: '#cbd5e1', tris: makeCylinderTris(-24, -10, 12, 3, 18, 8, 0) },
+                    { name: 'M3 Bolt Right', color: '#cbd5e1', tris: makeCylinderTris(24, -10, 12, 3, 18, 8, 0) }
+                ];
+                cadLoadAssembly(parts, 'Servo & Motor Holder');
+            }
+        }
+
+        function cadRenderTree() {
+            const tree = document.getElementById('cadPartsTree');
+            tree.innerHTML = '';
+            cadState.parts.forEach((p, idx) => {
+                const row = document.createElement('div');
+                row.className = 'cad-part-row' + (cadState.selectedIdx === idx ? ' selected' : '');
+                row.onclick = () => {
+                    cadState.selectedIdx = cadState.selectedIdx === idx ? -1 : idx;
+                    cadRenderTree();
+                    cadRender();
+                };
+                const left = document.createElement('div');
+                left.style.display = 'flex';
+                left.style.alignItems = 'center';
+                left.style.gap = '6px';
+                left.style.minWidth = '0';
+                const dot = document.createElement('span');
+                dot.className = 'cad-part-dot';
+                dot.style.background = p.color;
+                const nm = document.createElement('span');
+                nm.textContent = p.name;
+                nm.style.overflow = 'hidden';
+                nm.style.textOverflow = 'ellipsis';
+                nm.style.whiteSpace = 'nowrap';
+                left.appendChild(dot);
+                left.appendChild(nm);
+
+                const eye = document.createElement('button');
+                eye.type = 'button';
+                eye.className = 'mini-bar-btn';
+                eye.style.padding = '2px 6px';
+                eye.textContent = p.visible ? '👁️' : '🚫';
+                eye.onclick = (e) => {
+                    e.stopPropagation();
+                    p.visible = !p.visible;
+                    cadRenderTree();
+                    cadRender();
+                };
+                row.appendChild(left);
+                row.appendChild(eye);
+                tree.appendChild(row);
+            });
+        }
+
+        function cadSetExplode(val) {
+            cadState.explodeFactor = (parseFloat(val) || 0) / 100;
+            document.getElementById('cadExplodeVal').textContent = `${Math.round(cadState.explodeFactor * 100)}%`;
+            cadRender();
+        }
+
+        function cadResetView() {
+            cadState.yaw = 0.65;
+            cadState.pitch = 0.45;
+            cadState.zoom = 1;
+            cadRender();
+        }
+
+        function cadToggleMeasure() {
+            cadState.measureMode = !cadState.measureMode;
+            cadState.measurePts = [];
+            document.getElementById('cadMeasureBtn').style.borderColor = cadState.measureMode ? 'var(--gold)' : '';
+            document.getElementById('cadMeasureHud').textContent = cadState.measureMode
+                ? (settings.lang === 'ar' ? 'انقر نقطتين للقياس' : 'Click 2 points to measure') : '';
+            cadRender();
+        }
+
+        function cadProjectPt(pt, ox, oy, oz) {
+            const cx = cadState.assemblyCenter[0], cy = cadState.assemblyCenter[1], cz = cadState.assemblyCenter[2];
+            const wx = pt[0] + ox, wy = pt[1] + oy, wz = pt[2] + oz;
+            const x = wx - cx, y = wy - cy, z = wz - cz;
+            const cyaw = Math.cos(cadState.yaw), syaw = Math.sin(cadState.yaw);
+            const x1 = x * cyaw - z * syaw;
+            const z1 = x * syaw + z * cyaw;
+            const cp = Math.cos(cadState.pitch), sp = Math.sin(cadState.pitch);
+            const y2 = y * cp - z1 * sp;
+            const z2 = y * sp + z1 * cp;
+            const c = document.getElementById('cadCanvas');
+            const scale = (Math.min(c.width, c.height) * 0.42 / Math.max(1, cadState.assemblyRadius)) * cadState.zoom;
+            return {
+                sx: c.width / 2 + x1 * scale,
+                sy: c.height / 2 - y2 * scale,
+                depth: z2,
+                world: [wx, wy, wz]
+            };
+        }
+
+        function cadShadeHex(hex, factor) {
+            const clean = hex.replace('#', '');
+            const r = Math.min(255, Math.max(10, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
+            const g = Math.min(255, Math.max(10, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
+            const b = Math.min(255, Math.max(10, Math.round(parseInt(clean.slice(4, 6), 16) * factor)));
+            return `rgb(${r},${g},${b})`;
+        }
+
+        function cadRender() {
+            const c = document.getElementById('cadCanvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, c.width, c.height);
+            const mode = document.getElementById('cadRenderMode').value;
+
+            const faces = [];
+            cadState.screenHits = [];
+            cadState.parts.forEach((part, pIdx) => {
+                if (!part.visible) return;
+                const ox = part.explodeOffset[0] * cadState.explodeFactor;
+                const oy = part.explodeOffset[1] * cadState.explodeFactor;
+                const oz = part.explodeOffset[2] * cadState.explodeFactor;
+                const baseHex = cadState.selectedIdx === pIdx ? '#ef4444' : part.color;
+
+                for (let t = 0; t < part.tris.length; t++) {
+                    const [a, b, d] = part.tris[t];
+                    const pa = cadProjectPt(a, ox, oy, oz);
+                    const pb = cadProjectPt(b, ox, oy, oz);
+                    const pd = cadProjectPt(d, ox, oy, oz);
+                    const ux = pb.sx - pa.sx, uy = pb.sy - pa.sy;
+                    const vx = pd.sx - pa.sx, vy = pd.sy - pa.sy;
+                    const cross2d = ux * vy - uy * vx;
+                    if (mode === 'solid' && cross2d < 0) continue; // Backface cull in solid mode
+
+                    // Normal in view-ish space for directional lighting
+                    const wux = b[0] - a[0], wuy = b[1] - a[1], wuz = b[2] - a[2];
+                    const wvx = d[0] - a[0], wvy = d[1] - a[1], wvz = d[2] - a[2];
+                    let nx = wuy * wvz - wuz * wvy, ny = wuz * wvx - wux * wvz, nz = wux * wvy - wuy * wvx;
+                    const nLen = Math.hypot(nx, ny, nz) || 1;
+                    const light = 0.45 + 0.55 * Math.abs((nx * 0.45 + ny * 0.72 + nz * 0.52) / nLen);
+
+                    faces.push({
+                        pa, pb, pd,
+                        depth: (pa.depth + pb.depth + pd.depth) / 3,
+                        fill: cadShadeHex(baseHex, light),
+                        stroke: baseHex
+                    });
+                    if (t % 3 === 0) cadState.screenHits.push(pa, pb, pd);
+                }
+            });
+
+            faces.sort((f1, f2) => f1.depth - f2.depth);
+            for (const f of faces) {
+                ctx.beginPath();
+                ctx.moveTo(f.pa.sx, f.pa.sy);
+                ctx.lineTo(f.pb.sx, f.pb.sy);
+                ctx.lineTo(f.pd.sx, f.pd.sy);
+                ctx.closePath();
+                if (mode === 'solid') {
+                    ctx.fillStyle = f.fill;
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                } else if (mode === 'xray') {
+                    ctx.globalAlpha = 0.28;
+                    ctx.fillStyle = f.fill;
+                    ctx.fill();
+                    ctx.globalAlpha = 0.85;
+                    ctx.strokeStyle = f.stroke;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                    ctx.globalAlpha = 1;
+                } else {
+                    ctx.strokeStyle = f.stroke;
+                    ctx.lineWidth = 0.85;
+                    ctx.stroke();
+                }
+            }
+
+            // Measurement overlay
+            if (cadState.measurePts.length) {
+                const pts2d = cadState.measurePts.map(mp => {
+                    const part = cadState.parts[mp.partIdx] || { explodeOffset: [0,0,0] };
+                    return cadProjectPt(mp.local, part.explodeOffset[0]*cadState.explodeFactor, part.explodeOffset[1]*cadState.explodeFactor, part.explodeOffset[2]*cadState.explodeFactor);
+                });
+                ctx.save();
+                ctx.fillStyle = '#f97316';
+                pts2d.forEach(p => { ctx.beginPath(); ctx.arc(p.sx, p.sy, 5, 0, Math.PI * 2); ctx.fill(); });
+                if (pts2d.length === 2) {
+                    ctx.strokeStyle = '#f97316';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(pts2d[0].sx, pts2d[0].sy);
+                    ctx.lineTo(pts2d[1].sx, pts2d[1].sy);
+                    ctx.stroke();
+                    const w0 = pts2d[0].world, w1 = pts2d[1].world;
+                    const dist = Math.hypot(w1[0] - w0[0], w1[1] - w0[1], w1[2] - w0[2]);
+                    const label = `${dist.toFixed(2)} mm`;
+                    document.getElementById('cadMeasureHud').textContent = `📏 ${label}`;
+                    ctx.fillStyle = '#0a0a0a';
+                    const mx = (pts2d[0].sx + pts2d[1].sx) / 2, my = (pts2d[0].sy + pts2d[1].sy) / 2;
+                    ctx.fillRect(mx - 36, my - 12, 72, 22);
+                    ctx.fillStyle = '#f0c419';
+                    ctx.font = 'bold 12px Segoe UI, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(label, mx, my - 1);
+                }
+                ctx.restore();
+            }
+        }
+
+        // Pointer orbit, wheel zoom & measurement click
+        (function setupCadControls() {
+            const c = document.getElementById('cadCanvas');
+            if (!c) return;
+            let dragging = false, moved = false, lx = 0, ly = 0;
+            c.addEventListener('pointerdown', (e) => {
+                dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
+                c.setPointerCapture(e.pointerId);
+            });
+            c.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - lx, dy = e.clientY - ly;
+                if (Math.hypot(dx, dy) > 3) moved = true;
+                cadState.yaw += dx * 0.01;
+                cadState.pitch = Math.max(-1.45, Math.min(1.45, cadState.pitch + dy * 0.01));
+                lx = e.clientX; ly = e.clientY;
+                cadRender();
+            });
+            c.addEventListener('pointerup', (e) => {
+                dragging = false;
+                if (!moved && cadState.measureMode && cadState.screenHits.length) {
+                    const rect = c.getBoundingClientRect();
+                    const cx = (e.clientX - rect.left) * (c.width / rect.width);
+                    const cy = (e.clientY - rect.top) * (c.height / rect.height);
+                    let best = null, bestD = 900;
+                    for (const h of cadState.screenHits) {
+                        const d = (h.sx - cx) ** 2 + (h.sy - cy) ** 2;
+                        if (d < bestD) { bestD = d; best = h; }
+                    }
+                    if (best) {
+                        if (cadState.measurePts.length >= 2) cadState.measurePts = [];
+                        cadState.measurePts.push({ partIdx: 0, local: best.world });
+                        cadRender();
+                    }
+                }
+            });
+            c.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                cadState.zoom = Math.max(0.3, Math.min(5, cadState.zoom * (e.deltaY > 0 ? 0.9 : 1.1)));
+                cadRender();
+            }, { passive: false });
+        })();
+
+        function cadTakeScreenshot() {
+            const c = document.getElementById('cadCanvas');
+            c.toBlob(blob => {
+                dlTriggerDownload(blob, 'ali-jabbar-cad-view.png');
+                setStatus('status19', 'تم حفظ لقطة شاشة النموذج (PNG) ✓', true);
+            }, 'image/png');
+        }
+
+        let occtLoaderPromise = null;
+        function loadOcctFromCDN() {
+            if (window.occtimportjs) return Promise.resolve(window.occtimportjs);
+            if (occtLoaderPromise) return occtLoaderPromise;
+            occtLoaderPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js';
+                s.onload = () => resolve(window.occtimportjs);
+                s.onerror = () => reject(new Error('تعذر تحميل محرك STEP/IGES من CDN (يحتاج اتصال إنترنت للمرة الأولى)'));
+                document.head.appendChild(s);
+            });
+            return occtLoaderPromise;
+        }
+
+        async function cadHandleFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const ext = file.name.split('.').pop().toLowerCase();
+            setStatus('status19', 'جاري تحليل النموذج ثلاثي الأبعاد...', true);
+            try {
+                const ab = await file.arrayBuffer();
+                if (ext === 'stl') {
+                    const tris = parseSTLBuffer(ab);
+                    if (!tris.length) throw new Error('ملف STL فارغ');
+                    cadLoadAssembly([{ name: file.name, tris }], file.name);
+                } else if (ext === 'obj') {
+                    const groups = parseOBJText(new TextDecoder().decode(ab));
+                    const parts = Object.entries(groups).map(([name, tris]) => ({ name, tris }));
+                    if (!parts.length) throw new Error('ملف OBJ فارغ');
+                    cadLoadAssembly(parts, file.name);
+                } else if (ext === 'ply') {
+                    const tris = parsePLYText(new TextDecoder().decode(ab));
+                    if (!tris.length) throw new Error('ملف PLY فارغ');
+                    cadLoadAssembly([{ name: file.name, tris }], file.name);
+                } else if (ext === '3mf') {
+                    const parts = await parse3MFBuffer(ab);
+                    if (!parts.length) throw new Error('ملف 3MF فارغ');
+                    cadLoadAssembly(parts, file.name);
+                } else if (['step', 'stp', 'iges', 'igs', 'brep'].includes(ext)) {
+                    setStatus('status19', 'جاري تحميل محرك OpenCASCADE WebAssembly لقراءة ملف ' + ext.toUpperCase() + '...', true);
+                    const occtFactory = await loadOcctFromCDN();
+                    const occt = await occtFactory({
+                        locateFile: (p) => `https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/${p}`
+                    });
+                    const bytes = new Uint8Array(ab);
+                    const res = (ext === 'step' || ext === 'stp')
+                        ? occt.ReadStepFile(bytes, null)
+                        : (ext === 'iges' || ext === 'igs')
+                            ? occt.ReadIgesFile(bytes, null)
+                            : occt.ReadBrepFile(bytes, null);
+                    if (!res || !res.success || !res.meshes || !res.meshes.length) {
+                        throw new Error('لم يتم العثور على مجسمات صالحة داخل ملف CAD');
+                    }
+                    const parts = res.meshes.map((m, idx) => {
+                        const pos = m.attributes.position.array;
+                        const ind = m.index.array;
+                        const tris = [];
+                        for (let i = 0; i < ind.length; i += 3) {
+                            const i0 = ind[i] * 3, i1 = ind[i + 1] * 3, i2 = ind[i + 2] * 3;
+                            tris.push([[pos[i0], pos[i0 + 1], pos[i0 + 2]], [pos[i1], pos[i1 + 1], pos[i1 + 2]], [pos[i2], pos[i2 + 1], pos[i2 + 2]]]);
+                        }
+                        const col = m.color ? `rgb(${Math.round(m.color[0]*255)},${Math.round(m.color[1]*255)},${Math.round(m.color[2]*255)})` : CAD_PALETTE[idx % CAD_PALETTE.length];
+                        return { name: m.name || `CAD Part ${idx + 1}`, tris, color: col };
+                    });
+                    cadLoadAssembly(parts, file.name);
+                } else {
+                    throw new Error('صيغة غير مدعومة');
+                }
+                setStatus('status19', `تم تحميل ${file.name} بنجاح ✓`, true);
+            } catch (err) {
+                setStatus('status19', err.message || 'تعذر قراءة الملف', false);
+            }
+        }
+
+        /* ===================== Tool 20: STEP Parts Catalog & Parametric Generator (step.parts) ===================== */
+        const STEP_CATALOG_ITEMS = [
+            { id: 'din913', code: 'DIN 913', name: 'Set Screw / Grub Screw', cat: 'fastener', shape: 'cylinder', defD: 4, defL: 10 },
+            { id: 'iso4762', code: 'ISO 4762 / DIN 912', name: 'Hex Socket Head Cap Screw', cat: 'fastener', shape: 'bolt', defD: 6, defL: 25 },
+            { id: 'din934', code: 'DIN 934 / ISO 4032', name: 'Hexagon Nut', cat: 'fastener', shape: 'hexnut', defD: 8, defL: 6.5 },
+            { id: 'din125', code: 'DIN 125 / ISO 7089', name: 'Flat Washer', cat: 'fastener', shape: 'ring', defD: 12, defL: 2 },
+            { id: 'b608', code: 'ISO 15 — 608-2RS', name: 'Deep Groove Ball Bearing (22×8×7)', cat: 'bearing', shape: 'bearing', defD: 22, defL: 7 },
+            { id: 'b6205', code: 'ISO 15 — 6205-2RS', name: 'Industrial Ball Bearing (52×25×15)', cat: 'bearing', shape: 'bearing', defD: 52, defL: 15 },
+            { id: 'alu2020', code: 'V-Slot / T-Slot 2020', name: '2020 Aluminum Extrusion Profile', cat: 'profile', shape: 'box', defD: 20, defL: 100 },
+            { id: 'standoff', code: 'M3 Hex Standoff', name: 'PCB Brass Spacer / Standoff', cat: 'profile', shape: 'hexnut', defD: 5.5, defL: 15 },
+            { id: 'gt2', code: 'GT2 20T Pulley', name: 'Timing Belt Pulley (5mm Bore)', cat: 'motion', shape: 'bearing', defD: 16, defL: 14 },
+            { id: 'fan120', code: '120mm Axial Fan Frame', name: '120mm Cooling Fan & Plenum', cat: 'thermal', shape: 'ring', defD: 120, defL: 25 }
+        ];
+        const partsState = { selected: STEP_CATALOG_ITEMS[1], initialized: false };
+
+        function partsInit() {
+            partsState.initialized = true;
+            selectCatalogPart(partsState.selected.id);
+            renderPartsCatalog();
+        }
+
+        function renderPartsCatalog() {
+            const q = (document.getElementById('partsSearchInput').value || '').trim().toLowerCase();
+            const cat = document.getElementById('partsCatFilter').value;
+            const list = document.getElementById('partsCatalogList');
+            list.innerHTML = '';
+            STEP_CATALOG_ITEMS.filter(it => {
+                const catOk = cat === 'all' || it.cat === cat;
+                const qOk = !q || it.name.toLowerCase().includes(q) || it.code.toLowerCase().includes(q);
+                return catOk && qOk;
+            }).forEach(it => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'part-catalog-card' + (partsState.selected && partsState.selected.id === it.id ? ' active' : '');
+                btn.innerHTML = `<strong>${it.code}</strong><small>${it.name}</small>`;
+                btn.onclick = () => selectCatalogPart(it.id);
+                list.appendChild(btn);
+            });
+        }
+
+        function selectCatalogPart(id) {
+            const found = STEP_CATALOG_ITEMS.find(x => x.id === id);
+            if (!found) return;
+            partsState.selected = found;
+            document.getElementById('selectedPartTitle').textContent = `${found.code} — ${found.name}`;
+            document.getElementById('partDiameter').value = found.defD;
+            document.getElementById('partLength').value = found.defL;
+            renderPartsCatalog();
+        }
+
+        function buildParametricPartTris() {
+            const p = partsState.selected || STEP_CATALOG_ITEMS[0];
+            const d = Math.max(2, parseFloat(document.getElementById('partDiameter').value) || p.defD);
+            const l = Math.max(2, parseFloat(document.getElementById('partLength').value) || p.defL);
+            if (p.shape === 'box') return makeBoxTris(0, 0, 0, d, l, d);
+            if (p.shape === 'hexnut') return makeCylinderTris(0, 0, 0, d / 2, l, 6, d * 0.28);
+            if (p.shape === 'ring' || p.shape === 'bearing') return makeCylinderTris(0, 0, 0, d / 2, l, 28, d * 0.22);
+            if (p.shape === 'bolt') {
+                return [
+                    ...makeCylinderTris(0, l / 2 + d * 0.4, 0, d * 0.78, d * 0.8, 18, 0),
+                    ...makeCylinderTris(0, 0, 0, d / 2, l, 20, 0)
+                ];
+            }
+            return makeCylinderTris(0, 0, 0, d / 2, l, 20, 0);
+        }
+
+        function buildParametricISO10303Step(tris, partName) {
+            // Valid AP214 ISO-10303-21 STEP faceted B-rep file
+            const lines = [
+                'ISO-10303-21;',
+                'HEADER;',
+                `FILE_DESCRIPTION(('Ali Jabbar Parametric STEP Part: ${partName}'),'2;1');`,
+                `FILE_NAME('${partName}.step','${new Date().toISOString()}',('Ali Jabbar'),('Engineering Tools'),'','','');`,
+                `FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));`,
+                'ENDSEC;',
+                'DATA;',
+                `#1=APPLICATION_CONTEXT('automotive design');`,
+                `#2=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');`,
+                `#3=PRODUCT('${partName}','${partName}','',(#4));`,
+                `#4=PRODUCT_CONTEXT('',#1,'mechanical');`,
+                `#5=PRODUCT_DEFINITION_FORMATION('','',#3);`,
+                `#6=PRODUCT_DEFINITION('design','',#5,#2);`,
+                `#7=PRODUCT_DEFINITION_SHAPE('','',#6);`
+            ];
+            let id = 10;
+            const faceIds = [];
+            for (const [a, b, c] of tris) {
+                const p1 = id++, p2 = id++, p3 = id++;
+                const v1 = id++, v2 = id++, v3 = id++;
+                const e1 = id++, e2 = id++, e3 = id++;
+                const oe1 = id++, oe2 = id++, oe3 = id++;
+                const loop = id++, bound = id++, face = id++;
+                lines.push(`#${p1}=CARTESIAN_POINT('',(${a[0].toFixed(3)},${a[1].toFixed(3)},${a[2].toFixed(3)}));`);
+                lines.push(`#${p2}=CARTESIAN_POINT('',(${b[0].toFixed(3)},${b[1].toFixed(3)},${b[2].toFixed(3)}));`);
+                lines.push(`#${p3}=CARTESIAN_POINT('',(${c[0].toFixed(3)},${c[1].toFixed(3)},${c[2].toFixed(3)}));`);
+                lines.push(`#${v1}=VERTEX_POINT('',#${p1});`);
+                lines.push(`#${v2}=VERTEX_POINT('',#${p2});`);
+                lines.push(`#${v3}=VERTEX_POINT('',#${p3});`);
+                lines.push(`#${e1}=EDGE_CURVE('',#${v1},#${v2},#8,.T.);`);
+                lines.push(`#${e2}=EDGE_CURVE('',#${v2},#${v3},#8,.T.);`);
+                lines.push(`#${e3}=EDGE_CURVE('',#${v3},#${v1},#8,.T.);`);
+                lines.push(`#${oe1}=ORIENTED_EDGE('',*,*,#${e1},.T.);`);
+                lines.push(`#${oe2}=ORIENTED_EDGE('',*,*,#${e2},.T.);`);
+                lines.push(`#${oe3}=ORIENTED_EDGE('',*,*,#${e3},.T.);`);
+                lines.push(`#${loop}=POLY_LOOP('',(#${p1},#${p2},#${p3}));`);
+                lines.push(`#${bound}=FACE_OUTER_BOUND('',#${loop},.T.);`);
+                lines.push(`#${face}=FACE_SURFACE('',#${bound},#9,.T.);`);
+                faceIds.push(`#${face}`);
+            }
+            lines.splice(14, 0,
+                `#8=LINE('',#10,#999);`,
+                `#999=VECTOR('',#998,1.);`,
+                `#998=DIRECTION('',(0.,0.,1.));`,
+                `#9=PLANE('',#997);`,
+                `#997=AXIS2_PLACEMENT_3D('',#10,#998,#996);`,
+                `#996=DIRECTION('',(1.,0.,0.));`
+            );
+            const shellId = id++, brepId = id++, repId = id++;
+            lines.push(`#${shellId}=CLOSED_SHELL('',(${faceIds.join(',')}));`);
+            lines.push(`#${brepId}=FACETED_BREP('${partName}',#${shellId});`);
+            lines.push(`#${repId}=SHAPE_REPRESENTATION('${partName}',(#${brepId}),#995);`);
+            lines.push(`#995=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#994))GLOBAL_UNIT_ASSIGNED_CONTEXT((#993))REPRESENTATION_CONTEXT('Context3D','3D'));`);
+            lines.push(`#994=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.01),#993,'distance_accuracy_value','');`);
+            lines.push(`#993=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));`);
+            lines.push(`#${id}=SHAPE_DEFINITION_REPRESENTATION(#7,#${repId});`);
+            lines.push('ENDSEC;', 'END-ISO-10303-21;');
+            return new Blob([lines.join('\n')], { type: 'application/step' });
+        }
+
+        function exportSelectedPart(fmt) {
+            const p = partsState.selected || STEP_CATALOG_ITEMS[0];
+            const tris = buildParametricPartTris();
+            const safeName = `${p.id}_${document.getElementById('partDiameter').value}x${document.getElementById('partLength').value}`;
+            if (fmt === 'stl') {
+                dlTriggerDownload(exportTrisToSTLBinary(tris), `${safeName}.stl`);
+                setStatus('status20', `تم تصدير ${safeName}.stl بنجاح ✓`, true);
+            } else {
+                dlTriggerDownload(buildParametricISO10303Step(tris, safeName), `${safeName}.step`);
+                setStatus('status20', `تم تصدير ${safeName}.step (ISO-10303-21) بنجاح ✓`, true);
+            }
+        }
+
+        function previewSelectedPartIn3D() {
+            const p = partsState.selected || STEP_CATALOG_ITEMS[0];
+            const tris = buildParametricPartTris();
+            closeModal('modal20');
+            setTimeout(() => {
+                openModal('modal19');
+                cadLoadAssembly([{ name: `${p.code} (${document.getElementById('partDiameter').value}×${document.getElementById('partLength').value}mm)`, tris }], p.code);
+            }, 260);
+        }
+
+        /* ===================== Tool 21: 3D Model Inspector & Converter (models-main) ===================== */
+        const m3dState = { tris: null, name: 'model', mesh: false };
+
+        function m3dLoadSample() {
+            const tris = [
+                ...makeBoxTris(0, 0, 0, 40, 20, 40),
+                ...makeCylinderTris(0, 20, 0, 12, 24, 20, 5)
+            ];
+            m3dApplyParsed(tris, 'benchmark-flange.stl', 'STL (Sample)');
+        }
+
+        function m3dApplyParsed(tris, fileName, fmtLabel) {
+            m3dState.tris = tris;
+            m3dState.name = fileName.replace(/\.[^/.]+$/, '');
+            m3dState.mesh = true;
+            const m = computeTrisMetrics(tris);
+            document.getElementById('m3dTris').textContent = tris.length.toLocaleString();
+            document.getElementById('m3dVerts').textContent = (tris.length * 3).toLocaleString();
+            document.getElementById('m3dVol').textContent = m.volCm3.toFixed(2);
+            document.getElementById('m3dFormat').textContent = fmtLabel;
+            document.getElementById('m3dBoundsOut').textContent =
+                `الأبعاد (X × Y × Z): ${m.size[0].toFixed(2)} × ${m.size[1].toFixed(2)} × ${m.size[2].toFixed(2)} mm\n` +
+                `مساحة السطح: ${(m.area / 100).toFixed(2)} cm² | المركز: (${m.center.map(v => v.toFixed(1)).join(', ')})`;
+            setStatus('status21', `تم فحص ${fileName} ✓`, true);
+        }
+
+        async function m3dHandleUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const ext = file.name.split('.').pop().toLowerCase();
+            try {
+                const ab = await file.arrayBuffer();
+                if (ext === 'stl') {
+                    m3dApplyParsed(parseSTLBuffer(ab), file.name, 'STL');
+                } else if (ext === 'obj') {
+                    const groups = parseOBJText(new TextDecoder().decode(ab));
+                    m3dApplyParsed(Object.values(groups).flat(), file.name, 'OBJ');
+                } else if (ext === 'ply') {
+                    m3dApplyParsed(parsePLYText(new TextDecoder().decode(ab)), file.name, 'PLY');
+                } else if (ext === '3mf') {
+                    const parts = await parse3MFBuffer(ab);
+                    m3dApplyParsed(parts.flatMap(p => p.tris), file.name, '3MF');
+                } else {
+                    throw new Error('استخدم STL / OBJ / PLY / 3MF');
+                }
+            } catch (err) {
+                setStatus('status21', err.message || 'تعذر فحص الملف', false);
+            }
+        }
+
+        function m3dConvertAndDownload(targetFmt) {
+            if (!m3dState.tris || !m3dState.tris.length) {
+                setStatus('status21', 'ارفع نموذجاً ثلاثي الأبعاد أولاً', false);
+                return;
+            }
+            if (targetFmt === 'stl-bin') {
+                dlTriggerDownload(exportTrisToSTLBinary(m3dState.tris), `${m3dState.name}.stl`);
+            } else if (targetFmt === 'stl-ascii') {
+                dlTriggerDownload(exportTrisToSTLText(m3dState.tris, m3dState.name), `${m3dState.name}-ascii.stl`);
+            } else if (targetFmt === 'obj') {
+                dlTriggerDownload(exportTrisToOBJ(m3dState.tris, m3dState.name), `${m3dState.name}.obj`);
+            } else if (targetFmt === 'ply') {
+                dlTriggerDownload(exportTrisToPLY(m3dState.tris), `${m3dState.name}.ply`);
+            }
+            setStatus('status21', `تم التحويل والتحميل بصيغة ${targetFmt.toUpperCase()} ✓`, true);
+        }
+
+        function m3dOpenInViewer() {
+            if (!m3dState.tris || !m3dState.tris.length) return;
+            const tris = m3dState.tris, name = m3dState.name;
+            closeModal('modal21');
+            setTimeout(() => {
+                openModal('modal19');
+                cadLoadAssembly([{ name, tris }], name);
+            }, 260);
+        }
+
+        /* ===================== Tool 22: Universal Document Converter (jodconverter-inspired) ===================== */
+        function docLoadExample() {
+            document.getElementById('docFromFmt').value = 'md';
+            document.getElementById('docSourceInput').value =
+                '# تقرير هندسي سريع\n\n## الملخص التنفيذي\nهذا مستند تجريبي يوضح إمكانية التحويل الفوري بين **Markdown** و **HTML** و **Word** و **PDF** محلياً داخل المتصفح.\n\n- يدعم اللغة العربية RTL\n- يشتغل 100% بدون سيرفر\n- يحافظ على العناوين والقوائم';
+            docConvertPreview();
+        }
+
+        async function docHandleUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const ext = file.name.split('.').pop().toLowerCase();
+            try {
+                if (ext === 'docx') {
+                    const ab = await file.arrayBuffer();
+                    const files = await readZipEntriesTextMap(ab, n => n === 'word/document.xml');
+                    const xmlStr = files['word/document.xml'];
+                    if (!xmlStr) throw new Error('لم يتم العثور على word/document.xml داخل الملف');
+                    const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+                    const paras = [];
+                    doc.querySelectorAll('p').forEach(p => {
+                        const txt = Array.from(p.querySelectorAll('t')).map(t => t.textContent).join('');
+                        if (txt.trim()) paras.push(txt.trim());
+                    });
+                    document.getElementById('docFromFmt').value = 'txt';
+                    document.getElementById('docSourceInput').value = paras.join('\n\n');
+                    setStatus('status22', `تم استخراج النص من ${file.name} بنجاح ✓`, true);
+                } else {
+                    const txt = await file.text();
+                    document.getElementById('docFromFmt').value =
+                        (ext === 'html' || ext === 'htm') ? 'html' : (ext === 'md' || ext === 'markdown') ? 'md' : ext === 'csv' ? 'csv' : 'txt';
+                    document.getElementById('docSourceInput').value = txt;
+                    setStatus('status22', `تم تحميل ${file.name} ✓`, true);
+                }
+                docConvertPreview();
+            } catch (err) {
+                setStatus('status22', err.message || 'تعذر قراءة المستند', false);
+            }
+        }
+
+        function mdToBasicHtml(md) {
+            const esc = s => s.replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+            return md.split(/\r?\n/).map(line => {
+                const t = line.trim();
+                if (!t) return '';
+                if (t.startsWith('### ')) return `<h3>${esc(t.slice(4))}</h3>`;
+                if (t.startsWith('## ')) return `<h2>${esc(t.slice(3))}</h2>`;
+                if (t.startsWith('# ')) return `<h1>${esc(t.slice(2))}</h1>`;
+                if (t.startsWith('- ')) return `<li>${esc(t.slice(2))}</li>`;
+                return `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`;
+            }).join('\n');
+        }
+
+        function csvToMatrix(csv) {
+            return csv.split(/\r?\n/).filter(l => l.trim()).map(row => row.split(',').map(c => c.trim()));
+        }
+
+        function buildConvertedDocString() {
+            const src = document.getElementById('docSourceInput').value;
+            const from = document.getElementById('docFromFmt').value;
+            const to = document.getElementById('docToFmt').value;
+            if (!src.trim()) return { out: '', htmlBody: '' };
+
+            let htmlBody = '';
+            let plain = src;
+            if (from === 'md') {
+                htmlBody = mdToBasicHtml(src);
+                plain = src.replace(/[#*`>-]/g, '').trim();
+            } else if (from === 'html') {
+                htmlBody = src;
+                const d = new DOMParser().parseFromString(src, 'text/html');
+                plain = (d.body && d.body.textContent) || src;
+            } else if (from === 'csv') {
+                const rows = csvToMatrix(src);
+                htmlBody = '<table border="1" cellspacing="0" cellpadding="6">' + rows.map((r, i) =>
+                    '<tr>' + r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join('') + '</tr>'
+                ).join('') + '</table>';
+            } else {
+                htmlBody = src.split(/\r?\n/).filter(Boolean).map(p => `<p>${p.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</p>`).join('\n');
+            }
+
+            if (to === 'txt') return { out: plain, htmlBody };
+            if (to === 'md') {
+                if (from === 'html') {
+                    const md = htmlBody.replace(/<h1[^>]*>(.*?)<\/h1>/gi, '# $1\n').replace(/<h2[^>]*>(.*?)<\/h2>/gi, '## $1\n').replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n').replace(/<[^>]+>/g, '').trim();
+                    return { out: md, htmlBody };
+                }
+                return { out: src, htmlBody };
+            }
+            if (to === 'json') {
+                if (from === 'csv') {
+                    const rows = csvToMatrix(src);
+                    const hdrs = rows[0] || [];
+                    const objs = rows.slice(1).map(r => Object.fromEntries(hdrs.map((h, i) => [h || `col${i+1}`, r[i] || ''])));
+                    return { out: JSON.stringify(objs, null, 2), htmlBody };
+                }
+                return { out: JSON.stringify({ lines: plain.split(/\r?\n/).filter(Boolean) }, null, 2), htmlBody };
+            }
+            const fullHtml = `<!DOCTYPE html><html dir="auto"><head><meta charset="UTF-8"><title>Document</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:30px;line-height:1.7;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:8px;}</style></head><body>${htmlBody}</body></html>`;
+            return { out: fullHtml, htmlBody };
+        }
+
+        function docConvertPreview() {
+            const { out } = buildConvertedDocString();
+            document.getElementById('docPreviewOut').textContent = out;
+        }
+
+        function docDownloadConverted() {
+            const to = document.getElementById('docToFmt').value;
+            const { out, htmlBody } = buildConvertedDocString();
+            if (!out) { setStatus('status22', 'أدخل أو ارفع مستنداً أولاً', false); return; }
+            if (to === 'pdf') {
+                const win = window.open('', '_blank', 'width=850,height=720');
+                if (!win) { setStatus('status22', 'اسمح بالنوافذ المنبثقة لحفظ الـ PDF', false); return; }
+                win.document.write(out);
+                win.document.close();
+                setTimeout(() => win.print(), 250);
+                setStatus('status22', 'اختر "Save as PDF" من نافذة الطباعة ✓', true);
+                return;
+            }
+            const extMap = { html: 'html', doc: 'doc', md: 'md', txt: 'txt', json: 'json' };
+            const mimeMap = { html: 'text/html;charset=utf-8', doc: 'application/msword;charset=utf-8', md: 'text/markdown;charset=utf-8', txt: 'text/plain;charset=utf-8', json: 'application/json;charset=utf-8' };
+            const content = to === 'doc' ? '\ufeff' + out : out;
+            dlTriggerDownload(new Blob([content], { type: mimeMap[to] }), `converted-document.${extMap[to]}`);
+            setStatus('status22', `تم التحويل والتحميل بصيغة ${to.toUpperCase()} ✓`, true);
+        }
 
         /* ===================== Init ===================== */
         (function init() {
