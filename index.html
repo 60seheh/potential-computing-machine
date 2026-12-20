@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>علي جبار - أدوات رقمية احترافية</title>
     <meta name="description" content="منصة علي جبار: 22 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
-    <meta name="theme-color" content="#f0c419">
+    <meta name="theme-color" content="#a855f7">
     <meta property="og:type" content="website">
     <meta property="og:title" content="علي جبار - أدوات رقمية احترافية">
     <meta property="og:description" content="منصة أدوات مجانية: إنشاء تقارير جامعية، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
@@ -2388,7 +2388,7 @@
         }
     </style>
 </head>
-<body>
+<body data-theme="royal">
 
     <!-- Top Navigation Bar -->
     <div class="top-nav">
@@ -2397,7 +2397,6 @@
             <button type="button" class="nav-icon-btn" id="btnTheme" title="تبديل المظهر" onclick="toggleTheme()">🌙</button>
             <button type="button" class="local-btn" id="btnLocal" onclick="openModal('modalLocal')">Local ✓</button>
             <button type="button" class="nav-icon-btn" id="btnLang" title="تبديل اللغة" onclick="toggleLanguage()">EN</button>
-            <button type="button" class="nav-icon-btn" id="btnInstallApp" title="تثبيت التطبيق" onclick="triggerPwaInstall()" style="display:none; gap:5px; font-weight:700; color:var(--gold); border-color:color-mix(in srgb, var(--gold) 45%, var(--border));">📲 تثبيت</button>
         </div>
         <div class="top-right">
             <button type="button" class="shortcut" id="btnShortcut" onclick="openPalette()">
@@ -4421,7 +4420,7 @@
 
                 <label class="tool-label" style="margin-top:8px;">مظهر وتصميم الموقع (Themes):</label>
                 <div class="theme-swatch-grid" id="themeSwatchGrid">
-                    <button type="button" class="theme-swatch-card active" data-theme-id="gold" onclick="applyDesignTheme('gold')">
+                    <button type="button" class="theme-swatch-card" data-theme-id="gold" onclick="applyDesignTheme('gold')">
                         <div class="theme-swatch-dots"><span style="background:#0a0a0a;"></span><span style="background:#f0c419;"></span></div>
                         <span>ذهبي فخم</span>
                     </button>
@@ -4433,7 +4432,7 @@
                         <div class="theme-swatch-dots"><span style="background:#05110c;"></span><span style="background:#10b981;"></span></div>
                         <span>زمردي تقني</span>
                     </button>
-                    <button type="button" class="theme-swatch-card" data-theme-id="royal" onclick="applyDesignTheme('royal')">
+                    <button type="button" class="theme-swatch-card active" data-theme-id="royal" onclick="applyDesignTheme('royal')">
                         <div class="theme-swatch-dots"><span style="background:#0b0714;"></span><span style="background:#a855f7;"></span></div>
                         <span>بنفسجي ملكي</span>
                     </button>
@@ -4489,6 +4488,7 @@
             liveConvert: true,
             stickyHeader: true,
             lightMode: false,
+            theme: 'royal',
             lang: 'ar',
             favorites: [],
             recents: []
@@ -4843,14 +4843,14 @@
             if (next) {
                 applyDesignTheme('light');
             } else {
-                const darkSkin = (settings.theme && settings.theme !== 'light') ? settings.theme : 'gold';
+                const darkSkin = (settings.theme && settings.theme !== 'light') ? settings.theme : 'royal';
                 applyDesignTheme(darkSkin);
             }
         }
 
         function applyDesignTheme(themeId) {
             const valid = ['gold', 'cyber', 'emerald', 'royal', 'light'];
-            const picked = valid.includes(themeId) ? themeId : 'gold';
+            const picked = valid.includes(themeId) ? themeId : 'royal';
             const isLight = picked === 'light';
             settings.lightMode = isLight;
             if (!isLight) settings.theme = picked;
@@ -4891,12 +4891,12 @@
             settings.liveConvert = true;
             settings.stickyHeader = true;
             settings.lightMode = false;
-            settings.theme = 'gold';
+            settings.theme = 'royal';
             settings.cardStyle = 'classic';
             document.getElementById('chkLiveConvert').checked = true;
             document.getElementById('chkStickyHeader').checked = true;
             document.body.classList.remove('no-sticky');
-            applyDesignTheme('gold');
+            applyDesignTheme('royal');
             applyCardStyle('classic');
             applyLanguage('ar');
             setStatus('statusSettings', 'تمت إعادة الضبط', true);
@@ -5852,7 +5852,7 @@
             const safeBody = body.replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])).replace(/\n/g, '<br>');
             const win = window.open('', '_blank', 'width=800,height=700');
             if (!win) { setStatus('status10', 'يرجى السماح بالنوافذ المنبثقة لحفظ الـ PDF', false); return; }
-            win.document.write(`<!DOCTYPE html><html lang="${settings.lang}" dir="${settings.lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="UTF-8"><title>${safeTitle}</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:40px;line-height:1.8;color:#111;}h1{border-bottom:2px solid #d4a017;padding-bottom:10px;margin-bottom:20px;}@media print{body{padding:20px;}}</style></head><body><h1>${safeTitle}</h1><div>${safeBody}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
+            win.document.write(`<!DOCTYPE html><html lang="${settings.lang}" dir="${settings.lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="UTF-8"><title>${safeTitle}</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:40px;line-height:1.8;color:#111;}h1{border-bottom:2px solid #d4a017;padding-bottom:10px;margin-bottom:20px;}@media print{body{padding:20px;}}</style></head><body data-theme="royal"><h1>${safeTitle}</h1><div>${safeBody}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
             win.document.close();
             setStatus('status10', 'اختر "Save as PDF" من نافذة الطباعة', true);
         }
@@ -5965,7 +5965,7 @@
                 .page { page-break-after: always; display: flex; align-items: center; justify-content: center; height: 95vh; }
                 .page:last-child { page-break-after: auto; }
                 img { max-width: 100%; max-height: 100%; object-fit: ${fit}; }
-            </style></head><body>${pagesHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+            </style></head><body data-theme="royal">${pagesHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
             win.document.close();
             setStatus('status12', 'اختر "Save as PDF" لحفظ الصور بملف واحد', true);
         }
@@ -7179,7 +7179,7 @@
     .cap { font-size: 13px; font-weight: 700; color: #1f2937; }
 </style>
 </head>
-<body>
+<body data-theme="royal">
     <h1>${title}</h1>
     <div class="meta">${dlState.exportW} × ${dlState.exportH} px • Ali Jabbar Draw & Learn</div>
     <h2>${lang === 'en' ? 'Original vs. Completed Drawing' : 'المقارنة: الأصلية مقابل الرسمة المكتملة'}</h2>
@@ -8977,7 +8977,7 @@
                         objs.map(o => '| ' + keys.map(k => String(o[k] || '')).join(' | ') + ' |').join('\n');
                     return { out: md, htmlBody: htmlTable };
                 }
-                const fullTableHtml = `<!DOCTYPE html><html dir="auto"><head><meta charset="UTF-8"><title>Table</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:24px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #888;padding:8px;text-align:start;}th{background:#f1f5f9;}</style></head><body>${htmlTable}</body></html>`;
+                const fullTableHtml = `<!DOCTYPE html><html dir="auto"><head><meta charset="UTF-8"><title>Table</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:24px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #888;padding:8px;text-align:start;}th{background:#f1f5f9;}</style></head><body data-theme="royal">${htmlTable}</body></html>`;
                 return { out: fullTableHtml, htmlBody: htmlTable };
             }
 
@@ -9009,7 +9009,7 @@
             if (to === 'json') {
                 return { out: JSON.stringify({ lines: plain.split(/\r?\n/).filter(Boolean) }, null, 2), htmlBody };
             }
-            const fullHtml = `<!DOCTYPE html><html dir="auto"><head><meta charset="UTF-8"><title>Document</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:30px;line-height:1.7;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:8px;}</style></head><body>${htmlBody}</body></html>`;
+            const fullHtml = `<!DOCTYPE html><html dir="auto"><head><meta charset="UTF-8"><title>Document</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:30px;line-height:1.7;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:8px;}</style></head><body data-theme="royal">${htmlBody}</body></html>`;
             return { out: fullHtml, htmlBody };
         }
 
@@ -9435,7 +9435,7 @@
                 h2 { font-size: 16pt; color: #0f172a; border-bottom: 1.5px solid #d4a017; padding-bottom: 4px; margin-top: 22px; }
                 h3 { font-size: 14pt; color: #1e293b; margin-top: 14px; }
                 p { margin: 8px 0; text-align: justify; }
-            </style></head><body>
+            </style></head><body data-theme="royal">
                 <div class="cover">
                     <div><div style="font-size:16pt;font-weight:bold;">${univ}</div></div>
                     <div><h1>${esc(title)}</h1></div>
@@ -10410,10 +10410,9 @@
             img.src = url;
         }
 
-        /* ===================== Auto-Save (Petroleum & Engineering) + PWA Install ===================== */
+        /* ===================== Auto-Save (Petroleum & Engineering) ===================== */
         const AJ_PETRO_SAVE_KEY = 'aj_petro_autosave_v1';
         const AJ_AUTOSAVE_MODALS = ['modal29', 'modal30', 'modal31', 'modal32', 'modal23'];
-        let ajDeferredPrompt = null;
 
         function initPetroAutoSave() {
             let saved = {};
@@ -10443,49 +10442,12 @@
             });
         }
 
-        function initPwaInstall() {
-            const btn = document.getElementById('btnInstallApp');
-            if (!btn) return;
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone) return;
-
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                ajDeferredPrompt = e;
-                btn.style.display = 'inline-flex';
-            });
-            window.addEventListener('appinstalled', () => {
-                ajDeferredPrompt = null;
-                btn.style.display = 'none';
-                if (typeof showToast === 'function') showToast('تم تثبيت التطبيق على جهازك بنجاح ✓');
-            });
-            // Also show subtle install helper on iOS/desktop if not installed
-            if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-                btn.style.display = 'inline-flex';
-            }
-        }
-
-        async function triggerPwaInstall() {
-            if (ajDeferredPrompt) {
-                ajDeferredPrompt.prompt();
-                const res = await ajDeferredPrompt.userChoice;
-                if (res && res.outcome === 'accepted') {
-                    document.getElementById('btnInstallApp').style.display = 'none';
-                }
-                ajDeferredPrompt = null;
-                return;
-            }
-            if (typeof showToast === 'function') {
-                showToast('لتثبيت التطبيق: اضغط على أيقونة المشاركة ثم "إضافة إلى الشاشة الرئيسية"');
-            }
-        }
-
         /* ===================== Init ===================== */
         (function init() {
             document.getElementById('chkLiveConvert').checked = settings.liveConvert;
             document.getElementById('chkStickyHeader').checked = settings.stickyHeader;
             document.body.classList.toggle('no-sticky', !settings.stickyHeader);
-            applyDesignTheme(settings.lightMode ? 'light' : (settings.theme || 'gold'));
+            applyDesignTheme(settings.lightMode ? 'light' : (settings.theme || 'royal'));
             applyCardStyle(settings.cardStyle || 'classic');
             syncFavUI();
             applyLanguage(settings.lang);
@@ -10493,7 +10455,6 @@
             generatePassword();
             setTodayGreg();
             initPetroAutoSave();
-            initPwaInstall();
 
             if (location.hash) {
                 const targetCard = document.querySelector(`.tool-card[data-hash="${location.hash.slice(1)}"]`);
