@@ -1013,6 +1013,345 @@
         .exp-out { max-height: 340px; overflow-y: auto; white-space: pre-wrap; line-height: 1.9; font-size: 0.95rem; min-height: 120px; }
         @media (max-width: 900px) { .exp-grid { grid-template-columns: 1fr; } }
 
+        /* ===== AJ AI Chat Studio (Seamless Modern Style) ===== */
+        .ajai-btn-header {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+            background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 22%, var(--bg-card)), var(--bg-card));
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .ajai-btn-header:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #000;
+            box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 35%, transparent);
+        }
+        #modalAjAi .modal {
+            padding: 0;
+            background: var(--bg-dark);
+            overflow: hidden;
+        }
+        #modalAjAi .modal-title {
+            margin: 0;
+            padding: 12px 58px;
+            font-size: 1.05rem;
+            border-bottom: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg-card) 75%, var(--bg-dark));
+            max-width: none;
+        }
+        #modalAjAi .modal-close {
+            position: fixed;
+            top: 8px;
+            left: 14px;
+            margin: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+        }
+        [dir="ltr"] #modalAjAi .modal-close { left: auto; right: 14px; }
+        #modalAjAi .tool-content {
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .ajai-shell {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 0;
+            height: calc(100dvh - 54px);
+            min-height: 440px;
+            margin: 0;
+        }
+        .ajai-sidebar {
+            background: color-mix(in srgb, var(--bg-card) 60%, var(--bg-dark));
+            border-inline-end: 1px solid var(--border);
+            border-radius: 0;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+        .ajai-new-btn {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border));
+            background: color-mix(in srgb, var(--gold) 12%, transparent);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.86rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: start;
+        }
+        .ajai-new-btn:hover {
+            border-color: var(--gold);
+            background: color-mix(in srgb, var(--gold) 22%, transparent);
+        }
+        .ajai-chat-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .ajai-chat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            cursor: pointer;
+            text-align: start;
+            transition: var(--transition);
+        }
+        .ajai-chat-item:hover {
+            background: rgba(255,255,255,0.04);
+            color: var(--text-main);
+        }
+        .ajai-chat-item.active {
+            background: color-mix(in srgb, var(--gold) 14%, var(--bg-card));
+            color: var(--text-main);
+        }
+        .ajai-chat-item span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .ajai-main {
+            background: radial-gradient(ellipse 65% 45% at 50% 0%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 72%), var(--bg-dark);
+            border: none;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .ajai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 28px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .ajai-welcome {
+            margin: auto;
+            text-align: center;
+            max-width: 680px;
+            width: 100%;
+            padding: 20px 12px;
+            color: var(--text-muted);
+        }
+        .ajai-orb {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 16px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #000;
+            font-weight: 900;
+            font-size: 1.45rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 38px color-mix(in srgb, var(--gold) 45%, transparent);
+        }
+        .ajai-welcome h3 {
+            color: var(--text-main);
+            font-size: 1.85rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            letter-spacing: -0.4px;
+        }
+        .ajai-welcome p {
+            font-size: 0.96rem;
+            max-width: 520px;
+            margin: 0 auto 24px;
+        }
+        .ajai-starters {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            text-align: start;
+        }
+        .ajai-starter-btn {
+            padding: 13px 15px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg-card) 85%, transparent);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            cursor: pointer;
+            text-align: start;
+            transition: var(--transition);
+            line-height: 1.5;
+        }
+        .ajai-starter-btn:hover {
+            border-color: var(--gold);
+            background: color-mix(in srgb, var(--gold) 10%, var(--bg-card));
+            transform: translateY(-2px);
+        }
+        .ajai-msg {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .ajai-msg.user { align-items: flex-start; }
+        .ajai-msg.model { align-items: stretch; }
+        .ajai-bubble {
+            font-size: 0.97rem;
+            line-height: 1.8;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+        .ajai-msg.user .ajai-bubble {
+            background: color-mix(in srgb, var(--gold) 16%, var(--bg-card));
+            border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--border));
+            color: var(--text-main);
+            padding: 11px 16px;
+            border-radius: 18px;
+            max-width: 82%;
+        }
+        .ajai-msg.model .ajai-bubble {
+            background: transparent;
+            border: none;
+            padding: 4px 2px;
+            color: var(--text-main);
+        }
+        .ajai-bubble pre {
+            background: #06080f;
+            border: 1px solid #2b3348;
+            border-radius: 12px;
+            padding: 14px;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 0.85rem;
+            margin: 10px 0;
+            white-space: pre;
+        }
+        .ajai-bubble code {
+            font-family: Consolas, 'Courier New', monospace;
+            background: rgba(255,255,255,0.08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            direction: ltr;
+            unicode-bidi: embed;
+            font-size: 0.88em;
+        }
+        .ajai-bubble pre code { background: none; padding: 0; }
+        .ajai-msg-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .ajai-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .ajai-source-link {
+            font-size: 0.74rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+            border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border));
+            color: var(--gold);
+            text-decoration: none;
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .ajai-composer-wrap {
+            padding: 10px 18px 18px;
+            background: transparent;
+        }
+        .ajai-composer {
+            max-width: 780px;
+            margin: 0 auto;
+            border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+            border-radius: 22px;
+            padding: 10px 12px;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ajai-composer:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 12px 40px color-mix(in srgb, var(--gold) 18%, rgba(0, 0, 0, 0.45));
+        }
+        .ajai-att-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+        .ajai-att-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .ajai-input-row { display: flex; gap: 8px; align-items: flex-end; }
+        .ajai-textarea {
+            flex: 1;
+            min-height: 44px;
+            max-height: 160px;
+            padding: 8px 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.96rem;
+            resize: none;
+            line-height: 1.55;
+        }
+        .ajai-textarea:focus { outline: none; }
+        .ajai-send-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .ajai-send-circle:hover { transform: scale(1.06); }
+        .ajai-send-circle:disabled { opacity: 0.45; cursor: not-allowed; }
+        @media (max-width: 820px) {
+            .ajai-shell { grid-template-columns: 1fr; }
+            .ajai-sidebar { max-height: 110px; border-inline-end: none; border-bottom: 1px solid var(--border); }
+            .ajai-starters { grid-template-columns: 1fr; }
+            .ajai-welcome h3 { font-size: 1.4rem; }
+        }
+
         /* ===== Wow Layer ===== */
         #scrollProgress {
             position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1100;
@@ -2602,6 +2941,7 @@
             <div class="brand-name" data-i18n="brandName">علي جبار</div>
         </a>
         <div class="header-right">
+            <button type="button" class="ajai-btn-header" onclick="openModal('modalAjAi')">✨ AJ AI</button>
             <div class="search-bar">
                 <input type="text" class="search-input" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن أداة...">
                 <button type="button" class="search-btn" onclick="document.getElementById('searchInput').focus()" aria-label="Search">🔍</button>
@@ -2620,6 +2960,7 @@
                 <a href="#about" class="btn btn-secondary" data-i18n="aboutBtn">عن علي جبار</a>
             </div>
             <div class="hero-quick-dock">
+                <button type="button" class="hero-dock-btn" style="border-color:var(--gold);color:var(--gold);" onclick="openModal('modalAjAi')">✨ AJ AI المساعد الذكي</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal32')" data-i18n="dockDca">📈 محلل تناقص الإنتاج</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal22')" data-i18n="dockConv">🔄 محوّل الملفات الشامل</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal19')" data-i18n="dockCad">🧊 عارض 3D / CAD</button>
@@ -5141,6 +5482,47 @@
         </div>
     </div>
 
+    <!-- AJ AI General-Purpose Assistant Modal -->
+    <div class="modal-overlay" id="modalAjAi">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modalAjAi')">&times;</button>
+            <div class="modal-title">✨ AJ AI</div>
+            <div class="tool-content">
+                <div class="ajai-shell">
+                    <aside class="ajai-sidebar">
+                        <button type="button" class="ajai-new-btn" onclick="ajAiNewChat()">✏️ محادثة جديدة</button>
+                        <div class="ajai-chat-list" id="ajAiChatList"></div>
+                    </aside>
+                    <section class="ajai-main">
+                        <div class="ajai-messages" id="ajAiMessages"></div>
+                        <div class="ajai-composer-wrap">
+                            <div class="ajai-composer">
+                                <div class="ajai-att-bar" id="ajAiAttBar"></div>
+                                <div class="ajai-input-row">
+                                    <textarea id="ajAiInput" class="ajai-textarea" dir="auto" rows="1" placeholder="اسأل AJ AI أي شيء..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); ajAiSend(); }"></textarea>
+                                    <button type="button" class="ajai-send-circle" id="ajAiSendBtn" title="إرسال" onclick="ajAiSend()">↑</button>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                        <button type="button" class="mini-bar-btn" style="border-radius:999px;" onclick="document.getElementById('ajAiFileInput').click()">＋ ملف / صورة</button>
+                                        <input type="file" id="ajAiFileInput" multiple accept="image/*,application/pdf,.txt,.md,.csv,.json,.py,.js,.html,.css,.sql,.las" onchange="ajAiHandleFiles(event)" style="display:none;">
+                                        <label style="font-size:0.78rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--bg-dark);">
+                                            <input type="checkbox" id="ajAiSearchToggle"> 🌐 بحث ويب
+                                        </label>
+                                    </div>
+                                    <div style="display:flex; gap:6px;">
+                                        <button type="button" class="mini-bar-btn" id="ajAiStopBtn" style="display:none; border-radius:999px; border-color:#ef4444; color:#ef4444;" onclick="ajAiStop()">⏹ إيقاف</button>
+                                        <button type="button" class="mini-bar-btn" id="ajAiRegenBtn" style="border-radius:999px;" onclick="ajAiRegenerate()">↻ إعادة</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Engineering Accuracy & Validation QA Modal -->
     <div class="modal-overlay" id="modalQa">
         <div class="modal">
@@ -5839,6 +6221,7 @@
             if (modalId === 'modal38') { mathInit(); }
             if (modalId === 'modal39') { pzRun(); }
             if (modalId === 'modal40') { lasInit(); }
+            if (modalId === 'modalAjAi') { ajAiInit(); }
         }
 
         function closeModal(modalId) {
@@ -13497,6 +13880,327 @@
             if (!lasState.svg) lasLoadSample();
             dlTriggerDownload(new Blob([lasState.svg], { type: 'image/svg+xml;charset=utf-8' }), `${lasState.wellName || 'well'}-log.svg`);
             setStatus('status40', 'تم تحميل مخطط المجسات SVG ✓', true);
+        }
+
+        /* ===================== AJ AI General-Purpose Assistant (Calls /api/aj-ai) ===================== */
+        const AJ_AI_STORAGE = 'aj_ai_chats_v1';
+        const ajAiState = {
+            chats: [],
+            activeId: null,
+            pendingAtts: [],
+            abortCtrl: null,
+            streaming: false,
+            initialized: false
+        };
+
+        function ajAiLoadChats() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(AJ_AI_STORAGE) || '[]');
+                ajAiState.chats = Array.isArray(raw) ? raw : [];
+            } catch { ajAiState.chats = []; }
+        }
+        function ajAiSaveChats() {
+            try {
+                // Strip large base64 attachment payloads before saving to localStorage
+                const slim = ajAiState.chats.slice(0, 25).map(c => ({
+                    id: c.id,
+                    title: c.title,
+                    messages: (c.messages || []).map(m => ({
+                        role: m.role,
+                        text: m.text,
+                        sources: m.sources || [],
+                        attNames: m.attNames || []
+                    }))
+                }));
+                localStorage.setItem(AJ_AI_STORAGE, JSON.stringify(slim));
+            } catch {}
+        }
+        function ajAiGetActive() {
+            return ajAiState.chats.find(c => c.id === ajAiState.activeId) || null;
+        }
+        function ajAiInit() {
+            if (!ajAiState.initialized) {
+                ajAiState.initialized = true;
+                ajAiLoadChats();
+                if (!ajAiState.chats.length) ajAiNewChat(true);
+                else ajAiState.activeId = ajAiState.chats[0].id;
+            }
+            ajAiRenderSidebar();
+            ajAiRenderMessages();
+        }
+        function ajAiNewChat(silent = false) {
+            if (ajAiState.streaming) ajAiStop();
+            const chat = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), title: 'محادثة جديدة', messages: [] };
+            ajAiState.chats.unshift(chat);
+            ajAiState.activeId = chat.id;
+            ajAiState.pendingAtts = [];
+            ajAiRenderAtts();
+            if (!silent) ajAiSaveChats();
+            ajAiRenderSidebar();
+            ajAiRenderMessages();
+        }
+        function ajAiDeleteChat(id, ev) {
+            ev.stopPropagation();
+            ajAiState.chats = ajAiState.chats.filter(c => c.id !== id);
+            if (ajAiState.activeId === id) {
+                if (ajAiState.chats.length) ajAiState.activeId = ajAiState.chats[0].id;
+                else ajAiNewChat(true);
+            }
+            ajAiSaveChats();
+            ajAiRenderSidebar();
+            ajAiRenderMessages();
+        }
+        function ajAiRenderSidebar() {
+            const list = document.getElementById('ajAiChatList');
+            if (!list) return;
+            list.innerHTML = '';
+            ajAiState.chats.forEach(c => {
+                const row = document.createElement('div');
+                row.className = 'ajai-chat-item' + (c.id === ajAiState.activeId ? ' active' : '');
+                row.onclick = () => {
+                    if (ajAiState.streaming) ajAiStop();
+                    ajAiState.activeId = c.id;
+                    ajAiRenderSidebar();
+                    ajAiRenderMessages();
+                };
+                const sp = document.createElement('span');
+                sp.textContent = c.title || 'محادثة';
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'mini-bar-btn';
+                del.style.padding = '1px 6px';
+                del.textContent = '×';
+                del.onclick = (ev) => ajAiDeleteChat(c.id, ev);
+                row.appendChild(sp);
+                row.appendChild(del);
+                list.appendChild(row);
+            });
+        }
+        function ajAiEscHtml(s) {
+            return String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+        }
+        function ajAiFormatMd(text) {
+            let safe = ajAiEscHtml(text);
+            // Fenced code blocks
+            safe = safe.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code}</code></pre>`);
+            // Inline code
+            safe = safe.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+            // Bold & italic
+            safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+            safe = safe.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+            // Links (http/https only)
+            safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">$1</a>');
+            return safe;
+        }
+        function ajAiRenderMessages() {
+            const host = document.getElementById('ajAiMessages');
+            if (!host) return;
+            const chat = ajAiGetActive();
+            if (!chat || !chat.messages.length) {
+                host.innerHTML = `<div class="ajai-welcome">
+                    <div class="ajai-orb">AJ</div>
+                    <h3>كيف أقدر أساعدك اليوم؟</h3>
+                    <p>أنا <strong>AJ AI</strong> — مساعدك الذكي العام. اسألني بأي موضوع في العالم: علوم، ثقافة، كتابة، برمجة، لغات، دراسة، أو تحليل ملفات وصور.</p>
+                    <div class="ajai-starters">
+                        <button type="button" class="ajai-starter-btn" onclick="ajAiUseStarter('اشرح لي كيف يعمل الذكاء الاصطناعي بأسلوب بسيط وممتع')">💡 اشرح لي موضوعاً صعباً بأسلوب بسيط</button>
+                        <button type="button" class="ajai-starter-btn" onclick="ajAiUseStarter('اكتب لي خطة يومية متوازنة للدراسة وتطوير الذات')">✍️ كتابة، تلخيص، وتخطيط يومي</button>
+                        <button type="button" class="ajai-starter-btn" onclick="ajAiUseStarter('اكتب لي دالة Python بسيطة وشرحها سطراً بسطر')">💻 ساعدني بالبرمجة أو شرح كود</button>
+                        <button type="button" class="ajai-starter-btn" onclick="ajAiUseStarter('ترجم هذه الفكرة إلى إنجليزية احترافية ووضّح معناها')">🌍 ترجمة، لغات، وأسئلة عامة</button>
+                    </div>
+                </div>`;
+                return;
+            }
+            host.innerHTML = '';
+            chat.messages.forEach((m, idx) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'ajai-msg ' + (m.role === 'user' ? 'user' : 'model');
+                const bubble = document.createElement('div');
+                bubble.className = 'ajai-bubble';
+                bubble.setAttribute('dir', 'auto');
+                if (m.role === 'user') {
+                    let prefix = (m.attNames && m.attNames.length) ? `📎 ${m.attNames.join(', ')}\n` : '';
+                    bubble.textContent = prefix + (m.text || '');
+                } else {
+                    bubble.innerHTML = m.text ? ajAiFormatMd(m.text) : '<em>جاري التفكير...</em>';
+                }
+                wrap.appendChild(bubble);
+
+                if (m.sources && m.sources.length) {
+                    const sb = document.createElement('div');
+                    sb.className = 'ajai-sources';
+                    m.sources.forEach(s => {
+                        const a = document.createElement('a');
+                        a.className = 'ajai-source-link';
+                        a.href = s.url;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.textContent = '🔗 ' + (s.title || s.url);
+                        sb.appendChild(a);
+                    });
+                    wrap.appendChild(sb);
+                }
+
+                if (m.role === 'model' && m.text) {
+                    const acts = document.createElement('div');
+                    acts.className = 'ajai-msg-actions';
+                    const cp = document.createElement('button');
+                    cp.type = 'button';
+                    cp.className = 'mini-bar-btn';
+                    cp.textContent = '📋 نسخ';
+                    cp.onclick = () => navigator.clipboard.writeText(m.text).then(() => { if (typeof showToast === 'function') showToast('تم نسخ الرد ✓'); });
+                    acts.appendChild(cp);
+                    wrap.appendChild(acts);
+                }
+                host.appendChild(wrap);
+            });
+            host.scrollTop = host.scrollHeight;
+        }
+        function ajAiRenderAtts() {
+            const bar = document.getElementById('ajAiAttBar');
+            if (!bar) return;
+            bar.innerHTML = '';
+            ajAiState.pendingAtts.forEach((a, i) => {
+                const chip = document.createElement('span');
+                chip.className = 'ajai-att-chip';
+                chip.innerHTML = `<span>📎 ${ajAiEscHtml(a.name)}</span>`;
+                const x = document.createElement('button');
+                x.type = 'button';
+                x.style.cssText = 'background:none;border:none;color:var(--gold);cursor:pointer;font-weight:bold;';
+                x.textContent = '×';
+                x.onclick = () => { ajAiState.pendingAtts.splice(i, 1); ajAiRenderAtts(); };
+                chip.appendChild(x);
+                bar.appendChild(chip);
+            });
+        }
+        async function ajAiHandleFiles(e) {
+            const files = Array.from((e && e.target && e.target.files) || []);
+            for (const f of files.slice(0, 3)) {
+                if (f.size > 4 * 1024 * 1024) {
+                    if (typeof showToast === 'function') showToast(`حجم ${f.name} يتجاوز 4MB`);
+                    continue;
+                }
+                const dataUrl = await new Promise((res, rej) => {
+                    const r = new FileReader();
+                    r.onload = () => res(r.result);
+                    r.onerror = rej;
+                    r.readAsDataURL(f);
+                });
+                const mime = f.type || (f.name.endsWith('.pdf') ? 'application/pdf' : 'text/plain');
+                ajAiState.pendingAtts.push({ name: f.name, mimeType: mime, data: dataUrl.slice(dataUrl.indexOf(',') + 1) });
+            }
+            if (e && e.target) e.target.value = '';
+            ajAiRenderAtts();
+        }
+        function ajAiUseStarter(text) {
+            const inp = document.getElementById('ajAiInput');
+            if (inp) { inp.value = text; inp.focus(); }
+        }
+        function ajAiSetBusy(busy) {
+            ajAiState.streaming = busy;
+            const sendBtn = document.getElementById('ajAiSendBtn');
+            const stopBtn = document.getElementById('ajAiStopBtn');
+            if (sendBtn) sendBtn.disabled = busy;
+            if (stopBtn) stopBtn.style.display = busy ? 'inline-flex' : 'none';
+        }
+        function ajAiStop() {
+            if (ajAiState.abortCtrl) { ajAiState.abortCtrl.abort(); ajAiState.abortCtrl = null; }
+            ajAiSetBusy(false);
+        }
+        async function ajAiRegenerate() {
+            const chat = ajAiGetActive();
+            if (!chat || !chat.messages.length || ajAiState.streaming) return;
+            if (chat.messages[chat.messages.length - 1].role === 'model') chat.messages.pop();
+            if (!chat.messages.length) return;
+            await ajAiStreamReply(chat);
+        }
+        async function ajAiSend() {
+            if (ajAiState.streaming) return;
+            const inp = document.getElementById('ajAiInput');
+            const text = (inp && inp.value || '').trim();
+            if (!text && !ajAiState.pendingAtts.length) return;
+            let chat = ajAiGetActive();
+            if (!chat) { ajAiNewChat(true); chat = ajAiGetActive(); }
+
+            const atts = ajAiState.pendingAtts.slice();
+            ajAiState.pendingAtts = [];
+            ajAiRenderAtts();
+            if (inp) inp.value = '';
+
+            if (!chat.messages.length) chat.title = (text || (atts[0] && atts[0].name) || 'محادثة').slice(0, 32);
+            chat.messages.push({ role: 'user', text, attachments: atts, attNames: atts.map(a => a.name) });
+            ajAiRenderSidebar();
+            await ajAiStreamReply(chat);
+        }
+        async function ajAiStreamReply(chat) {
+            const modelMsg = { role: 'model', text: '', sources: [] };
+            chat.messages.push(modelMsg);
+            ajAiRenderMessages();
+            ajAiSetBusy(true);
+
+            const useSearch = Boolean(document.getElementById('ajAiSearchToggle') && document.getElementById('ajAiSearchToggle').checked);
+            const ctrl = new AbortController();
+            ajAiState.abortCtrl = ctrl;
+
+            try {
+                const resp = await fetch('/api/aj-ai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        useSearch,
+                        messages: chat.messages.slice(0, -1).map(m => ({
+                            role: m.role,
+                            text: m.text,
+                            attachments: m.attachments || undefined
+                        }))
+                    }),
+                    signal: ctrl.signal
+                });
+
+                if (!resp.ok || !resp.body) {
+                    let msg = `خطأ في الاتصال بالخادم (HTTP ${resp.status})`;
+                    try { const ej = await resp.json(); if (ej && ej.error) msg = ej.error; } catch {}
+                    modelMsg.text = `⚠️ ${msg}`;
+                    ajAiRenderMessages();
+                    return;
+                }
+
+                const reader = resp.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let buf = '';
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buf += decoder.decode(value, { stream: true });
+                    const lines = buf.split(/\r?\n/);
+                    buf = lines.pop() || '';
+                    for (const line of lines) {
+                        if (!line.startsWith('data:')) continue;
+                        const payload = line.slice(5).trim();
+                        if (!payload || payload === '[DONE]') continue;
+                        try {
+                            const ev = JSON.parse(payload);
+                            if (typeof ev.text === 'string') modelMsg.text += ev.text;
+                            if (Array.isArray(ev.sources)) {
+                                ev.sources.forEach(s => {
+                                    if (!modelMsg.sources.some(x => x.url === s.url)) modelMsg.sources.push(s);
+                                });
+                            }
+                            ajAiRenderMessages();
+                        } catch {}
+                    }
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    if (!modelMsg.text) modelMsg.text = '⏹️ تم إيقاف التوليد.';
+                } else {
+                    modelMsg.text = '⚠️ تعذر الاتصال بخدمة AJ AI. تأكد من رفع مجلد api/aj-ai.js وضبط متغير GEMINI_API_KEY في Vercel.';
+                }
+                ajAiRenderMessages();
+            } finally {
+                ajAiSetBusy(false);
+                ajAiState.abortCtrl = null;
+                ajAiSaveChats();
+            }
         }
 
         /* ===================== Wow Layer (progress, counters, spotlight, reveal) ===================== */
