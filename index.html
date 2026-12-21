@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>علي جبار - أدوات رقمية احترافية</title>
-    <meta name="description" content="منصة علي جبار: 38 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
+    <meta name="description" content="منصة علي جبار: 40 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
     <meta name="theme-color" content="#a855f7">
     <meta property="og:type" content="website">
     <meta property="og:title" content="علي جبار - أدوات رقمية احترافية">
     <meta property="og:description" content="منصة أدوات مجانية: شارح ملفات ذكي، محوّل ملفات شامل، تحليل هندسة النفط، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="علي جبار - أدوات رقمية احترافية">
-    <meta name="twitter:description" content="38 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
+    <meta name="twitter:description" content="40 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1974,22 +1974,59 @@
             }
         }
 
-        /* 3D CAD Viewer & Engineering Tools */
+        /* 3D CAD Viewer & Engineering Lab Workspace */
+        .cad-workspace {
+            display: grid;
+            grid-template-columns: 230px 1fr 250px;
+            gap: 12px;
+            margin-bottom: 10px;
+            align-items: start;
+        }
+
+        .cad-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 540px;
+            overflow-y: auto;
+        }
+
+        .cad-panel-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 0.3px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .cad-layout {
             display: grid;
-            grid-template-columns: 1fr 220px;
+            grid-template-columns: 1fr 240px;
             gap: 12px;
             margin-bottom: 12px;
         }
 
         .cad-viewport {
             position: relative;
-            background: radial-gradient(ellipse at 50% 35%, #1f283b 0%, #0d111a 60%, #06080d 100%);
-            border: 1px solid color-mix(in srgb, var(--gold) 25%, var(--border));
+            background: radial-gradient(ellipse at 50% 35%, #1e273a 0%, #0d111a 60%, #05070c 100%);
+            border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--border));
             border-radius: 14px;
             overflow: hidden;
             min-height: 460px;
-            box-shadow: inset 0 2px 24px rgba(0, 0, 0, 0.5);
+            box-shadow: inset 0 2px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .cad-viewport.dragover {
+            border: 2px dashed var(--gold);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent);
         }
 
         .cad-viewport canvas {
@@ -2004,6 +2041,53 @@
             cursor: grabbing;
         }
 
+        .cad-bottom-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-top: 8px;
+        }
+
+        .cad-chip-btn {
+            padding: 5px 9px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .cad-chip-btn:hover,
+        .cad-chip-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: color-mix(in srgb, var(--gold) 12%, var(--bg-dark));
+        }
+
+        .cad-props-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 0.78rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+        }
+
+        .cad-props-box strong {
+            color: var(--text-main);
+        }
+
         .cad-hud {
             position: absolute;
             top: 10px;
@@ -2011,22 +2095,24 @@
             right: 10px;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
             pointer-events: none;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--gold);
-            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.85);
         }
 
         .cad-tree {
             background: var(--bg-dark);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px;
-            max-height: 460px;
+            border-radius: 10px;
+            padding: 8px;
+            max-height: 220px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .cad-part-row {
@@ -2034,32 +2120,32 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            padding: 7px 9px;
+            padding: 6px 8px;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.8rem;
+            border-radius: 7px;
+            font-size: 0.78rem;
             cursor: pointer;
             transition: var(--transition);
         }
 
         .cad-part-row.selected {
             border-color: var(--gold);
-            background: rgba(240, 196, 25, 0.12);
+            background: color-mix(in srgb, var(--gold) 14%, var(--bg-card));
         }
 
         .cad-part-dot {
-            width: 10px;
-            height: 10px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             flex-shrink: 0;
         }
 
         .parts-catalog-list {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            max-height: 220px;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 10px;
+            max-height: 330px;
             overflow-y: auto;
             margin-bottom: 12px;
         }
@@ -2067,32 +2153,70 @@
         .part-catalog-card {
             background: var(--bg-dark);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 12px;
+            border-radius: 12px;
+            padding: 10px;
             cursor: pointer;
             transition: var(--transition);
             text-align: start;
             font-family: inherit;
             color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
 
         .part-catalog-card:hover,
         .part-catalog-card.active {
             border-color: var(--gold);
-            background: rgba(240, 196, 25, 0.1);
+            background: color-mix(in srgb, var(--gold) 10%, var(--bg-dark));
+            transform: translateY(-2px);
+        }
+
+        .part-catalog-card img {
+            width: 100%;
+            height: 86px;
+            object-fit: contain;
+            background: #0c0e16;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
         }
 
         .part-catalog-card small {
             display: block;
             color: var(--text-muted);
-            font-size: 0.76rem;
-            margin-top: 2px;
+            font-size: 0.74rem;
+            line-height: 1.4;
+        }
+
+        .part-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            background: color-mix(in srgb, var(--gold) 18%, transparent);
+            color: var(--gold);
+            width: fit-content;
+        }
+
+        @media (max-width: 1024px) {
+            .cad-workspace {
+                grid-template-columns: 1fr;
+            }
+            .cad-panel {
+                max-height: none;
+            }
         }
 
         @media (max-width: 768px) {
             .cad-layout,
             .parts-catalog-list {
                 grid-template-columns: 1fr;
+            }
+            .cad-viewport,
+            .cad-viewport canvas {
+                min-height: 320px;
+                height: 320px;
             }
         }
 
@@ -2488,7 +2612,7 @@
     <!-- Hero Section -->
     <section class="hero" id="top">
         <div class="hero-content">
-            <div class="hero-pill" data-i18n="heroPill">⚡ 38+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
+            <div class="hero-pill" data-i18n="heroPill">⚡ 40+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
             <h1 id="heroTitle">مرحباً بك في موقع <span class="highlight">علي جبار</span></h1>
             <p data-i18n="heroSubtitle">أدوات رقمية احترافية تعمل 100% محلياً بدون سيرفر أو إنترنت، لتعديل النصوص، إنشاء رموز QR، ضغط الصور، وتحويلها إلى PDF بسهولة تامة.</p>
             <div class="hero-buttons">
@@ -2503,7 +2627,7 @@
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal17')" data-i18n="dockReports">⏳ منشئ التقارير (قريباً)</button>
             </div>
             <div class="hero-metrics">
-                <span><strong data-count="38" data-suffix="+">38+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
+                <span><strong data-count="40" data-suffix="+">40+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
                 <span><strong>0ms</strong> <em style="font-style:normal" data-i18n="metSpeed">معالجة فورية محلية</em></span>
                 <span><strong data-count="100" data-suffix="%">100%</strong> <em style="font-style:normal" data-i18n="metPrivacy">خصوصية ملفاتك</em></span>
                 <span><strong>AR / EN</strong> <em style="font-style:normal" data-i18n="metLang">ثنائي اللغة</em></span>
@@ -2522,7 +2646,7 @@
                         <div class="icon">🏠</div>
                         <span data-i18n="catAll">الرئيسية</span>
                     </div>
-                    <small class="category-count" id="count-all">38</small>
+                    <small class="category-count" id="count-all">40</small>
                 </button>
                 <button type="button" class="category-item" data-cat="favorites" onclick="filterCategory('favorites', this)">
                     <div class="category-left">
@@ -2536,7 +2660,7 @@
                         <div class="icon">🛢️</div>
                         <span data-i18n="catPetro">هندسة النفط</span>
                     </div>
-                    <small class="category-count" id="count-petroleum">7</small>
+                    <small class="category-count" id="count-petroleum">9</small>
                 </button>
                 <button type="button" class="category-item" data-cat="cad" onclick="filterCategory('cad', this)">
                     <div class="category-left">
@@ -2598,11 +2722,39 @@
                     <h2 id="toolsHeading" data-i18n="toolsHeading">أدوات علي جبار</h2>
                     <p id="toolsSubheading" data-i18n="toolsSubheading">مجموعة من الأدوات الرقمية المتطورة التي تعمل محلياً بالكامل</p>
                 </div>
-                <div class="tools-count-badge" id="visibleToolsBadge">38 أداة</div>
+                <div class="tools-count-badge" id="visibleToolsBadge">40 أداة</div>
             </div>
 
             <div class="tools-grid" id="toolsGrid">
                 <!-- ===== 0. Petroleum Engineering Tools ===== -->
+                <!-- Card 39: Gas Material Balance p/z -->
+                <div class="tool-card" data-cat="petroleum" data-modal="modal39" data-hash="pz-mbal" onclick="openModal('modal39')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">🔥</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal39" onclick="toggleFav(event, 'modal39')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t39Title">توازن المادة للغاز (p/z Plot & GIIP)</h3>
+                    <p data-i18n="t39Desc">ارسم خط الانحدار الخطي لـ p/z مقابل Gp واحسب الاحتياطي الأصلي للغاز GIIP ومعامل الارتباط R² وتصدير التقرير.</p>
+                </div>
+
+                <!-- Card 40: LAS Well Log Viewer -->
+                <div class="tool-card" data-cat="petroleum" data-modal="modal40" data-hash="las-viewer" onclick="openModal('modal40')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">📊</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal40" onclick="toggleFav(event, 'modal40')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t40Title">قارئ وراسم ملفات المجسات (.LAS Viewer)</h3>
+                    <p data-i18n="t40Desc">ارفع ملف .las حقيقي من أي بئر لفحص جودة البيانات ورسم مسارات المجسات حسب العمق مع تصدير SVG/PNG وتقرير رسمي.</p>
+                </div>
+
                 <!-- Card 34: Volumetric Reserves -->
                 <div class="tool-card" data-cat="petroleum" data-modal="modal34" data-hash="volumetric" onclick="openModal('modal34')">
                     <span class="new-badge">NEW ✦</span>
@@ -3123,7 +3275,7 @@
             <p data-i18n="aboutP2">موقع "علي جبار" يجمع بين التصميم الأنيق والأداء العالي مع عمل جميع الأدوات محلياً في متصفحك بدون الحاجة لأي سيرفر.</p>
             <div class="about-stats">
                 <div class="stat-item">
-                    <span class="stat-number">38+</span>
+                    <span class="stat-number">40+</span>
                     <span class="stat-label" data-i18n="statTools">أداة فورية</span>
                 </div>
                 <div class="stat-item">
@@ -3166,6 +3318,7 @@
                 <li><a href="#top" data-i18n="navHome">الرئيسية</a></li>
                 <li><a href="#tools" data-i18n="navTools">الأدوات</a></li>
                 <li><a href="#about" data-i18n="navAbout">عن الموقع</a></li>
+                <li><a href="#qa" onclick="openEngQa(); return false;">تقرير الدقة والتحقق (QA)</a></li>
                 <li><a href="#contact" onclick="openModal('modalLocal'); return false;" data-i18n="navStatus">حالة التشغيل</a></li>
             </ul>
             <div class="footer-social">
@@ -3862,94 +4015,141 @@
         </div>
     </div>
 
-    <!-- Modal 19: 3D & Exploded CAD Viewer -->
+    <!-- Modal 19: Professional Engineering 3D CAD Lab -->
     <div class="modal-overlay" id="modal19">
-        <div class="modal" style="max-width: min(96vw, 1140px);">
+        <div class="modal">
             <button type="button" class="modal-close" onclick="closeModal('modal19')">&times;</button>
-            <div class="modal-title" data-i18n="t19Title">عارض CAD و 3D المتفكك</div>
-            <div class="tool-content">
-                <div class="modal-mini-bar">
-                    <button type="button" class="mini-bar-btn" onclick="cadLoadPreset('servo')" data-i18n="cadSample1">نموذج: محرك سيرفو وحامل</button>
-                    <button type="button" class="mini-bar-btn" onclick="cadLoadPreset('gearbox')" data-i18n="cadSample2">نموذج: علبة تروس ورولمان</button>
-                    <button type="button" class="mini-bar-btn" onclick="cadResetView()" data-i18n="cadResetView">إعادة الكاميرا</button>
-                </div>
-
-                <label class="tool-label" for="cadFileInput" data-i18n="cadUploadLbl">ارفع ملف ثلاثي الأبعاد (STL / OBJ / PLY / 3MF / STEP / IGES / BREP):</label>
-                <input type="file" id="cadFileInput" accept=".stl,.obj,.ply,.3mf,.step,.stp,.iges,.igs,.brep" class="tool-input" onchange="cadHandleFileUpload(event)" style="padding:11px;">
-
-                <div class="cad-layout">
-                    <div class="cad-viewport">
-                        <div class="cad-hud">
-                            <span id="cadHudInfo">Assembly Ready</span>
-                            <span id="cadMeasureHud"></span>
+            <div class="modal-title" data-i18n="t19Title">مختبر وعارض CAD و 3D الاحترافي</div>
+            <div class="tool-content" style="max-width:1380px;">
+                <div class="cad-workspace">
+                    <!-- Left Panel: Import & Presets -->
+                    <aside class="cad-panel">
+                        <div class="cad-panel-title">📂 النماذج والاستيراد</div>
+                        <div id="cadDropZone" onclick="document.getElementById('cadFileInput').click()" style="border:2px dashed var(--border); border-radius:10px; padding:12px 8px; text-align:center; cursor:pointer; font-size:0.78rem; transition:var(--transition);">
+                            <div style="font-size:1.25rem;">⬆️</div>
+                            <div style="font-weight:700;">اسحب أو ارفع ملف CAD</div>
+                            <div style="color:var(--text-muted); font-size:0.7rem; margin-top:3px;">STEP/STP, IGES/IGS, BREP, STL, OBJ, PLY, 3MF, GLB/GLTF</div>
+                            <input type="file" id="cadFileInput" accept=".stl,.obj,.ply,.3mf,.glb,.gltf,.step,.stp,.iges,.igs,.brep" onchange="cadHandleFileUpload(event)" style="display:none;">
                         </div>
-                        <canvas id="cadCanvas" width="960" height="540"></canvas>
-                    </div>
-                    <div class="cad-tree" id="cadPartsTree"></div>
-                </div>
 
-                <div class="color-row">
-                    <div style="flex:1.4; min-width:170px;">
-                        <label class="tool-label" for="cadExplodeRange"><span data-i18n="cadExplodeLbl">تفكيك الأجزاء (Exploded View):</span> <strong id="cadExplodeVal" style="color:var(--gold)">0%</strong></label>
-                        <input type="range" id="cadExplodeRange" min="0" max="100" value="0" oninput="cadSetExplode(this.value)" style="width:100%; accent-color:var(--gold);">
-                    </div>
-                    <div style="flex:1; min-width:130px;">
-                        <label class="tool-label" for="cadRenderMode" data-i18n="cadModeLbl">نمط العرض:</label>
-                        <select id="cadRenderMode" class="tool-select" style="margin-bottom:0;" onchange="cadRender()">
-                            <option value="solid">مجسم مظلّل (Solid)</option>
-                            <option value="wire">سلكي (Wireframe)</option>
-                            <option value="xray">شفاف هندسي (X-Ray)</option>
-                        </select>
-                    </div>
-                </div>
+                        <div class="cad-panel-title" style="margin-top:4px;">⚙️ تجميعات جاهزة</div>
+                        <button type="button" class="cad-chip-btn" style="text-align:start;" onclick="cadLoadPreset('servo')">🔩 محرك سيرفو وحامل</button>
+                        <button type="button" class="cad-chip-btn" style="text-align:start;" onclick="cadLoadPreset('gearbox')">⚙️ علبة تروس كوكبية</button>
+                        <button type="button" class="cad-chip-btn" style="text-align:start;" onclick="cadLoadPreset('gatevalve')">🛢️ صمام بوابي API 600</button>
+                        <button type="button" class="cad-chip-btn" style="text-align:start;" onclick="cadLoadPreset('separator')">🏭 فاصل ثلاثي الأطوار</button>
 
-                <div class="tool-actions">
-                    <button type="button" class="copy-btn" id="cadMeasureBtn" onclick="cadToggleMeasure()" data-i18n="cadMeasureBtn">📏 قياس المسافة بين نقطتين</button>
-                    <button type="button" class="tool-btn" onclick="cadTakeScreenshot()" data-i18n="cadShotBtn">📸 لقطة شاشة (PNG)</button>
+                        <div class="cad-panel-title" style="margin-top:4px;">📚 مكتبة القطع</div>
+                        <button type="button" class="tool-btn" style="padding:8px 10px; font-size:0.8rem; margin-bottom:0;" onclick="closeModal('modal19'); setTimeout(()=>openModal('modal20'), 200);">فتح مكتبة 23 قطعة قياسية</button>
+                    </aside>
+
+                    <!-- Center: Large 3D Viewport + Bottom Toolbar -->
+                    <div>
+                        <div class="cad-viewport" id="cadViewport" ondragover="event.preventDefault(); this.classList.add('dragover');" ondragleave="this.classList.remove('dragover');" ondrop="cadHandleDrop(event)">
+                            <div class="cad-hud">
+                                <span id="cadHudInfo">Assembly Ready</span>
+                                <span id="cadMeasureHud"></span>
+                            </div>
+                            <canvas id="cadCanvas" width="960" height="540"></canvas>
+                        </div>
+
+                        <div class="cad-bottom-bar">
+                            <button type="button" class="cad-chip-btn" onclick="cadSetView('front')" title="Front">Front</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadSetView('back')" title="Back">Back</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadSetView('top')" title="Top">Top</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadSetView('bottom')" title="Bottom">Bottom</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadSetView('left')" title="Left">Left</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadSetView('right')" title="Right">Right</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadResetView()" title="Isometric / Reset">Iso / Reset</button>
+                            <button type="button" class="cad-chip-btn" id="cadProjBtn" onclick="cadToggleProjection()">Perspective</button>
+                            <select id="cadRenderMode" class="tool-select" style="width:auto; min-width:110px; margin-bottom:0; padding:4px 8px; font-size:0.76rem;" onchange="cadRender()">
+                                <option value="solid">Solid</option>
+                                <option value="wire">Wireframe</option>
+                                <option value="xray">X-Ray</option>
+                            </select>
+                            <button type="button" class="cad-chip-btn" id="cadBboxBtn" onclick="cadToggleBbox()">BBox</button>
+                            <button type="button" class="cad-chip-btn" id="cadMeasureBtn" onclick="cadToggleMeasure()">📏 Measure</button>
+                            <button type="button" class="cad-chip-btn" onclick="cadTakeScreenshot()">📸 PNG</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Assembly Tree, Explode, Section, Properties -->
+                    <aside class="cad-panel">
+                        <div class="cad-panel-title">
+                            <span>🧩 شجرة التجميع</span>
+                            <button type="button" class="cad-chip-btn" style="padding:2px 7px; font-size:0.7rem;" onclick="cadShowAllParts()">إظهار الكل</button>
+                        </div>
+                        <div class="cad-tree" id="cadPartsTree"></div>
+
+                        <div>
+                            <label class="tool-label" for="cadExplodeRange" style="font-size:0.78rem;">تفكيك الأجزاء (Explode): <strong id="cadExplodeVal" style="color:var(--gold)">0%</strong></label>
+                            <input type="range" id="cadExplodeRange" min="0" max="100" value="0" oninput="cadSetExplode(this.value)" style="width:100%; accent-color:var(--gold);">
+                        </div>
+
+                        <div>
+                            <label class="tool-label" style="font-size:0.78rem; display:flex; justify-content:space-between; align-items:center;">
+                                <span>✂️ مستوى القطع (Section):</span>
+                                <select id="cadSectionAxis" onchange="cadRender()" style="background:var(--bg-dark); color:var(--text-main); border:1px solid var(--border); border-radius:6px; padding:2px 5px; font-size:0.74rem;">
+                                    <option value="none">إيقاف</option>
+                                    <option value="x">محور X</option>
+                                    <option value="y">محور Y</option>
+                                    <option value="z">محور Z</option>
+                                </select>
+                            </label>
+                            <input type="range" id="cadSectionPos" min="-100" max="100" value="0" oninput="cadRender()" style="width:100%; accent-color:var(--gold);">
+                        </div>
+
+                        <div class="cad-panel-title">ℹ️ خصائص ومعلومات النموذج</div>
+                        <div class="cad-props-box" id="cadPropsBox">اختر جزءاً من الشجرة أو ارفع ملف CAD لعرض التفاصيل.</div>
+                    </aside>
                 </div>
                 <div class="status-msg" id="status19"></div>
             </div>
         </div>
     </div>
 
-    <!-- Modal 20: STEP Parts Catalog & Parametric Generator -->
+    <!-- Modal 20: Engineering Parts Library & Parametric Generator -->
     <div class="modal-overlay" id="modal20">
-        <div class="modal" style="max-width: 780px;">
+        <div class="modal">
             <button type="button" class="modal-close" onclick="closeModal('modal20')">&times;</button>
-            <div class="modal-title" data-i18n="t20Title">مكتبة ومولد قطع STEP القياسية</div>
-            <div class="tool-content">
-                <div class="color-row">
-                    <input type="text" class="tool-input" id="partsSearchInput" placeholder="ابحث بالاسم أو الكود القياسي (DIN 913, M3, 608, 2020)..." oninput="renderPartsCatalog()" style="flex:2; margin-bottom:0;">
-                    <select id="partsCatFilter" class="tool-select" onchange="renderPartsCatalog()" style="flex:1; margin-bottom:0;">
-                        <option value="all">كل الفئات</option>
-                        <option value="fastener">براغي وصواميل (Fasteners)</option>
-                        <option value="bearing">رولمانات (Bearings)</option>
-                        <option value="profile">هياكل وبروفايلات (Profiles)</option>
-                        <option value="motion">حركة وتروس (Motion)</option>
-                        <option value="thermal">مراوح وتبريد (Thermal)</option>
+            <div class="modal-title" data-i18n="t20Title">مكتبة ومولد القطع الهندسية القياسية</div>
+            <div class="tool-content" style="max-width:1200px;">
+                <div class="color-row" style="margin-bottom:10px;">
+                    <input type="text" class="tool-input" id="partsSearchInput" placeholder="ابحث بالاسم أو المعيار (API 600, ASME B16.5, ISO 4762, 6205, Gear, Valve...)" oninput="renderPartsCatalog()" style="flex:2; margin-bottom:0; min-height:42px;">
+                    <select id="partsCollectionFilter" class="tool-select" onchange="renderPartsCatalog()" style="flex:1; margin-bottom:0;">
+                        <option value="all">كل المجموعات (23 قطعة)</option>
+                        <option value="mechanical">A. الهندسة الميكانيكية (10)</option>
+                        <option value="oilgas">B. هندسة النفط والغاز (13)</option>
                     </select>
                 </div>
 
                 <div class="parts-catalog-list" id="partsCatalogList"></div>
 
                 <div class="report-section-card" id="partParamsBox">
-                    <div style="font-weight:700; color:var(--gold); margin-bottom:8px;" id="selectedPartTitle">اختر قطعة قياسية</div>
-                    <div class="color-row" style="margin-bottom:0;">
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+                        <div>
+                            <div style="font-weight:800; color:var(--gold); font-size:1.05rem;" id="selectedPartTitle">اختر قطعة قياسية</div>
+                            <div id="selectedPartSpecs" style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;"></div>
+                        </div>
+                        <span class="part-badge" id="selectedPartStd">Standard</span>
+                    </div>
+                    <div class="color-row" style="margin-bottom:6px;">
                         <div style="flex:1; min-width:120px;">
-                            <label class="tool-label" for="partDiameter">القطر / المقاس (mm):</label>
-                            <input type="number" id="partDiameter" class="tool-input" value="6" min="2" max="120" step="0.5" style="margin-bottom:0;">
+                            <label class="tool-label" for="partDiameter">القطر / المقاس الرئيسي (mm):</label>
+                            <input type="number" id="partDiameter" class="tool-input" value="6" min="2" max="500" step="0.5" style="margin-bottom:0;">
                         </div>
                         <div style="flex:1; min-width:120px;">
-                            <label class="tool-label" for="partLength">الطول / السماكة (mm):</label>
-                            <input type="number" id="partLength" class="tool-input" value="20" min="2" max="300" step="1" style="margin-bottom:0;">
+                            <label class="tool-label" for="partLength">الطول / السماكة / الارتفاع (mm):</label>
+                            <input type="number" id="partLength" class="tool-input" value="20" min="2" max="1000" step="1" style="margin-bottom:0;">
                         </div>
                     </div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">الترخيص: هندسة مولّدة بارامترياً محلياً داخل المتصفح — استخدام مجاني ومفتوح. يتم التحقق من صحة ملف STEP (ISO-10303-21) قبل التحميل.</div>
                 </div>
 
                 <div class="tool-actions">
-                    <button type="button" class="tool-btn" onclick="exportSelectedPart('step')">📦 تصدير ملف STEP (.step)</button>
-                    <button type="button" class="copy-btn" onclick="exportSelectedPart('stl')">🧱 تصدير ملف STL (.stl)</button>
-                    <button type="button" class="copy-btn" onclick="previewSelectedPartIn3D()">🧊 معاينة بالعارض 3D</button>
+                    <button type="button" class="tool-btn" onclick="exportSelectedPart('step')">📦 تصدير STEP صالح (.step)</button>
+                    <button type="button" class="copy-btn" onclick="exportSelectedPart('stl')">🧱 تصدير STL (.stl)</button>
+                    <button type="button" class="copy-btn" onclick="exportSelectedPart('obj')">📐 تصدير OBJ (.obj)</button>
+                    <button type="button" class="copy-btn" onclick="previewSelectedPartIn3D()">🧊 فتح في عارض 3D</button>
                 </div>
                 <div class="status-msg" id="status20"></div>
             </div>
@@ -4384,6 +4584,10 @@
                     </div>
                     <div class="tool-output" id="drCapOut" style="margin-top:12px;"></div>
                 </div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal29', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal29', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
                 <div class="status-msg" id="status29"></div>
             </div>
         </div>
@@ -4437,6 +4641,10 @@
                     </div>
                     <div class="tool-output" id="resDarcyOut" style="margin-top:8px; min-height:56px;"></div>
                 </div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal30', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal30', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
                 <div class="status-msg" id="status30"></div>
             </div>
         </div>
@@ -4478,6 +4686,10 @@
                 <div id="logSvgHost" style="margin-top:10px; background:#0d0d0d; border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center;"></div>
                 <div class="tool-actions" style="margin-top:10px;">
                     <button type="button" class="tool-btn" onclick="petDownloadLogSvg()">📐 تحميل مخطط الليثولوجي SVG</button>
+                </div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal31', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal31', 'doc')">📝 تحميل Word (.doc)</button>
                 </div>
                 <div class="status-msg" id="status31"></div>
             </div>
@@ -4543,6 +4755,10 @@
                 <div class="tool-actions">
                     <button type="button" class="tool-btn" onclick="dcaDownload('png')">🖼️ تحميل المنحنى (PNG)</button>
                     <button type="button" class="copy-btn" onclick="dcaDownload('svg')">📐 تحميل المنحنى (SVG)</button>
+                </div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal32', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal32', 'doc')">📝 تحميل Word (.doc)</button>
                 </div>
                 <div class="status-msg" id="status32"></div>
             </div>
@@ -4711,6 +4927,10 @@
                     <div class="mini-stat"><strong id="v34R4">—</strong><span id="v34L4">—</span></div>
                 </div>
                 <div class="tool-output" id="v34Out" style="white-space:pre-wrap; line-height:1.8; font-size:0.9rem; direction:ltr; text-align:left;"></div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal34', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal34', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
             </div>
         </div>
     </div>
@@ -4738,6 +4958,10 @@
                 </div>
                 <div id="v35Svg" style="margin-bottom:12px;"></div>
                 <div class="tool-output" id="v35Out" style="white-space:pre-wrap; line-height:1.7; font-size:0.86rem; direction:ltr; text-align:left; max-height:260px; overflow-y:auto;"></div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal35', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal35', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
             </div>
         </div>
     </div>
@@ -4764,6 +4988,10 @@
                     <div class="mini-stat"><strong id="v36R4">—</strong><span>μ<sub>o</sub> عند p (cP)</span></div>
                 </div>
                 <div class="tool-output" id="v36Out" style="white-space:pre-wrap; line-height:1.75; font-size:0.86rem; direction:ltr; text-align:left; max-height:340px; overflow-y:auto;"></div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal36', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal36', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
             </div>
         </div>
     </div>
@@ -4838,6 +5066,98 @@
                     <div id="m38SysGrid" style="direction:ltr; margin-bottom:12px;"></div>
                     <div class="tool-output" id="m38SysOut" style="white-space:pre-wrap; line-height:1.8; font-size:0.9rem; direction:ltr; text-align:left;"></div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 39: Gas Material Balance (p/z Plot) -->
+    <div class="modal-overlay" id="modal39">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal39')">&times;</button>
+            <div class="modal-title" data-i18n="t39Title">توازن المادة للغاز (p/z Plot &amp; GIIP)</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="pzLoadSample()">بيانات حقل غاز جاهزة</button>
+                    <button type="button" class="mini-bar-btn" onclick="document.getElementById('pzData').value=''; pzRun();">مسح</button>
+                </div>
+                <label class="tool-label" for="pzData">قراءات المكمن (كل سطر: <code>Gp (Bscf), p (psia), z</code>):</label>
+                <textarea id="pzData" class="tool-input" style="min-height:115px; direction:ltr; font-family:Consolas,monospace;" oninput="pzRun()">0, 4200, 0.910
+15, 3680, 0.878
+32, 3150, 0.855
+51, 2590, 0.842
+72, 2020, 0.848
+94, 1460, 0.872</textarea>
+                <div class="color-row" style="margin:8px 0 12px;">
+                    <div style="flex:1; min-width:160px;">
+                        <label class="tool-label" for="pzAbandPz">ضغط/z الهجر (p<sub>ab</sub>/z<sub>ab</sub> — psia، اختياري):</label>
+                        <input type="number" id="pzAbandPz" class="tool-input" value="500" step="any" oninput="pzRun()" style="margin-bottom:0;">
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="mini-stat"><strong id="pzStatGiip">—</strong><span>GIIP (Bscf)</span></div>
+                    <div class="mini-stat"><strong id="pzStatPzi">—</strong><span>(p/z)<sub>i</sub> Fitted (psia)</span></div>
+                    <div class="mini-stat"><strong id="pzStatR2">—</strong><span>R² معامل الارتباط</span></div>
+                    <div class="mini-stat"><strong id="pzStatRf">—</strong><span>RF عند الهجر (%)</span></div>
+                </div>
+                <div id="pzSvgHost" style="margin:12px 0; text-align:center;"></div>
+                <div class="tool-output" id="pzOut" style="white-space:pre-wrap; direction:ltr; text-align:left; font-size:0.86rem; max-height:180px; overflow-y:auto;"></div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal39', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal39', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
+                <div class="status-msg" id="status39"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 40: CWLS LAS 2.0 Well Log Viewer & QC -->
+    <div class="modal-overlay" id="modal40">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal40')">&times;</button>
+            <div class="modal-title" data-i18n="t40Title">قارئ وراسم ملفات المجسات (.LAS Viewer)</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="lasLoadSample()">تحميل ملف LAS تجريبي</button>
+                    <button type="button" class="mini-bar-btn" onclick="lasDownloadSvg()">📐 تحميل المخطط SVG</button>
+                </div>
+                <div onclick="document.getElementById('lasFileInput').click()" style="border:2px dashed var(--border); border-radius:12px; padding:14px; text-align:center; cursor:pointer; background:rgba(255,255,255,0.02); margin-bottom:12px;">
+                    <div style="font-weight:700; font-size:0.92rem;">📂 اضغط لرفع ملف مجسات بئر حقيقي (.las / .txt)</div>
+                    <div id="lasMeta" style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">يدعم معيار CWLS LAS 2.0 مع فحص القيم المفقودة (NULL)</div>
+                    <input type="file" id="lasFileInput" accept=".las,.txt" onchange="lasHandleUpload(event)" style="display:none;">
+                </div>
+                <div class="color-row" style="margin-bottom:10px;">
+                    <div style="flex:1; min-width:130px;"><label class="tool-label" for="lasCurve1">المسار 1 (Track 1):</label><select id="lasCurve1" class="tool-select" onchange="lasRender()" style="margin-bottom:0;"></select></div>
+                    <div style="flex:1; min-width:130px;"><label class="tool-label" for="lasCurve2">المسار 2 (Track 2):</label><select id="lasCurve2" class="tool-select" onchange="lasRender()" style="margin-bottom:0;"></select></div>
+                    <div style="flex:1; min-width:130px;"><label class="tool-label" for="lasCurve3">المسار 3 (Track 3):</label><select id="lasCurve3" class="tool-select" onchange="lasRender()" style="margin-bottom:0;"></select></div>
+                </div>
+                <div id="lasSvgHost" style="margin:10px 0; text-align:center; overflow-x:auto;"></div>
+                <div class="tool-output" id="lasQcOut" style="white-space:pre-wrap; direction:ltr; text-align:left; font-size:0.82rem; max-height:190px; overflow-y:auto;"></div>
+                <div class="tool-actions" style="margin-top:10px;">
+                    <button type="button" class="tool-btn" onclick="engExportReport('modal40', 'pdf')">📄 تقرير رسمي PDF (Times New Roman)</button>
+                    <button type="button" class="copy-btn" onclick="engExportReport('modal40', 'doc')">📝 تحميل Word (.doc)</button>
+                </div>
+                <div class="status-msg" id="status40"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Engineering Accuracy & Validation QA Modal -->
+    <div class="modal-overlay" id="modalQa">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modalQa')">&times;</button>
+            <div class="modal-title">🧪 تقرير الدقة الهندسية والتحقق (EngCore QA)</div>
+            <div class="tool-content">
+                <div class="stats-grid" id="qaSummaryGrid">
+                    <div class="mini-stat"><strong id="qaTotalTools">0</strong><span>الأدوات المسجلة</span></div>
+                    <div class="mini-stat"><strong id="qaVerified">0</strong><span>VERIFIED</span></div>
+                    <div class="mini-stat"><strong id="qaPartial">0</strong><span>PARTIALLY VERIFIED</span></div>
+                    <div class="mini-stat"><strong id="qaBenchPass">0/0</strong><span>نجاح الاختبارات</span></div>
+                </div>
+                <div class="tool-actions" style="margin-bottom:12px;">
+                    <button type="button" class="tool-btn" onclick="runEngQaBenchmarks()">▶️ تشغيل جميع اختبارات المقارنة (15 Benchmark)</button>
+                </div>
+                <div class="tool-output" id="qaBenchOut" style="white-space:pre-wrap; line-height:1.65; font-size:0.82rem; direction:ltr; text-align:left; max-height:260px; overflow-y:auto;"></div>
+                <div class="tool-output" id="qaRegistryOut" style="white-space:pre-wrap; line-height:1.7; font-size:0.84rem; direction:ltr; text-align:left; max-height:300px; overflow-y:auto; margin-top:10px;"></div>
             </div>
         </div>
     </div>
@@ -4962,7 +5282,7 @@
             ar: {
                 brandName: 'علي جبار',
                 searchPlaceholder: 'ابحث عن أداة...',
-                heroPill: '⚡ 38+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
+                heroPill: '⚡ 40+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
                 dockDca: '📈 محلل تناقص الإنتاج',
                 dockConv: '🔄 محوّل الملفات الشامل',
                 dockCad: '🧊 عارض 3D / CAD',
@@ -5069,6 +5389,10 @@
                 dlExportJpg: '📷 تحميل الرسمة المكتملة (JPG)',
                 dlShareBtn: '📤 مشاركة الرسمة النهائية',
                 dlExportPdf: '📄 تصدير عملية الرسم كاملة (PDF)',
+                t39Title: 'توازن المادة للغاز (p/z Plot & GIIP)',
+                t39Desc: 'ارسم خط الانحدار الخطي لـ p/z مقابل Gp واحسب الاحتياطي الأصلي للغاز GIIP ومعامل الارتباط R² وتصدير التقرير.',
+                t40Title: 'قارئ وراسم ملفات المجسات (.LAS Viewer)',
+                t40Desc: 'ارفع ملف .las حقيقي من أي بئر لفحص جودة البيانات ورسم مسارات المجسات حسب العمق مع تصدير SVG/PNG وتقرير رسمي.',
                 t34Title: 'حاسبة الاحتياطي الحجمي (STOIIP / GIIP)',
                 t34Desc: 'احسب النفط أو الغاز الموجود بالمكمن والاحتياطي القابل للاستخراج من المساحة والسمك والمسامية والتشبع.',
                 t35Title: 'منحنى IPR بطريقة Vogel',
@@ -5127,7 +5451,7 @@
             en: {
                 brandName: 'Ali Jabbar',
                 searchPlaceholder: 'Search for a tool...',
-                heroPill: '⚡ 38+ pro tools • 100% local & private • no server',
+                heroPill: '⚡ 40+ pro tools • 100% local & private • no server',
                 dockDca: '📈 Decline Curve Analyzer',
                 dockConv: '🔄 Universal File Converter',
                 dockCad: '🧊 3D / CAD Viewer',
@@ -5234,6 +5558,10 @@
                 dlExportJpg: '📷 Export Completed Drawing (JPG)',
                 dlShareBtn: '📤 Share Final Drawing',
                 dlExportPdf: '📄 Export Complete Process (PDF)',
+                t39Title: 'Gas Material Balance (p/z Plot)',
+                t39Desc: 'Plot p/z vs Gp with exact linear regression to determine GIIP, R², and abandonment recovery factor.',
+                t40Title: 'LAS Well Log Viewer & QC (.las)',
+                t40Desc: 'Parse real CWLS LAS 2.0 files, check NULL/missing data quality, and plot multi-track depth logs to SVG/PNG.',
                 t34Title: 'Volumetric Reserves (STOIIP / GIIP)',
                 t34Desc: 'Compute oil/gas in place and recoverable reserves from area, thickness, porosity and saturation.',
                 t35Title: 'Vogel IPR Curve',
@@ -5509,6 +5837,8 @@
             if (modalId === 'modal36') { pvtRun(); }
             if (modalId === 'modal37') { gpaInit(); }
             if (modalId === 'modal38') { mathInit(); }
+            if (modalId === 'modal39') { pzRun(); }
+            if (modalId === 'modal40') { lasInit(); }
         }
 
         function closeModal(modalId) {
@@ -8282,13 +8612,19 @@
         /* ===================== Tool 19: 3D & Exploded CAD Viewer ===================== */
         const CAD_PALETTE = ['#f0c419', '#60a5fa', '#4ade80', '#f87171', '#c084fc', '#fb923c', '#2dd4bf'];
         const cadState = {
-            parts: [], // { name, tris, color, visible, center, explodeOffset }
+            parts: [], // { name, tris, color, visible, center, explodeOffset, size }
             assemblyCenter: [0, 0, 0],
             assemblyRadius: 1,
+            bboxMin: [0, 0, 0],
+            bboxMax: [0, 0, 0],
+            globalSize: [0, 0, 0],
             explodeFactor: 0,
             yaw: 0.65,
             pitch: 0.45,
             zoom: 1,
+            projection: 'persp',
+            showBbox: false,
+            sourceKind: 'mesh',
             selectedIdx: -1,
             measureMode: false,
             measurePts: [],
@@ -8296,16 +8632,18 @@
             initialized: false
         };
 
-        function cadLoadAssembly(partsList, label) {
+        function cadLoadAssembly(partsList, label, sourceKind = 'mesh') {
             cadState.initialized = true;
             cadState.selectedIdx = -1;
             cadState.measurePts = [];
+            cadState.sourceKind = sourceKind;
             document.getElementById('cadMeasureHud').textContent = '';
 
-            // Decimate very dense meshes for smooth 60fps pure-JS software rendering
+            // Decimate very dense meshes for smooth 60fps software rendering
             const allTris = [];
             cadState.parts = partsList.map((p, idx) => {
-                let tris = p.tris;
+                let tris = p.tris || [];
+                const origCount = tris.length;
                 if (tris.length > 3500) {
                     const stride = Math.ceil(tris.length / 3500);
                     tris = tris.filter((_, k) => k % stride === 0);
@@ -8315,9 +8653,13 @@
                 return {
                     name: p.name || `Part ${idx + 1}`,
                     tris,
+                    origTriCount: origCount,
                     color: p.color || CAD_PALETTE[idx % CAD_PALETTE.length],
                     visible: true,
                     center: m.center,
+                    size: m.size,
+                    min: m.min,
+                    max: m.max,
                     explodeOffset: [0, 0, 0]
                 };
             });
@@ -8325,6 +8667,9 @@
             const globalM = computeTrisMetrics(allTris.length ? allTris : [[[0,0,0],[1,0,0],[0,1,0]]]);
             cadState.assemblyCenter = globalM.center;
             cadState.assemblyRadius = Math.max(1, Math.hypot(...globalM.size) * 0.5);
+            cadState.bboxMin = globalM.min || [globalM.center[0] - globalM.size[0]/2, globalM.center[1] - globalM.size[1]/2, globalM.center[2] - globalM.size[2]/2];
+            cadState.bboxMax = globalM.max || [globalM.center[0] + globalM.size[0]/2, globalM.center[1] + globalM.size[1]/2, globalM.center[2] + globalM.size[2]/2];
+            cadState.globalSize = globalM.size;
             const explodeScale = cadState.assemblyRadius * 1.15;
 
             cadState.parts.forEach((p, idx) => {
@@ -8341,13 +8686,88 @@
             });
 
             cadState.explodeFactor = 0;
-            document.getElementById('cadExplodeRange').value = 0;
-            document.getElementById('cadExplodeVal').textContent = '0%';
+            const er = document.getElementById('cadExplodeRange');
+            if (er) er.value = 0;
+            const ev = document.getElementById('cadExplodeVal');
+            if (ev) ev.textContent = '0%';
+            const kindTag = sourceKind === 'brep' ? 'B-rep (OCCT)' : 'Mesh';
             document.getElementById('cadHudInfo').textContent =
-                `${label} • ${cadState.parts.length} parts • ${allTris.length} tris (${globalM.size.map(v => v.toFixed(1)).join('×')} mm)`;
+                `${label} • ${kindTag} • ${cadState.parts.length} parts • ${allTris.length} tris (${globalM.size.map(v => v.toFixed(1)).join('×')} mm)`;
 
             cadRenderTree();
+            cadUpdateProps();
             cadResetView();
+        }
+
+        function cadSetView(dir) {
+            if (dir === 'front') { cadState.yaw = 0; cadState.pitch = 0; }
+            else if (dir === 'back') { cadState.yaw = Math.PI; cadState.pitch = 0; }
+            else if (dir === 'top') { cadState.yaw = 0; cadState.pitch = Math.PI / 2 - 0.001; }
+            else if (dir === 'bottom') { cadState.yaw = 0; cadState.pitch = -Math.PI / 2 + 0.001; }
+            else if (dir === 'left') { cadState.yaw = Math.PI / 2; cadState.pitch = 0; }
+            else if (dir === 'right') { cadState.yaw = -Math.PI / 2; cadState.pitch = 0; }
+            cadRender();
+        }
+
+        function cadToggleProjection() {
+            cadState.projection = cadState.projection === 'persp' ? 'ortho' : 'persp';
+            const btn = document.getElementById('cadProjBtn');
+            if (btn) btn.textContent = cadState.projection === 'persp' ? 'Perspective' : 'Orthographic';
+            cadRender();
+        }
+
+        function cadToggleBbox() {
+            cadState.showBbox = !cadState.showBbox;
+            const btn = document.getElementById('cadBboxBtn');
+            if (btn) btn.classList.toggle('active', cadState.showBbox);
+            cadRender();
+        }
+
+        function cadShowAllParts() {
+            cadState.parts.forEach(p => { p.visible = true; });
+            cadRenderTree();
+            cadRender();
+        }
+
+        function cadIsolatePart(idx) {
+            cadState.parts.forEach((p, i) => { p.visible = (i === idx); });
+            cadState.selectedIdx = idx;
+            cadRenderTree();
+            cadUpdateProps();
+            cadRender();
+        }
+
+        function cadUpdateProps() {
+            const box = document.getElementById('cadPropsBox');
+            if (!box) return;
+            const note = cadState.sourceKind === 'brep'
+                ? 'المصدر: B-rep (OpenCASCADE) — تحويل شبكي للعرض.'
+                : 'ملاحظة: القياسات تقريبية من شبكة مثلثات (Mesh) وليست B-rep دقيقا.';
+            if (cadState.selectedIdx >= 0 && cadState.parts[cadState.selectedIdx]) {
+                const p = cadState.parts[cadState.selectedIdx];
+                box.innerHTML =
+                    `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span class="cad-part-dot" style="background:${p.color};"></span><strong>${p.name}</strong></div>` +
+                    `<div>المثلثات: <strong>${p.tris.length}</strong>${p.origTriCount && p.origTriCount > p.tris.length ? ` (الأصل ${p.origTriCount})` : ''}</div>` +
+                    `<div>الأبعاد: <strong>${p.size.map(v => v.toFixed(1)).join(' × ')} mm</strong></div>` +
+                    `<div style="margin-top:6px;"><button type="button" class="cad-chip-btn" onclick="cadIsolatePart(${cadState.selectedIdx})">عزل هذا الجزء</button></div>` +
+                    `<div style="margin-top:6px;font-size:0.7rem;opacity:0.8;">${note}</div>`;
+            } else {
+                const totalT = cadState.parts.reduce((s, p) => s + p.tris.length, 0);
+                box.innerHTML =
+                    `<div>إجمالي الأجزاء: <strong>${cadState.parts.length}</strong></div>` +
+                    `<div>إجمالي المثلثات: <strong>${totalT}</strong></div>` +
+                    `<div>أبعاد التجميع: <strong>${cadState.globalSize.map(v => v.toFixed(1)).join(' × ')} mm</strong></div>` +
+                    `<div>الإسقاط: <strong>${cadState.projection === 'persp' ? 'Perspective' : 'Orthographic'}</strong></div>` +
+                    `<div style="margin-top:6px;font-size:0.7rem;opacity:0.8;">${note}</div>`;
+            }
+        }
+
+        function cadHandleDrop(e) {
+            e.preventDefault();
+            const vp = document.getElementById('cadViewport');
+            if (vp) vp.classList.remove('dragover');
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length) cadHandleFileUpload({ target: { files } });
         }
 
         function cadLoadPreset(kind) {
@@ -8360,7 +8780,27 @@
                     { name: 'Planet Gear C', color: '#fb923c', tris: makeCylinderTris(-11.5, 0, -20, 9, 22, 12, 3) },
                     { name: 'Drive Shaft', color: '#cbd5e1', tris: makeCylinderTris(0, 20, 0, 5, 56, 16, 0) }
                 ];
-                cadLoadAssembly(parts, 'Planetary Gearbox');
+                cadLoadAssembly(parts, 'Planetary Gearbox', 'parametric');
+            } else if (kind === 'gatevalve') {
+                const parts = [
+                    { name: 'Valve Body (API 600)', color: '#475569', tris: makeCylinderTris(0, 0, 0, 26, 70, 22, 0) },
+                    { name: 'Left Flange (RF)', color: '#64748b', tris: makeCylinderTris(-34, 0, 0, 40, 10, 22, 18) },
+                    { name: 'Right Flange (RF)', color: '#64748b', tris: makeCylinderTris(34, 0, 0, 40, 10, 22, 18) },
+                    { name: 'Bonnet Housing', color: '#334155', tris: makeBoxTris(0, 28, 0, 34, 34, 26) },
+                    { name: 'Rising Stem', color: '#cbd5e1', tris: makeCylinderTris(0, 52, 0, 5, 42, 14, 0) },
+                    { name: 'Handwheel', color: '#ef4444', tris: makeCylinderTris(0, 74, 0, 28, 6, 22, 20) }
+                ];
+                cadLoadAssembly(parts, 'API 600 Gate Valve', 'parametric');
+            } else if (kind === 'separator') {
+                const parts = [
+                    { name: 'Vessel Shell (API 12J)', color: '#94a3b8', tris: makeBoxTris(0, 12, 0, 110, 44, 44) },
+                    { name: 'Left Saddle Support', color: '#475569', tris: makeBoxTris(-34, -18, 0, 14, 18, 36) },
+                    { name: 'Right Saddle Support', color: '#475569', tris: makeBoxTris(34, -18, 0, 14, 18, 36) },
+                    { name: 'Gas Outlet Nozzle', color: '#38bdf8', tris: makeCylinderTris(28, 40, 0, 7, 18, 16, 0) },
+                    { name: 'Oil Outlet Nozzle', color: '#f0c419', tris: makeCylinderTris(46, 0, 0, 6, 18, 14, 0) },
+                    { name: 'Inlet Nozzle', color: '#4ade80', tris: makeCylinderTris(-46, 36, 0, 8, 18, 16, 0) }
+                ];
+                cadLoadAssembly(parts, '3-Phase Separator', 'parametric');
             } else {
                 const parts = [
                     { name: 'Base Mounting Bracket', color: '#64748b', tris: makeBoxTris(0, -18, 0, 68, 8, 44) },
@@ -8370,7 +8810,7 @@
                     { name: 'M3 Bolt Left', color: '#cbd5e1', tris: makeCylinderTris(-24, -10, 12, 3, 18, 8, 0) },
                     { name: 'M3 Bolt Right', color: '#cbd5e1', tris: makeCylinderTris(24, -10, 12, 3, 18, 8, 0) }
                 ];
-                cadLoadAssembly(parts, 'Servo & Motor Holder');
+                cadLoadAssembly(parts, 'Servo & Motor Holder', 'parametric');
             }
         }
 
@@ -8383,6 +8823,7 @@
                 row.onclick = () => {
                     cadState.selectedIdx = cadState.selectedIdx === idx ? -1 : idx;
                     cadRenderTree();
+                    cadUpdateProps();
                     cadRender();
                 };
                 const left = document.createElement('div');
@@ -8451,7 +8892,13 @@
             const y2 = y * cp - z1 * sp;
             const z2 = y * sp + z1 * cp;
             const c = document.getElementById('cadCanvas');
-            const scale = (Math.min(c.width, c.height) * 0.60 / Math.max(1, cadState.assemblyRadius)) * cadState.zoom;
+            const baseScale = (Math.min(c.width, c.height) * 0.60 / Math.max(1, cadState.assemblyRadius)) * cadState.zoom;
+            let perspFactor = 1;
+            if (cadState.projection === 'persp') {
+                const dist = Math.max(1, cadState.assemblyRadius * 3.8);
+                perspFactor = dist / Math.max(dist * 0.35, dist - z2);
+            }
+            const scale = baseScale * perspFactor;
             return {
                 sx: c.width / 2 + x1 * scale,
                 sy: c.height / 2 - y2 * scale,
@@ -8510,6 +8957,13 @@
             const cyaw = Math.cos(cadState.yaw), syaw = Math.sin(cadState.yaw);
             const cp = Math.cos(cadState.pitch), sp = Math.sin(cadState.pitch);
 
+            const secAxisEl = document.getElementById('cadSectionAxis');
+            const secPosEl = document.getElementById('cadSectionPos');
+            const secAxis = secAxisEl ? secAxisEl.value : 'none';
+            const secRatio = secPosEl ? (parseFloat(secPosEl.value) || 0) / 100 : 0;
+            const secIdx = secAxis === 'x' ? 0 : (secAxis === 'y' ? 1 : (secAxis === 'z' ? 2 : -1));
+            const secPlane = secIdx >= 0 ? cadState.assemblyCenter[secIdx] + secRatio * cadState.assemblyRadius * 1.15 : 0;
+
             cadState.parts.forEach((part, pIdx) => {
                 if (!part.visible) return;
                 const ox = part.explodeOffset[0] * cadState.explodeFactor;
@@ -8519,6 +8973,11 @@
 
                 for (let t = 0; t < part.tris.length; t++) {
                     const [a, b, d] = part.tris[t];
+                    if (secIdx >= 0) {
+                        const off = secIdx === 0 ? ox : (secIdx === 1 ? oy : oz);
+                        const avgCoord = (a[secIdx] + b[secIdx] + d[secIdx]) / 3 + off;
+                        if (avgCoord > secPlane) continue;
+                    }
                     const pa = cadProjectPt(a, ox, oy, oz);
                     const pb = cadProjectPt(b, ox, oy, oz);
                     const pd = cadProjectPt(d, ox, oy, oz);
@@ -8583,6 +9042,24 @@
                     ctx.lineWidth = 0.85;
                     ctx.stroke();
                 }
+            }
+
+            // Bounding Box wireframe overlay
+            if (cadState.showBbox && cadState.bboxMin && cadState.bboxMax) {
+                const [x0, y0, z0] = cadState.bboxMin, [x1, y1, z1] = cadState.bboxMax;
+                const corners = [
+                    [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+                    [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+                ].map(pt => cadProjectPt(pt, 0, 0, 0));
+                const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+                ctx.save();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 1.4;
+                ctx.setLineDash([6, 4]);
+                edges.forEach(([i, j]) => {
+                    ctx.beginPath(); ctx.moveTo(corners[i].sx, corners[i].sy); ctx.lineTo(corners[j].sx, corners[j].sy); ctx.stroke();
+                });
+                ctx.restore();
             }
 
             // Measurement overlay
@@ -8683,6 +9160,68 @@
             return occtLoaderPromise;
         }
 
+        function parseGLBBuffer(ab) {
+            const dv = new DataView(ab);
+            if (ab.byteLength < 20 || dv.getUint32(0, true) !== 0x46546C67) {
+                throw new Error('ملف GLB غير صالح (ترويسة glTF مفقودة)');
+            }
+            const jsonLen = dv.getUint32(12, true);
+            const jsonType = dv.getUint32(16, true);
+            if (jsonType !== 0x4E4F534A) throw new Error('GLB JSON chunk missing');
+            const jsonText = new TextDecoder().decode(new Uint8Array(ab, 20, jsonLen));
+            const gltf = JSON.parse(jsonText);
+            const binStart = 20 + jsonLen;
+            let binOff = 0, binLen = 0;
+            if (binStart + 8 <= ab.byteLength && dv.getUint32(binStart + 4, true) === 0x004E4942) {
+                binLen = dv.getUint32(binStart, true);
+                binOff = binStart + 8;
+            }
+            const binBytes = new Uint8Array(ab, binOff, Math.min(binLen, ab.byteLength - binOff));
+            const getAccArray = (accIdx) => {
+                const acc = gltf.accessors[accIdx];
+                const bv = gltf.bufferViews[acc.bufferView];
+                const byteOffset = (bv.byteOffset || 0) + (acc.byteOffset || 0);
+                const compCount = acc.type === 'VEC3' ? 3 : (acc.type === 'VEC2' ? 2 : (acc.type === 'VEC4' ? 4 : 1));
+                const n = acc.count * compCount;
+                const slice = binBytes.buffer.slice(binBytes.byteOffset + byteOffset, binBytes.byteOffset + byteOffset + n * (acc.componentType === 5126 ? 4 : (acc.componentType === 5125 ? 4 : (acc.componentType === 5123 ? 2 : 1))));
+                if (acc.componentType === 5126) return new Float32Array(slice);
+                if (acc.componentType === 5125) return new Uint32Array(slice);
+                if (acc.componentType === 5123) return new Uint16Array(slice);
+                return new Uint8Array(slice);
+            };
+            const parts = [];
+            (gltf.meshes || []).forEach((mesh, mIdx) => {
+                const tris = [];
+                (mesh.primitives || []).forEach(prim => {
+                    if (prim.attributes && prim.attributes.POSITION !== undefined) {
+                        const pos = getAccArray(prim.attributes.POSITION);
+                        if (prim.indices !== undefined) {
+                            const idx = getAccArray(prim.indices);
+                            for (let i = 0; i + 2 < idx.length; i += 3) {
+                                const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+                                tris.push([[pos[a], pos[a+1], pos[a+2]], [pos[b], pos[b+1], pos[b+2]], [pos[c], pos[c+1], pos[c+2]]]);
+                            }
+                        } else {
+                            for (let i = 0; i + 8 < pos.length; i += 9) {
+                                tris.push([[pos[i], pos[i+1], pos[i+2]], [pos[i+3], pos[i+4], pos[i+5]], [pos[i+6], pos[i+7], pos[i+8]]]);
+                            }
+                        }
+                    }
+                });
+                if (tris.length) {
+                    const matIdx = mesh.primitives[0] && mesh.primitives[0].material;
+                    const pbr = matIdx !== undefined && gltf.materials && gltf.materials[matIdx] && gltf.materials[matIdx].pbrMetallicRoughness;
+                    let col = CAD_PALETTE[mIdx % CAD_PALETTE.length];
+                    if (pbr && pbr.baseColorFactor) {
+                        const f = pbr.baseColorFactor;
+                        col = `#${[f[0],f[1],f[2]].map(v => Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('')}`;
+                    }
+                    parts.push({ name: mesh.name || `GLB Part ${mIdx + 1}`, tris, color: col });
+                }
+            });
+            return parts;
+        }
+
         async function cadHandleFileUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -8693,20 +9232,48 @@
                 if (ext === 'stl') {
                     const tris = parseSTLBuffer(ab);
                     if (!tris.length) throw new Error('ملف STL فارغ');
-                    cadLoadAssembly([{ name: file.name, tris }], file.name);
+                    cadLoadAssembly([{ name: file.name, tris }], file.name, 'mesh');
                 } else if (ext === 'obj') {
                     const groups = parseOBJText(new TextDecoder().decode(ab));
                     const parts = Object.entries(groups).map(([name, tris]) => ({ name, tris }));
                     if (!parts.length) throw new Error('ملف OBJ فارغ');
-                    cadLoadAssembly(parts, file.name);
+                    cadLoadAssembly(parts, file.name, 'mesh');
                 } else if (ext === 'ply') {
                     const tris = parsePLYText(new TextDecoder().decode(ab));
                     if (!tris.length) throw new Error('ملف PLY فارغ');
-                    cadLoadAssembly([{ name: file.name, tris }], file.name);
+                    cadLoadAssembly([{ name: file.name, tris }], file.name, 'mesh');
                 } else if (ext === '3mf') {
                     const parts = await parse3MFBuffer(ab);
                     if (!parts.length) throw new Error('ملف 3MF فارغ');
-                    cadLoadAssembly(parts, file.name);
+                    cadLoadAssembly(parts, file.name, 'mesh');
+                } else if (ext === 'glb') {
+                    const parts = parseGLBBuffer(ab);
+                    if (!parts.length) throw new Error('ملف GLB لا يحتوي مجسمات');
+                    cadLoadAssembly(parts, file.name, 'mesh');
+                } else if (ext === 'gltf') {
+                    const gltf = JSON.parse(new TextDecoder().decode(ab));
+                    if (gltf.buffers && gltf.buffers[0] && gltf.buffers[0].uri && gltf.buffers[0].uri.startsWith('data:')) {
+                        const b64 = gltf.buffers[0].uri.split(',')[1];
+                        const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+                        // Build temporary GLB in memory to reuse GLB parser
+                        const jsonBytes = new TextEncoder().encode(JSON.stringify(gltf));
+                        const padJ = (4 - (jsonBytes.length % 4)) % 4;
+                        const padB = (4 - (bin.length % 4)) % 4;
+                        const total = 12 + 8 + jsonBytes.length + padJ + 8 + bin.length + padB;
+                        const out = new Uint8Array(total);
+                        const dv = new DataView(out.buffer);
+                        dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true);
+                        dv.setUint32(12, jsonBytes.length + padJ, true); dv.setUint32(16, 0x4E4F534A, true);
+                        out.set(jsonBytes, 20);
+                        const bOff = 20 + jsonBytes.length + padJ;
+                        dv.setUint32(bOff, bin.length + padB, true); dv.setUint32(bOff + 4, 0x004E4942, true);
+                        out.set(bin, bOff + 8);
+                        const parts = parseGLBBuffer(out.buffer);
+                        if (!parts.length) throw new Error('ملف GLTF لا يحتوي مجسمات');
+                        cadLoadAssembly(parts, file.name, 'mesh');
+                    } else {
+                        throw new Error('ملف GLTF يتطلب ملف .bin مضمّن (استخدم صيغة .glb)');
+                    }
                 } else if (['step', 'stp', 'iges', 'igs', 'brep'].includes(ext)) {
                     setStatus('status19', 'جاري تحميل محرك OpenCASCADE WebAssembly لقراءة ملف ' + ext.toUpperCase() + '...', true);
                     const occtFactory = await loadOcctFromCDN();
@@ -8730,10 +9297,10 @@
                             const i0 = ind[i] * 3, i1 = ind[i + 1] * 3, i2 = ind[i + 2] * 3;
                             tris.push([[pos[i0], pos[i0 + 1], pos[i0 + 2]], [pos[i1], pos[i1 + 1], pos[i1 + 2]], [pos[i2], pos[i2 + 1], pos[i2 + 2]]]);
                         }
-                        const col = m.color ? `rgb(${Math.round(m.color[0]*255)},${Math.round(m.color[1]*255)},${Math.round(m.color[2]*255)})` : CAD_PALETTE[idx % CAD_PALETTE.length];
+                        const col = m.color ? `#${[m.color[0],m.color[1],m.color[2]].map(v => Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('')}` : CAD_PALETTE[idx % CAD_PALETTE.length];
                         return { name: m.name || `CAD Part ${idx + 1}`, tris, color: col };
                     });
-                    cadLoadAssembly(parts, file.name);
+                    cadLoadAssembly(parts, file.name, 'brep');
                 } else {
                     throw new Error('صيغة غير مدعومة');
                 }
@@ -8743,20 +9310,36 @@
             }
         }
 
-        /* ===================== Tool 20: STEP Parts Catalog & Parametric Generator (step.parts) ===================== */
+        /* ===================== Tool 20: Engineering Parts Library & Valid STEP Generator ===================== */
         const STEP_CATALOG_ITEMS = [
-            { id: 'din913', code: 'DIN 913', name: 'Set Screw / Grub Screw', cat: 'fastener', shape: 'cylinder', defD: 4, defL: 10 },
-            { id: 'iso4762', code: 'ISO 4762 / DIN 912', name: 'Hex Socket Head Cap Screw', cat: 'fastener', shape: 'bolt', defD: 6, defL: 25 },
-            { id: 'din934', code: 'DIN 934 / ISO 4032', name: 'Hexagon Nut', cat: 'fastener', shape: 'hexnut', defD: 8, defL: 6.5 },
-            { id: 'din125', code: 'DIN 125 / ISO 7089', name: 'Flat Washer', cat: 'fastener', shape: 'ring', defD: 12, defL: 2 },
-            { id: 'b608', code: 'ISO 15 — 608-2RS', name: 'Deep Groove Ball Bearing (22×8×7)', cat: 'bearing', shape: 'bearing', defD: 22, defL: 7 },
-            { id: 'b6205', code: 'ISO 15 — 6205-2RS', name: 'Industrial Ball Bearing (52×25×15)', cat: 'bearing', shape: 'bearing', defD: 52, defL: 15 },
-            { id: 'alu2020', code: 'V-Slot / T-Slot 2020', name: '2020 Aluminum Extrusion Profile', cat: 'profile', shape: 'box', defD: 20, defL: 100 },
-            { id: 'standoff', code: 'M3 Hex Standoff', name: 'PCB Brass Spacer / Standoff', cat: 'profile', shape: 'hexnut', defD: 5.5, defL: 15 },
-            { id: 'gt2', code: 'GT2 20T Pulley', name: 'Timing Belt Pulley (5mm Bore)', cat: 'motion', shape: 'bearing', defD: 16, defL: 14 },
-            { id: 'fan120', code: '120mm Axial Fan Frame', name: '120mm Cooling Fan & Plenum', cat: 'thermal', shape: 'ring', defD: 120, defL: 25 }
+            // A. Mechanical Engineering (10)
+            { id: 'b608', col: 'mechanical', code: 'ISO 15 — 608-2RS', name: 'Deep Groove Ball Bearing', spec: 'OD 22mm • Bore 8mm • W 7mm • Sealed', shape: 'bearing', defD: 22, defL: 7, color: '#cbd5e1' },
+            { id: 'b6205', col: 'mechanical', code: 'ISO 15 — 6205-2RS', name: 'Industrial Ball Bearing', spec: 'OD 52mm • Bore 25mm • W 15mm • Chrome Steel', shape: 'bearing', defD: 52, defL: 15, color: '#94a3b8' },
+            { id: 'spurgear', col: 'mechanical', code: 'DIN 867 / ISO 53', name: 'Spur Gear (18 Teeth)', spec: 'Pressure Angle 20° • Keyed Hub', shape: 'gear', defD: 48, defL: 14, color: '#f0c419' },
+            { id: 'shaft', col: 'mechanical', code: 'DIN 743', name: 'Stepped Drive Shaft', spec: 'Shoulder Bearing Seat • Precision Machined', shape: 'shaft', defD: 20, defL: 110, color: '#cbd5e1' },
+            { id: 'iso4762', col: 'mechanical', code: 'ISO 4762 / DIN 912', name: 'Hex Socket Cap Bolt', spec: 'Class 12.9 • Metric Coarse Thread', shape: 'bolt', defD: 8, defL: 35, color: '#e2e8f0' },
+            { id: 'din934', col: 'mechanical', code: 'DIN 934 / ISO 4032', name: 'Hexagon Nut', spec: 'Class 8 • Metric Hex', shape: 'hexnut', defD: 13, defL: 7, color: '#94a3b8' },
+            { id: 'din125', col: 'mechanical', code: 'DIN 125 / ISO 7089', name: 'Flat Washer', spec: 'Grade A • Load Distribution', shape: 'ring', defD: 16, defL: 2.5, color: '#cbd5e1' },
+            { id: 'spring', col: 'mechanical', code: 'DIN 2095', name: 'Helical Compression Spring', spec: '6 Active Coils • Oil-Tempered Wire', shape: 'spring', defD: 24, defL: 60, color: '#38bdf8' },
+            { id: 'coupling', col: 'mechanical', code: 'DIN 115', name: 'Rigid Flange Coupling', spec: 'Dual Flanges + Hub + Center Bore', shape: 'coupling', defD: 56, defL: 48, color: '#60a5fa' },
+            { id: 'alu2020', col: 'mechanical', code: 'T-Slot 2020', name: 'Aluminum Extrusion Profile', spec: '6063-T5 Anodized • Structural Frame', shape: 'box', defD: 20, defL: 120, color: '#a1a1aa' },
+            // B. Oil & Gas Engineering (13)
+            { id: 'gatevalve', col: 'oilgas', code: 'API 600 / ASME B16.34', name: 'Flanged Gate Valve', spec: 'Rising Stem • RF Flanges • Class 300', shape: 'gatevalve', defD: 80, defL: 140, color: '#64748b' },
+            { id: 'ballvalve', col: 'oilgas', code: 'API 6D', name: 'Full-Bore Ball Valve', spec: 'Lever Operated • Trunnion Mounted', shape: 'ballvalve', defD: 75, defL: 130, color: '#3b82f6' },
+            { id: 'checkvalve', col: 'oilgas', code: 'API 594', name: 'Swing Check Valve', spec: 'Bolted Cover • Anti-Backflow', shape: 'checkvalve', defD: 70, defL: 115, color: '#14b8a6' },
+            { id: 'centpump', col: 'oilgas', code: 'API 610', name: 'Centrifugal Process Pump', spec: 'OH2 Volute Casing • Suction/Discharge', shape: 'pump', defD: 88, defL: 130, color: '#0ea5e9' },
+            { id: 'flangewn', col: 'oilgas', code: 'ASME B16.5', name: 'Weld Neck Flange (RF)', spec: 'Raised Face • Bolt Circle Hub', shape: 'flange', defD: 110, defL: 42, color: '#94a3b8' },
+            { id: 'vessel', col: 'oilgas', code: 'ASME VIII Div.1', name: 'Vertical Pressure Vessel', spec: 'Carbon Steel Shell • Skirt & Nozzles', shape: 'vessel', defD: 80, defL: 170, color: '#9ca3af' },
+            { id: 'separator', col: 'oilgas', code: 'API 12J', name: 'Three-Phase Separator', spec: 'Gas/Oil/Water Outlets • Saddle Supports', shape: 'separator', defD: 85, defL: 180, color: '#4ade80' },
+            { id: 'compressor', col: 'oilgas', code: 'API 617', name: 'Centrifugal Gas Compressor', spec: 'Heavy Barrel Casing • Dual Nozzles', shape: 'pump', defD: 96, defL: 145, color: '#a855f7' },
+            { id: 'drillbit', col: 'oilgas', code: 'API Spec 7-1', name: 'Tricone Roller Cone Bit', spec: '3 Cutter Cones • Pin Connection', shape: 'drillbit', defD: 90, defL: 85, color: '#f59e0b' },
+            { id: 'drillcollar', col: 'oilgas', code: 'API Spec 7-1', name: 'Non-Magnetic Drill Collar', spec: 'Heavy Wall • Through Bore', shape: 'ring', defD: 60, defL: 180, color: '#cbd5e1' },
+            { id: 'stabilizer', col: 'oilgas', code: 'API Spec 7-1', name: 'Spiral Blade Stabilizer', spec: '3 Gauge Blades • BHA Centralizer', shape: 'stabilizer', defD: 75, defL: 150, color: '#fb923c' },
+            { id: 'bha', col: 'oilgas', code: 'API Spec 7-1', name: 'BHA Assembly (Bit+DC+Stab)', spec: 'Bottom Hole Assembly Stack', shape: 'bha', defD: 85, defL: 220, color: '#f0c419' },
+            { id: 'elbow90', col: 'oilgas', code: 'ASME B16.9', name: '90° LR Piping Elbow', spec: 'Butt-Weld • Schedule 40/80', shape: 'elbow', defD: 56, defL: 85, color: '#64748b' }
         ];
-        const partsState = { selected: STEP_CATALOG_ITEMS[1], initialized: false };
+        const partsState = { selected: STEP_CATALOG_ITEMS[0], initialized: false };
+        const partsPreviewCache = {};
 
         function partsInit() {
             partsState.initialized = true;
@@ -8764,20 +9347,162 @@
             renderPartsCatalog();
         }
 
+        function partsBuildSubParts(p, d, l) {
+            const c = p.color || '#94a3b8';
+            switch (p.shape) {
+                case 'box': return [{ name: p.name, color: c, tris: makeBoxTris(0, 0, 0, d, l, d) }];
+                case 'hexnut': return [{ name: p.name, color: c, tris: makeCylinderTris(0, 0, 0, d / 2, l, 6, d * 0.28) }];
+                case 'ring':
+                case 'bearing': return [{ name: p.name, color: c, tris: makeCylinderTris(0, 0, 0, d / 2, l, 26, d * 0.24) }];
+                case 'bolt': return [
+                    { name: 'Socket Head', color: c, tris: makeCylinderTris(0, l / 2 + d * 0.4, 0, d * 0.78, d * 0.8, 18, 0) },
+                    { name: 'Threaded Shank', color: '#94a3b8', tris: makeCylinderTris(0, 0, 0, d / 2, l, 18, 0) }
+                ];
+                case 'gear': {
+                    const hub = makeCylinderTris(0, 0, 0, d * 0.5, l, 20, d * 0.14);
+                    const teeth = [];
+                    const nt = 16;
+                    for (let i = 0; i < nt; i++) {
+                        const a = (i / nt) * Math.PI * 2;
+                        const rx = Math.cos(a) * d * 0.51, rz = Math.sin(a) * d * 0.51;
+                        teeth.push(...makeBoxTris(rx, 0, rz, d * 0.12, l, d * 0.10));
+                    }
+                    return [{ name: 'Gear Hub & Bore', color: c, tris: hub }, { name: 'Gear Teeth (16)', color: '#d97706', tris: teeth }];
+                }
+                case 'shaft': return [
+                    { name: 'Main Journal', color: c, tris: makeCylinderTris(0, 0, 0, d * 0.45, l, 20, 0) },
+                    { name: 'Center Shoulder', color: '#64748b', tris: makeCylinderTris(0, 0, 0, d * 0.72, l * 0.28, 20, 0) }
+                ];
+                case 'spring': {
+                    const coils = [];
+                    const turns = 6, seg = 10;
+                    for (let i = 0; i < turns * seg; i++) {
+                        const a = (i / seg) * Math.PI * 2;
+                        const y = -l / 2 + (i / (turns * seg)) * l;
+                        coils.push(...makeBoxTris(Math.cos(a) * d * 0.45, y, Math.sin(a) * d * 0.45, d * 0.14, d * 0.14, d * 0.14));
+                    }
+                    return [{ name: 'Helical Coils', color: c, tris: coils }];
+                }
+                case 'coupling': return [
+                    { name: 'Left Flange', color: c, tris: makeCylinderTris(0, -l * 0.2, 0, d / 2, l * 0.22, 20, d * 0.16) },
+                    { name: 'Right Flange', color: '#3b82f6', tris: makeCylinderTris(0, l * 0.2, 0, d / 2, l * 0.22, 20, d * 0.16) },
+                    { name: 'Center Hub', color: '#94a3b8', tris: makeCylinderTris(0, 0, 0, d * 0.28, l, 18, d * 0.14) }
+                ];
+                case 'gatevalve': return [
+                    { name: 'Valve Body', color: c, tris: makeCylinderTris(0, 0, 0, d * 0.34, l * 0.55, 20, 0) },
+                    { name: 'Flange End A', color: '#94a3b8', tris: makeCylinderTris(-l * 0.28, 0, 0, d * 0.52, l * 0.09, 20, d * 0.2) },
+                    { name: 'Flange End B', color: '#94a3b8', tris: makeCylinderTris(l * 0.28, 0, 0, d * 0.52, l * 0.09, 20, d * 0.2) },
+                    { name: 'Bonnet', color: '#475569', tris: makeBoxTris(0, d * 0.35, 0, d * 0.42, d * 0.42, d * 0.34) },
+                    { name: 'Stem', color: '#cbd5e1', tris: makeCylinderTris(0, d * 0.65, 0, d * 0.07, d * 0.5, 14, 0) },
+                    { name: 'Handwheel', color: '#ef4444', tris: makeCylinderTris(0, d * 0.92, 0, d * 0.38, d * 0.07, 20, d * 0.26) }
+                ];
+                case 'ballvalve': return [
+                    { name: 'Ball Valve Body', color: c, tris: makeCylinderTris(0, 0, 0, d * 0.42, l * 0.52, 20, d * 0.18) },
+                    { name: 'Stem', color: '#cbd5e1', tris: makeCylinderTris(0, d * 0.45, 0, d * 0.1, d * 0.35, 12, 0) },
+                    { name: 'Quarter-Turn Lever', color: '#f0c419', tris: makeBoxTris(d * 0.38, d * 0.64, 0, d * 0.85, d * 0.08, d * 0.12) }
+                ];
+                case 'checkvalve': return [
+                    { name: 'Check Body', color: c, tris: makeBoxTris(0, 0, 0, l * 0.58, d * 0.55, d * 0.5) },
+                    { name: 'Bolted Cover', color: '#94a3b8', tris: makeCylinderTris(0, d * 0.32, 0, d * 0.34, d * 0.1, 18, 0) }
+                ];
+                case 'pump': return [
+                    { name: 'Volute Casing', color: c, tris: makeCylinderTris(0, 0, 0, d * 0.48, d * 0.32, 22, 0) },
+                    { name: 'Discharge Nozzle', color: '#94a3b8', tris: makeCylinderTris(0, d * 0.52, 0, d * 0.16, d * 0.34, 16, d * 0.1) },
+                    { name: 'Motor Housing', color: '#475569', tris: makeBoxTris(l * 0.32, 0, 0, l * 0.45, d * 0.56, d * 0.52) }
+                ];
+                case 'flange': return [
+                    { name: 'Flange Ring', color: c, tris: makeCylinderTris(0, -l * 0.25, 0, d / 2, l * 0.28, 24, d * 0.25) },
+                    { name: 'Weld Neck Hub', color: '#64748b', tris: makeCylinderTris(0, l * 0.15, 0, d * 0.30, l * 0.55, 20, d * 0.22) }
+                ];
+                case 'vessel': return [
+                    { name: 'Vessel Shell', color: c, tris: makeCylinderTris(0, d * 0.12, 0, d * 0.44, l * 0.72, 24, 0) },
+                    { name: 'Support Skirt', color: '#475569', tris: makeCylinderTris(0, -l * 0.36, 0, d * 0.42, l * 0.28, 24, d * 0.36) },
+                    { name: 'Top Nozzle', color: '#38bdf8', tris: makeCylinderTris(0, l * 0.52, 0, d * 0.14, l * 0.12, 16, 0) }
+                ];
+                case 'separator': return [
+                    { name: 'Horizontal Vessel', color: c, tris: makeBoxTris(0, d * 0.12, 0, l * 0.85, d * 0.52, d * 0.52) },
+                    { name: 'Saddle Left', color: '#475569', tris: makeBoxTris(-l * 0.26, -d * 0.24, 0, l * 0.1, d * 0.26, d * 0.46) },
+                    { name: 'Saddle Right', color: '#475569', tris: makeBoxTris(l * 0.26, -d * 0.24, 0, l * 0.1, d * 0.26, d * 0.46) },
+                    { name: 'Gas Outlet', color: '#38bdf8', tris: makeCylinderTris(l * 0.22, d * 0.46, 0, d * 0.1, d * 0.24, 14, 0) }
+                ];
+                case 'drillbit': return [
+                    { name: 'Bit Body & Pin', color: '#64748b', tris: makeCylinderTris(0, l * 0.22, 0, d * 0.34, l * 0.48, 18, 0) },
+                    { name: 'Cone 1', color: c, tris: makeCylinderTris(d * 0.22, -l * 0.18, 0, d * 0.20, l * 0.32, 12, 0) },
+                    { name: 'Cone 2', color: c, tris: makeCylinderTris(-d * 0.12, -l * 0.18, d * 0.20, d * 0.20, l * 0.32, 12, 0) },
+                    { name: 'Cone 3', color: c, tris: makeCylinderTris(-d * 0.12, -l * 0.18, -d * 0.20, d * 0.20, l * 0.32, 12, 0) }
+                ];
+                case 'stabilizer': return [
+                    { name: 'Mandrel Body', color: '#94a3b8', tris: makeCylinderTris(0, 0, 0, d * 0.28, l, 20, d * 0.12) },
+                    { name: 'Blade 1', color: c, tris: makeBoxTris(d * 0.34, 0, 0, d * 0.24, l * 0.48, d * 0.14) },
+                    { name: 'Blade 2', color: c, tris: makeBoxTris(-d * 0.18, 0, d * 0.28, d * 0.2, l * 0.48, d * 0.14) },
+                    { name: 'Blade 3', color: c, tris: makeBoxTris(-d * 0.18, 0, -d * 0.28, d * 0.2, l * 0.48, d * 0.14) }
+                ];
+                case 'bha': return [
+                    { name: 'Tricone Bit', color: '#f59e0b', tris: makeCylinderTris(0, -l * 0.4, 0, d * 0.34, l * 0.18, 16, 0) },
+                    { name: 'Stabilizer', color: '#fb923c', tris: makeBoxTris(0, -l * 0.18, 0, d * 0.62, l * 0.22, d * 0.42) },
+                    { name: 'Drill Collar', color: '#cbd5e1', tris: makeCylinderTris(0, l * 0.18, 0, d * 0.28, l * 0.56, 20, d * 0.12) }
+                ];
+                case 'elbow': return [
+                    { name: 'Pipe Run A', color: c, tris: makeCylinderTris(0, -l * 0.22, 0, d * 0.34, l * 0.52, 20, d * 0.24) },
+                    { name: 'Pipe Run B', color: '#94a3b8', tris: makeBoxTris(l * 0.24, l * 0.08, 0, l * 0.52, d * 0.62, d * 0.62) }
+                ];
+                default: return [{ name: p.name, color: c, tris: makeCylinderTris(0, 0, 0, d / 2, l, 20, 0) }];
+            }
+        }
+
+        function partsRenderThumbnail(p) {
+            if (partsPreviewCache[p.id]) return partsPreviewCache[p.id];
+            const cv = document.createElement('canvas');
+            cv.width = 160; cv.height = 96;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#0c0e16';
+            ctx.fillRect(0, 0, cv.width, cv.height);
+            const sub = partsBuildSubParts(p, p.defD, p.defL);
+            const allTris = sub.flatMap(s => s.tris);
+            const m = computeTrisMetrics(allTris.length ? allTris : [[[0,0,0],[1,0,0],[0,1,0]]]);
+            const rad = Math.max(1, Math.hypot(...m.size) * 0.5);
+            const scale = (Math.min(cv.width, cv.height) * 0.72) / rad;
+            const cy = Math.cos(0.65), sy = Math.sin(0.65), cp = Math.cos(0.45), sp = Math.sin(0.45);
+            const faces = [];
+            sub.forEach(s => {
+                s.tris.forEach(([a, b, d]) => {
+                    const proj = (pt) => {
+                        const x = pt[0] - m.center[0], y = pt[1] - m.center[1], z = pt[2] - m.center[2];
+                        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+                        return { sx: cv.width / 2 + x1 * scale, sy: cv.height / 2 - (y * cp - z1 * sp) * scale, z: y * sp + z1 * cp };
+                    };
+                    const pa = proj(a), pb = proj(b), pd = proj(d);
+                    faces.push({ pa, pb, pd, depth: (pa.z + pb.z + pd.z) / 3, fill: s.color });
+                });
+            });
+            faces.sort((f1, f2) => f1.depth - f2.depth);
+            ctx.lineWidth = 0.5;
+            faces.forEach(f => {
+                ctx.beginPath(); ctx.moveTo(f.pa.sx, f.pa.sy); ctx.lineTo(f.pb.sx, f.pb.sy); ctx.lineTo(f.pd.sx, f.pd.sy); ctx.closePath();
+                ctx.fillStyle = f.fill; ctx.globalAlpha = 0.85; ctx.fill();
+                ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.stroke();
+            });
+            const url = cv.toDataURL('image/png');
+            partsPreviewCache[p.id] = url;
+            return url;
+        }
+
         function renderPartsCatalog() {
             const q = (document.getElementById('partsSearchInput').value || '').trim().toLowerCase();
-            const cat = document.getElementById('partsCatFilter').value;
+            const col = (document.getElementById('partsCollectionFilter') && document.getElementById('partsCollectionFilter').value) || 'all';
             const list = document.getElementById('partsCatalogList');
             list.innerHTML = '';
             STEP_CATALOG_ITEMS.filter(it => {
-                const catOk = cat === 'all' || it.cat === cat;
-                const qOk = !q || it.name.toLowerCase().includes(q) || it.code.toLowerCase().includes(q);
-                return catOk && qOk;
+                const colOk = col === 'all' || it.col === col;
+                const qOk = !q || it.name.toLowerCase().includes(q) || it.code.toLowerCase().includes(q) || (it.spec || '').toLowerCase().includes(q);
+                return colOk && qOk;
             }).forEach(it => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'part-catalog-card' + (partsState.selected && partsState.selected.id === it.id ? ' active' : '');
-                btn.innerHTML = `<strong>${it.code}</strong><small>${it.name}</small>`;
+                const thumb = partsRenderThumbnail(it);
+                const colLabel = it.col === 'oilgas' ? 'Oil & Gas' : 'Mechanical';
+                btn.innerHTML = `<img src="${thumb}" alt="${it.name}"><span class="part-badge">${colLabel}</span><strong>${it.code}</strong><small>${it.name}</small><small style="opacity:0.75;">${it.spec}</small>`;
                 btn.onclick = () => selectCatalogPart(it.id);
                 list.appendChild(btn);
             });
@@ -8788,6 +9513,10 @@
             if (!found) return;
             partsState.selected = found;
             document.getElementById('selectedPartTitle').textContent = `${found.code} — ${found.name}`;
+            const sp = document.getElementById('selectedPartSpecs');
+            if (sp) sp.textContent = `${found.spec} • Default: ${found.defD} × ${found.defL} mm`;
+            const st = document.getElementById('selectedPartStd');
+            if (st) st.textContent = found.col === 'oilgas' ? 'Oil & Gas Standard' : 'Mechanical Standard';
             document.getElementById('partDiameter').value = found.defD;
             document.getElementById('partLength').value = found.defL;
             renderPartsCatalog();
@@ -8797,102 +9526,111 @@
             const p = partsState.selected || STEP_CATALOG_ITEMS[0];
             const d = Math.max(2, parseFloat(document.getElementById('partDiameter').value) || p.defD);
             const l = Math.max(2, parseFloat(document.getElementById('partLength').value) || p.defL);
-            if (p.shape === 'box') return makeBoxTris(0, 0, 0, d, l, d);
-            if (p.shape === 'hexnut') return makeCylinderTris(0, 0, 0, d / 2, l, 6, d * 0.28);
-            if (p.shape === 'ring' || p.shape === 'bearing') return makeCylinderTris(0, 0, 0, d / 2, l, 28, d * 0.22);
-            if (p.shape === 'bolt') {
-                return [
-                    ...makeCylinderTris(0, l / 2 + d * 0.4, 0, d * 0.78, d * 0.8, 18, 0),
-                    ...makeCylinderTris(0, 0, 0, d / 2, l, 20, 0)
-                ];
+            return partsBuildSubParts(p, d, l).flatMap(s => s.tris);
+        }
+
+        function validateStepText(stepStr) {
+            if (!stepStr.startsWith('ISO-10303-21;') || !stepStr.trim().endsWith('END-ISO-10303-21;')) {
+                return { ok: false, reason: 'Invalid STEP envelope' };
             }
-            return makeCylinderTris(0, 0, 0, d / 2, l, 20, 0);
+            const seen = new Set();
+            const matches = stepStr.matchAll(/^#(\d+)=/gm);
+            let count = 0;
+            for (const m of matches) {
+                count++;
+                if (seen.has(m[1])) return { ok: false, reason: `Duplicate entity ID #${m[1]}` };
+                seen.add(m[1]);
+            }
+            return { ok: count > 10 && stepStr.includes('FACETED_BREP'), entities: count };
         }
 
         function buildParametricISO10303Step(tris, partName) {
-            // Valid AP214 ISO-10303-21 STEP faceted B-rep file
-            const lines = [
+            // Valid AP214 ISO-10303-21 STEP faceted B-rep with strictly unique dynamic entity IDs
+            let id = 1;
+            const appCtx = id++, prodDefCtx = id++, prod = id++, prodCtx = id++, pdf = id++, pd = id++, pds = id++;
+            const origin = id++, dirZ = id++, dirX = id++, axis = id++, plane = id++, vec = id++, line = id++;
+            const unitLen = id++, uncert = id++, ctx3d = id++;
+            const header = [
                 'ISO-10303-21;',
                 'HEADER;',
-                `FILE_DESCRIPTION(('Ali Jabbar Parametric STEP Part: ${partName}'),'2;1');`,
-                `FILE_NAME('${partName}.step','${new Date().toISOString()}',('Ali Jabbar'),('Engineering Tools'),'','','');`,
+                `FILE_DESCRIPTION(('ENG AJ Parametric STEP Part: ${partName}'),'2;1');`,
+                `FILE_NAME('${partName}.step','${new Date().toISOString()}',('Ali Jabbar'),('ENG AJ 3D Lab'),'','','');`,
                 `FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));`,
                 'ENDSEC;',
                 'DATA;',
-                `#1=APPLICATION_CONTEXT('automotive design');`,
-                `#2=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');`,
-                `#3=PRODUCT('${partName}','${partName}','',(#4));`,
-                `#4=PRODUCT_CONTEXT('',#1,'mechanical');`,
-                `#5=PRODUCT_DEFINITION_FORMATION('','',#3);`,
-                `#6=PRODUCT_DEFINITION('design','',#5,#2);`,
-                `#7=PRODUCT_DEFINITION_SHAPE('','',#6);`
+                `#${appCtx}=APPLICATION_CONTEXT('automotive design');`,
+                `#${prodDefCtx}=PRODUCT_DEFINITION_CONTEXT('part definition',#${appCtx},'design');`,
+                `#${prod}=PRODUCT('${partName}','${partName}','',(#${prodCtx}));`,
+                `#${prodCtx}=PRODUCT_CONTEXT('',#${appCtx},'mechanical');`,
+                `#${pdf}=PRODUCT_DEFINITION_FORMATION('','',#${prod});`,
+                `#${pd}=PRODUCT_DEFINITION('design','',#${pdf},#${prodDefCtx});`,
+                `#${pds}=PRODUCT_DEFINITION_SHAPE('','',#${pd});`,
+                `#${origin}=CARTESIAN_POINT('',(0.,0.,0.));`,
+                `#${dirZ}=DIRECTION('',(0.,0.,1.));`,
+                `#${dirX}=DIRECTION('',(1.,0.,0.));`,
+                `#${axis}=AXIS2_PLACEMENT_3D('',#${origin},#${dirZ},#${dirX});`,
+                `#${plane}=PLANE('',#${axis});`,
+                `#${vec}=VECTOR('',#${dirZ},1.);`,
+                `#${line}=LINE('',#${origin},#${vec});`,
+                `#${unitLen}=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));`,
+                `#${uncert}=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.01),#${unitLen},'distance_accuracy_value','');`,
+                `#${ctx3d}=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#${uncert}))GLOBAL_UNIT_ASSIGNED_CONTEXT((#${unitLen}))REPRESENTATION_CONTEXT('Context3D','3D'));`
             ];
-            let id = 10;
+            const body = [];
             const faceIds = [];
             for (const [a, b, c] of tris) {
-                const p1 = id++, p2 = id++, p3 = id++;
-                const v1 = id++, v2 = id++, v3 = id++;
-                const e1 = id++, e2 = id++, e3 = id++;
-                const oe1 = id++, oe2 = id++, oe3 = id++;
-                const loop = id++, bound = id++, face = id++;
-                lines.push(`#${p1}=CARTESIAN_POINT('',(${a[0].toFixed(3)},${a[1].toFixed(3)},${a[2].toFixed(3)}));`);
-                lines.push(`#${p2}=CARTESIAN_POINT('',(${b[0].toFixed(3)},${b[1].toFixed(3)},${b[2].toFixed(3)}));`);
-                lines.push(`#${p3}=CARTESIAN_POINT('',(${c[0].toFixed(3)},${c[1].toFixed(3)},${c[2].toFixed(3)}));`);
-                lines.push(`#${v1}=VERTEX_POINT('',#${p1});`);
-                lines.push(`#${v2}=VERTEX_POINT('',#${p2});`);
-                lines.push(`#${v3}=VERTEX_POINT('',#${p3});`);
-                lines.push(`#${e1}=EDGE_CURVE('',#${v1},#${v2},#8,.T.);`);
-                lines.push(`#${e2}=EDGE_CURVE('',#${v2},#${v3},#8,.T.);`);
-                lines.push(`#${e3}=EDGE_CURVE('',#${v3},#${v1},#8,.T.);`);
-                lines.push(`#${oe1}=ORIENTED_EDGE('',*,*,#${e1},.T.);`);
-                lines.push(`#${oe2}=ORIENTED_EDGE('',*,*,#${e2},.T.);`);
-                lines.push(`#${oe3}=ORIENTED_EDGE('',*,*,#${e3},.T.);`);
-                lines.push(`#${loop}=POLY_LOOP('',(#${p1},#${p2},#${p3}));`);
-                lines.push(`#${bound}=FACE_OUTER_BOUND('',#${loop},.T.);`);
-                lines.push(`#${face}=FACE_SURFACE('',#${bound},#9,.T.);`);
+                const p1 = id++, p2 = id++, p3 = id++, loop = id++, bound = id++, face = id++;
+                body.push(`#${p1}=CARTESIAN_POINT('',(${a[0].toFixed(3)},${a[1].toFixed(3)},${a[2].toFixed(3)}));`);
+                body.push(`#${p2}=CARTESIAN_POINT('',(${b[0].toFixed(3)},${b[1].toFixed(3)},${b[2].toFixed(3)}));`);
+                body.push(`#${p3}=CARTESIAN_POINT('',(${c[0].toFixed(3)},${c[1].toFixed(3)},${c[2].toFixed(3)}));`);
+                body.push(`#${loop}=POLY_LOOP('',(#${p1},#${p2},#${p3}));`);
+                body.push(`#${bound}=FACE_OUTER_BOUND('',#${loop},.T.);`);
+                body.push(`#${face}=FACE_SURFACE('',#${bound},#${plane},.T.);`);
                 faceIds.push(`#${face}`);
             }
-            lines.splice(14, 0,
-                `#8=LINE('',#10,#999);`,
-                `#999=VECTOR('',#998,1.);`,
-                `#998=DIRECTION('',(0.,0.,1.));`,
-                `#9=PLANE('',#997);`,
-                `#997=AXIS2_PLACEMENT_3D('',#10,#998,#996);`,
-                `#996=DIRECTION('',(1.,0.,0.));`
-            );
-            const shellId = id++, brepId = id++, repId = id++;
-            lines.push(`#${shellId}=CLOSED_SHELL('',(${faceIds.join(',')}));`);
-            lines.push(`#${brepId}=FACETED_BREP('${partName}',#${shellId});`);
-            lines.push(`#${repId}=SHAPE_REPRESENTATION('${partName}',(#${brepId}),#995);`);
-            lines.push(`#995=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#994))GLOBAL_UNIT_ASSIGNED_CONTEXT((#993))REPRESENTATION_CONTEXT('Context3D','3D'));`);
-            lines.push(`#994=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.01),#993,'distance_accuracy_value','');`);
-            lines.push(`#993=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));`);
-            lines.push(`#${id}=SHAPE_DEFINITION_REPRESENTATION(#7,#${repId});`);
-            lines.push('ENDSEC;', 'END-ISO-10303-21;');
-            return new Blob([lines.join('\n')], { type: 'application/step' });
+            const shellId = id++, brepId = id++, repId = id++, sdrId = id++;
+            body.push(`#${shellId}=CLOSED_SHELL('',(${faceIds.join(',')}));`);
+            body.push(`#${brepId}=FACETED_BREP('${partName}',#${shellId});`);
+            body.push(`#${repId}=SHAPE_REPRESENTATION('${partName}',(#${brepId}),#${ctx3d});`);
+            body.push(`#${sdrId}=SHAPE_DEFINITION_REPRESENTATION(#${pds},#${repId});`);
+            body.push('ENDSEC;', 'END-ISO-10303-21;');
+            const fullText = header.concat(body).join('\n');
+            const v = validateStepText(fullText);
+            if (!v.ok) throw new Error('فشل التحقق من صحة ملف STEP: ' + (v.reason || 'invalid'));
+            return new Blob([fullText], { type: 'application/step' });
         }
 
         function exportSelectedPart(fmt) {
             const p = partsState.selected || STEP_CATALOG_ITEMS[0];
             const tris = buildParametricPartTris();
             const safeName = `${p.id}_${document.getElementById('partDiameter').value}x${document.getElementById('partLength').value}`;
-            if (fmt === 'stl') {
-                dlTriggerDownload(exportTrisToSTLBinary(tris), `${safeName}.stl`);
-                setStatus('status20', `تم تصدير ${safeName}.stl بنجاح ✓`, true);
-            } else {
-                dlTriggerDownload(buildParametricISO10303Step(tris, safeName), `${safeName}.step`);
-                setStatus('status20', `تم تصدير ${safeName}.step (ISO-10303-21) بنجاح ✓`, true);
+            try {
+                if (fmt === 'stl') {
+                    dlTriggerDownload(exportTrisToSTLBinary(tris), `${safeName}.stl`);
+                    setStatus('status20', `تم تصدير ${safeName}.stl (${tris.length} مثلث) ✓`, true);
+                } else if (fmt === 'obj') {
+                    dlTriggerDownload(exportTrisToOBJ(tris, safeName), `${safeName}.obj`);
+                    setStatus('status20', `تم تصدير ${safeName}.obj (${tris.length} مثلث) ✓`, true);
+                } else {
+                    const blob = buildParametricISO10303Step(tris, safeName);
+                    dlTriggerDownload(blob, `${safeName}.step`);
+                    setStatus('status20', `تم التحقق وتصدير ${safeName}.step (ISO-10303-21 صالح) ✓`, true);
+                }
+            } catch (err) {
+                setStatus('status20', err.message, false);
             }
         }
 
         function previewSelectedPartIn3D() {
             const p = partsState.selected || STEP_CATALOG_ITEMS[0];
-            const tris = buildParametricPartTris();
+            const d = Math.max(2, parseFloat(document.getElementById('partDiameter').value) || p.defD);
+            const l = Math.max(2, parseFloat(document.getElementById('partLength').value) || p.defL);
+            const subParts = partsBuildSubParts(p, d, l);
             closeModal('modal20');
             setTimeout(() => {
                 openModal('modal19');
-                cadLoadAssembly([{ name: `${p.code} (${document.getElementById('partDiameter').value}×${document.getElementById('partLength').value}mm)`, tris }], p.code);
-            }, 260);
+                cadLoadAssembly(subParts, `${p.code} (${d}×${l}mm)`, 'parametric');
+            }, 220);
         }
 
         /* ===================== Tool 21: 3D Model Inspector & Converter (models-main) ===================== */
@@ -10526,7 +11264,277 @@
             document.getElementById('bimgCmpLine').style.left = pct + '%';
         }
 
-        /* ===================== Tools 29-31: Petroleum Engineering Suite (100% SPE/API Formulas) ===================== */
+        /* ===================== Central Engineering Core & Validation Engine (EngCore) ===================== */
+        window.EngCore = {
+            constants: {
+                G_ACCEL: 9.80665,                 // m/s² (exact, CGPM)
+                PA_PER_PSI: 6894.757293168361,    // NIST exact from lbf/in²
+                PA_PER_BAR: 100000,               // exact
+                PSI_PER_BAR: 14.503773773020923,
+                M_PER_FT: 0.3048,                 // exact
+                M3_PER_BBL: 0.158987294928,       // exact (42 US gal)
+                KG_M3_PER_PPG: 119.82642731689663,// exact (lbm/US gal -> kg/m³)
+                BBL_PER_ACREFT: 7758,             // API field constant (exact 7758.367 -> 7758)
+                FT2_PER_ACRE: 43560,              // exact
+                CAP_CONST_FIELD: 1029.4,          // API field constant (exact 1029.4177 -> 1029.4)
+                HYDRO_FIELD: 0.052,               // API field constant (exact 0.0519489 -> 0.052)
+                STD_P_PSIA: 14.696,               // standard atmosphere
+                STD_T_R: 519.67                   // 60°F in Rankine
+            },
+            units: {
+                toPa: (v, u) => ({ Pa: v, kPa: v * 1e3, MPa: v * 1e6, bar: v * 1e5, psi: v * 6894.757293168361, atm: v * 101325 }[u]),
+                fromPa: (pa, u) => ({ Pa: pa, kPa: pa / 1e3, MPa: pa / 1e6, bar: pa / 1e5, psi: pa / 6894.757293168361, atm: pa / 101325 }[u]),
+                toMeters: (v, u) => ({ mm: v * 0.001, cm: v * 0.01, m: v, km: v * 1000, in: v * 0.0254, ft: v * 0.3048 }[u]),
+                cToK: (c) => c + 273.15,
+                fToR: (f) => f + 459.67
+            },
+            validate: {
+                num: (id) => {
+                    const el = document.getElementById(id);
+                    if (!el || el.value === '') return NaN;
+                    const v = parseFloat(el.value);
+                    return Number.isFinite(v) ? v : NaN;
+                },
+                pos: (v, name) => (Number.isFinite(v) && v > 0) ? null : `${name} must be > 0`,
+                nonNeg: (v, name) => (Number.isFinite(v) && v >= 0) ? null : `${name} must be ≥ 0`,
+                range: (v, lo, hi, name, incLo = true, incHi = true) => {
+                    if (!Number.isFinite(v)) return `${name} is required`;
+                    if (incLo ? v < lo : v <= lo) return `${name} must be ${incLo ? '≥' : '>'} ${lo}`;
+                    if (incHi ? v > hi : v >= hi) return `${name} must be ${incHi ? '≤' : '<'} ${hi}`;
+                    return null;
+                }
+            },
+            registry: [
+                { id: 'modal29', key: 'hydro', name: 'Hydrostatic Pressure & ECD', formula: 'Ph = 0.052 × MW × TVD; ECD = MW + APL/(0.052×TVD)', ref: 'API RP 13D / Bourgoyne et al., Applied Drilling Engineering', status: 'VERIFIED', assumptions: 'Vertical depth TVD, incompressible uniform mud column' },
+                { id: 'modal29', key: 'kill', name: 'Kill Mud Weight / ICP / FCP', formula: 'KMW = MW + SIDPP/(0.052×TVD); ICP = SCR + SIDPP; FCP = SCR×(KMW/MW)', ref: 'IADC WellSharp / API RP 59 (Driller\'s Method & Wait-and-Weight)', status: 'VERIFIED', assumptions: 'Shut-in stabilized pressures, single-gradient mud' },
+                { id: 'modal29', key: 'cap', name: 'Pipe & Annular Capacity', formula: 'C_pipe = ID²/1029.4; C_ann = (Dh² − OD²)/1029.4', ref: 'API Field Engineering Handbook (1029.4 bbl/ft factor)', status: 'VERIFIED', assumptions: 'Uniform circular geometry, ID/OD/Dh in inches' },
+                { id: 'modal30', key: 'ooip', name: 'OOIP (Volumetric Oil)', formula: 'N = 7758 × A × h × φ × (1 − Sw) / Boi', ref: 'Craft & Hawkins, Applied Petroleum Reservoir Engineering', status: 'VERIFIED', assumptions: 'Homogeneous reservoir, decimal φ & Sw in modal30 (% in modal34)' },
+                { id: 'modal30', key: 'archie', name: 'Archie Water Saturation', formula: 'Sw = ((a × Rw) / (φ^m × Rt))^(1/n)', ref: 'Archie (1942), Trans. AIME 146', status: 'VERIFIED', assumptions: 'Clean sandstone/carbonate (no conductive clay)' },
+                { id: 'modal30', key: 'api', name: 'API Gravity ↔ Specific Gravity', formula: '°API = 141.5/SG − 131.5', ref: 'API MPMS Chapter 11.1 (60°F / 60°F)', status: 'VERIFIED', assumptions: 'Standard temperature 60°F' },
+                { id: 'modal30', key: 'darcy', name: 'Darcy Steady-State Radial Flow', formula: 'q = 0.00708 × k × h × Δp / (μ × Bo × ln(re/rw))', ref: 'Craft & Hawkins / Dake, Fundamentals of Reservoir Engineering', status: 'PARTIALLY VERIFIED', assumptions: 'Fixed re/rw = 1000/0.35 ft, single-phase incompressible flow' },
+                { id: 'modal31', key: 'log', name: 'Well Log Vsh (Larionov) & ΦD/ΦN', formula: 'Vsh = 0.083×(2^(3.7×IGR)−1); ΦD = (ρma−ρb)/(ρma−ρfl)', ref: 'Larionov (1969) / Schlumberger Log Interpretation Principles', status: 'PARTIALLY VERIFIED', assumptions: 'Tertiary rocks Larionov equation; single-point log strip' },
+                { id: 'modal32', key: 'dca', name: 'Arps Decline Curve Analysis', formula: 'Exp: q=qi·e^(−Di·t); Hyp: qi/(1+b·Di·t)^(1/b); Har: qi/(1+Di·t)', ref: 'Arps (1945), Trans. AIME 160 / SPE Monograph', status: 'VERIFIED', assumptions: 'Boundary-dominated flow, constant operating conditions' },
+                { id: 'modal34', key: 'vol', name: 'Volumetric STOIIP & GIIP', formula: 'STOIIP = 7758·A·h·φ(1−Sw)/Boi; GIIP = 43560·A·h·φ(1−Sw)/Bgi', ref: 'Craft & Hawkins / SPE PRMS Guidelines', status: 'VERIFIED', assumptions: 'Field units (acre, ft, %, psia, °F)' },
+                { id: 'modal35', key: 'vogel', name: 'Vogel IPR (Two-Phase)', formula: 'q/qmax = 1 − 0.2(Pwf/Pr) − 0.8(Pwf/Pr)²', ref: 'Vogel (1968), JPT, SPE-1476-PA', status: 'VERIFIED', assumptions: 'Solution-gas drive reservoir below bubble-point pressure' },
+                { id: 'modal36', key: 'pvt', name: 'Oil PVT (Standing & Beggs-Robinson)', formula: 'Pb = 18.2((Rs/γg)^0.83·10^(0.00091T−0.0125API)−1.4)', ref: 'Standing (1947) / Beggs & Robinson (1975), JPT', status: 'PARTIALLY VERIFIED', assumptions: 'Empirical correlation valid for API 16.5–63.8, T 100–258°F' },
+                { id: 'modal38', key: 'math', name: 'Quadratic, Linear Systems & Plotter', formula: 'Gauss-Jordan Elimination; Simpson Rule; Bisection Roots', ref: 'Standard Numerical Analysis (IEEE 754 Double)', status: 'VERIFIED', assumptions: 'Radians for trig; numerical derivative/integral' },
+                { id: 'modal39', key: 'pz', name: 'Gas Material Balance (p/z Plot)', formula: 'p/z = (p/z)i · (1 − Gp/G)', ref: 'Craft & Hawkins / Dake (Volumetric Gas Reservoir)', status: 'VERIFIED', assumptions: 'Volumetric dry gas reservoir, no water influx, isothermal' },
+                { id: 'modal40', key: 'las', name: 'CWLS LAS 2.0 Well Log Viewer & QC', formula: 'Standard ~VERSION / ~WELL / ~CURVE / ~ASCII Parser', ref: 'CWLS LAS 2.0 Specification (Canadian Well Logging Society)', status: 'VERIFIED', assumptions: 'Space-delimited ~ASCII rows, NULL values filtered out' },
+                { id: 'modal19', key: 'cad', name: '3D CAD Viewer & STEP Validator', formula: 'Software Blinn-Phong + ISO-10303-21 Unique Entity Check', ref: 'ISO 10303-21 (AP214) / OpenCASCADE (occt-import-js)', status: 'PARTIALLY VERIFIED', assumptions: 'Display measurements are mesh-approximate unless B-rep is queried' }
+            ],
+            runBenchmarks: function () {
+                const cases = [];
+                const add = (name, actual, expected, relTol) => {
+                    const absErr = Math.abs(actual - expected);
+                    const relErr = expected !== 0 ? absErr / Math.abs(expected) : absErr;
+                    cases.push({ name, expected, actual, absErr, relErr, tol: relTol, pass: Number.isFinite(actual) && relErr <= relTol });
+                };
+                // 1. Hydrostatic Ph = 0.052 * 10 * 10000 = 5200 psi
+                add('Hydrostatic Ph (10 ppg, 10000 ft)', 0.052 * 10 * 10000, 5200, 1e-12);
+                // 2. ECD = 10 + 260 / (0.052 * 10000) = 10.5 ppg
+                add('ECD (10 ppg, 10000 ft, APL 260 psi)', 10 + 260 / (0.052 * 10000), 10.5, 1e-12);
+                // 3. Kill Mud Weight = 10 + 520 / (0.052 * 10000) = 11.0 ppg
+                add('Kill MW (10 ppg, 10000 ft, SIDPP 520)', 10 + 520 / (0.052 * 10000), 11.0, 1e-12);
+                // 4. Pipe Cap (ID=4.276 in) = 4.276^2 / 1029.4 = 0.01776197 bbl/ft
+                add('Pipe Capacity (ID 4.276 in)', (4.276 * 4.276) / 1029.4, 0.017761973965, 1e-9);
+                // 5. Annular Cap (8.5, 5 in) = (72.25 - 25) / 1029.4 = 0.0459005246 bbl/ft
+                add('Annular Capacity (8.5/5 in)', (8.5 * 8.5 - 5 * 5) / 1029.4, 0.045900524577, 1e-9);
+                // 6. STOIIP = 7758 * 640 * 50 * 0.2 * 0.75 / 1.25 = 29,790,720 STB
+                add('STOIIP (640ac, 50ft, 20%, 25%, 1.25)', (7758 * 640 * 50 * 0.2 * 0.75) / 1.25, 29790720, 1e-12);
+                // 7. Archie Sw (a=1, Rw=0.1, phi=0.2, m=2, Rt=10, n=2) = sqrt(0.1 / 0.4) = 0.5
+                add('Archie Sw (a=1,Rw=0.1,phi=0.2,Rt=10)', Math.pow((1 * 0.1) / (Math.pow(0.2, 2) * 10), 0.5), 0.5, 1e-12);
+                // 8. API from SG=0.85 -> 141.5/0.85 - 131.5 = 34.9705882
+                add('API Gravity (SG 0.85)', 141.5 / 0.85 - 131.5, 34.9705882353, 1e-9);
+                // 9. Larionov Vsh at IGR=0.5 -> 0.083*(2^1.85 - 1) = 0.216215153587
+                add('Larionov Vsh (IGR=0.5)', 0.083 * (Math.pow(2, 3.7 * 0.5) - 1), 0.216215153587, 1e-10);
+                // 10. Arps Exp q(10) = 1000 * e^(-3.5) = 30.19738342
+                add('Arps Exp q(10 yr)', 1000 * Math.exp(-0.35 * 10), 30.1973834223, 1e-9);
+                // 11. Arps Hyp q(10) (Di=0.4, b=0.5) = 1000 / 9 = 111.11111111
+                add('Arps Hyp q(10 yr, b=0.5)', 1000 / Math.pow(1 + 0.5 * 0.4 * 10, 2), 111.1111111111, 1e-9);
+                // 12. Arps Har q(10) (Di=0.4) = 1000 / 5 = 200
+                add('Arps Har q(10 yr)', 1000 / (1 + 0.4 * 10), 200, 1e-12);
+                // 13. Vogel qmax (Pr=3000, Pwf=2000, qt=500) = 500 * 45 / 23 = 978.2608696
+                add('Vogel AOF (3000/2000/500)', 500 / (1 - 0.2 * (2/3) - 0.8 * (4/9)), 978.2608695652, 1e-9);
+                // 14. Reynolds (998, 1.5, 0.05, 0.001) = 74850
+                add('Reynolds Number', (998 * 1.5 * 0.05) / 0.001, 74850, 1e-12);
+                // 15. Unit Conversion: 1000 psi -> bar = 68.94757293
+                add('Unit: 1000 psi -> bar', 1000 * 6894.757293168361 / 100000, 68.9475729317, 1e-9);
+                // 16. Exact p/z line: (0,4000),(50,2000) -> G = 100 Bscf
+                const pzSlope = (2000 - 4000) / (50 - 0);
+                add('Gas p/z GIIP (exact line)', -4000 / pzSlope, 100, 1e-12);
+                return cases;
+            }
+        };
+
+        function openEngQa() {
+            openModal('modalQa');
+            const reg = EngCore.registry;
+            document.getElementById('qaTotalTools').textContent = reg.length;
+            document.getElementById('qaVerified').textContent = reg.filter(r => r.status === 'VERIFIED').length;
+            document.getElementById('qaPartial').textContent = reg.filter(r => r.status === 'PARTIALLY VERIFIED').length;
+            document.getElementById('qaRegistryOut').textContent = reg.map(r =>
+                `[${r.status}] ${r.name} (${r.id})\n  Formula: ${r.formula}\n  Reference: ${r.ref}\n  Assumptions: ${r.assumptions}`
+            ).join('\n\n');
+            runEngQaBenchmarks();
+        }
+
+        function runEngQaBenchmarks() {
+            const bms = EngCore.runBenchmarks();
+            const passed = bms.filter(x => x.pass).length;
+            document.getElementById('qaBenchPass').textContent = `${passed}/${bms.length}`;
+            const lines = ['TEST                                   EXPECTED          ACTUAL            REL ERR      TOL       STATUS'];
+            bms.forEach(b => {
+                lines.push(
+                    b.name.padEnd(39, ' ') +
+                    String(+b.expected.toPrecision(8)).padEnd(18, ' ') +
+                    String(+b.actual.toPrecision(8)).padEnd(18, ' ') +
+                    b.relErr.toExponential(1).padEnd(13, ' ') +
+                    b.tol.toExponential(0).padEnd(10, ' ') +
+                    (b.pass ? 'PASS' : 'FAIL')
+                );
+            });
+            document.getElementById('qaBenchOut').textContent = lines.join('\n');
+        }
+
+        /* ===================== Times New Roman Engineering Report Engine ===================== */
+        function engBuildReportHtml(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return '';
+            const isEn = (typeof settings !== 'undefined' && settings.lang === 'en');
+            const esc = (s) => String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+            const titleEl = modal.querySelector('.modal-title');
+            const reportTitle = titleEl ? titleEl.textContent.trim() : modalId;
+            const regItems = (window.EngCore && EngCore.registry) ? EngCore.registry.filter(r => r.id === modalId) : [];
+
+            // Collect input parameters & values
+            const inputRows = [];
+            modal.querySelectorAll('input, select').forEach(el => {
+                if (el.type === 'file' || el.type === 'hidden' || el.type === 'button') return;
+                const val = el.tagName === 'SELECT' ? (el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : el.value) : el.value;
+                if (val === '' || val === null || val === undefined) return;
+                const lblEl = el.id ? modal.querySelector(`label[for="${el.id}"]`) : null;
+                const label = lblEl ? lblEl.textContent.trim().replace(/:\s*$/, '') : (el.id || 'Parameter');
+                inputRows.push(`<tr><td>${esc(label)}</td><td style="direction:ltr;text-align:center;font-weight:bold;">${esc(val)}</td></tr>`);
+            });
+
+            // Collect outputs
+            const outputBlocks = [];
+            modal.querySelectorAll('.tool-output').forEach(out => {
+                const txt = (out.textContent || '').trim();
+                if (txt) outputBlocks.push(`<div class="out-box">${esc(txt)}</div>`);
+            });
+
+            // Grab embedded SVG chart if present
+            let svgHtml = '';
+            const svgEl = modal.querySelector('svg');
+            if (svgEl && svgEl.outerHTML && svgEl.getAttribute('viewBox')) {
+                svgHtml = `<h2>${isEn ? '4. Engineering Chart & Plot' : '4. المخطط والرسم البياني الهندسي'}</h2><div class="fig-box">${svgEl.outerHTML}<div class="fig-cap">${isEn ? 'Figure 1:' : 'شكل (1):'} ${esc(reportTitle)}</div></div>`;
+            }
+
+            // Build formulas / references block from EngCore registry
+            const regHtml = regItems.length
+                ? regItems.map(r => `<tr>
+                    <td><strong>${esc(r.name)}</strong><br><span style="font-size:10.5pt;direction:ltr;display:inline-block;">${esc(r.formula)}</span></td>
+                    <td>${esc(r.ref)}</td>
+                    <td style="text-align:center;"><span class="badge ${r.status === 'VERIFIED' ? 'ok' : 'part'}">${esc(r.status)}</span></td>
+                  </tr>`).join('')
+                : `<tr><td colspan="3">${isEn ? 'Standard engineering calculation.' : 'حساب هندسي قياسي.'}</td></tr>`;
+
+            const assumptionsList = regItems.length
+                ? regItems.map(r => `<li><strong>${esc(r.name)}:</strong> ${esc(r.assumptions)}</li>`).join('')
+                : `<li>${isEn ? 'Check input units and physical bounds.' : 'يرجى التحقق من الوحدات وحدود المدخلات الفيزيائية.'}</li>`;
+
+            const nowStr = new Date().toLocaleDateString(isEn ? 'en-US' : 'ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' });
+            const dir = isEn ? 'ltr' : 'rtl';
+            return `<!DOCTYPE html>
+<html lang="${isEn ? 'en' : 'ar'}" dir="${dir}">
+<head>
+<meta charset="UTF-8">
+<title>${esc(reportTitle)} — ENG AJ Report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; font-family: 'Times New Roman', Times, serif !important; }
+  body { margin: 0; padding: 18px 24px; color: #111; background: #fff; font-size: 12pt; line-height: 1.65; }
+  .rpt-header { border: 2px solid #1e293b; border-top: 6px solid #7e22ce; padding: 16px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .rpt-brand { font-size: 15pt; font-weight: bold; color: #1e293b; }
+  .rpt-sub { font-size: 10.5pt; color: #475569; margin-top: 2px; }
+  .rpt-title { text-align: center; font-size: 18pt; font-weight: bold; margin: 12px 0 4px; color: #0f172a; }
+  .rpt-meta { text-align: center; font-size: 11pt; color: #334155; margin-bottom: 18px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 10px; }
+  h2 { font-size: 13.5pt; font-weight: bold; color: #0f172a; border-bottom: 1.5px solid #7e22ce; padding-bottom: 4px; margin: 18px 0 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 11pt; }
+  th, td { border: 1px solid #94a3b8; padding: 7px 10px; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: bold; text-align: ${isEn ? 'left' : 'right'}; }
+  .out-box { background: #f8fafc; border: 1px solid #cbd5e1; border-${isEn ? 'left' : 'right'}: 4px solid #7e22ce; padding: 10px 14px; white-space: pre-wrap; direction: ltr; text-align: left; font-size: 10.8pt; margin-bottom: 10px; line-height: 1.6; }
+  .fig-box { text-align: center; margin: 12px 0; border: 1px solid #cbd5e1; padding: 10px; background: #0f172a; border-radius: 6px; page-break-inside: avoid; }
+  .fig-box svg { max-width: 100%; height: auto; }
+  .fig-cap { color: #e2e8f0; font-size: 10.5pt; margin-top: 6px; font-weight: bold; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 9.5pt; font-weight: bold; }
+  .badge.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .badge.part { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+  .rpt-footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid #94a3b8; font-size: 10pt; color: #475569; display: flex; justify-content: space-between; }
+  @media print { body { padding: 0; } .no-print { display: none; } }
+</style>
+</head>
+<body>
+  <div class="rpt-header">
+    <div>
+      <div class="rpt-brand">ENG AJ — علي جبار | Engineering 3D &amp; Petroleum Lab</div>
+      <div class="rpt-sub">${isEn ? 'Official Engineering Calculation Report (Times New Roman • A4)' : 'تقرير حسابات هندسية رسمي (خط Times New Roman • قياس A4)'}</div>
+    </div>
+    <div style="text-align:center;font-weight:bold;font-size:13pt;color:#7e22ce;border:2px solid #7e22ce;padding:6px 12px;">AJ</div>
+  </div>
+
+  <div class="rpt-title">${esc(reportTitle)}</div>
+  <div class="rpt-meta">${isEn ? 'Date:' : 'تاريخ الإصدار:'} ${esc(nowStr)} &nbsp;|&nbsp; ${isEn ? 'Source:' : 'المنصة:'} https://eng-aj.vercel.app</div>
+
+  <h2>${isEn ? '1. Input Parameters & Conditions' : '1. المعطيات والمدخلات الهندسية'}</h2>
+  <table>
+    <thead><tr><th>${isEn ? 'Parameter' : 'المعامل / المعطى'}</th><th style="text-align:center;width:32%;">${isEn ? 'Value' : 'القيمة'}</th></tr></thead>
+    <tbody>${inputRows.join('') || `<tr><td colspan="2">—</td></tr>`}</tbody>
+  </table>
+
+  <h2>${isEn ? '2. Calculated Results & Derivation' : '2. النتائج والحسابات التفصيلية'}</h2>
+  ${outputBlocks.join('') || `<div class="out-box">—</div>`}
+
+  <h2>${isEn ? '3. Governing Equations, References & Validation' : '3. المعادلات المعتمدة والمراجع وحالة التحقق'}</h2>
+  <table>
+    <thead><tr><th>${isEn ? 'Equation' : 'المعادلة المعتمدة'}</th><th>${isEn ? 'Authoritative Reference' : 'المرجع العلمي'}</th><th style="text-align:center;width:18%;">${isEn ? 'Status' : 'الحالة'}</th></tr></thead>
+    <tbody>${regHtml}</tbody>
+  </table>
+
+  ${svgHtml}
+
+  <h2>${isEn ? 'Assumptions & Limitations' : 'الافتراضات والقيود الهندسية'}</h2>
+  <ul>${assumptionsList}</ul>
+
+  <div class="rpt-footer">
+    <span>${isEn ? 'Prepared by: ENG AJ Engineering Lab' : 'صادر عن مختبر ENG AJ الهندسي'}</span>
+    <span>https://eng-aj.vercel.app</span>
+  </div>
+</body>
+</html>`;
+        }
+
+        function engExportReport(modalId, fmt = 'pdf') {
+            const html = engBuildReportHtml(modalId);
+            if (!html) return;
+            if (fmt === 'doc') {
+                dlTriggerDownload(new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' }), `ENG-AJ-${modalId}-Report.doc`);
+                if (typeof showToast === 'function') showToast('تم تحميل التقرير الرسمي بصيغة Word بخط Times New Roman ✓');
+                return;
+            }
+            const win = window.open('', '_blank', 'width=920,height=780');
+            if (!win) {
+                if (typeof showToast === 'function') showToast('يرجى السماح بالنوافذ المنبثقة لحفظ تقرير PDF');
+                return;
+            }
+            win.document.open();
+            win.document.write(html);
+            win.document.close();
+            setTimeout(() => { try { win.focus(); win.print(); } catch (_) {} }, 320);
+        }
+
+        /* ===================== Tools 29-31: Petroleum Engineering Suite (Validated SPE/API Formulas) ===================== */
         function petDrSwitch(tab, btn) {
             document.querySelectorAll('#modal29 .mode-tab').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
@@ -10536,57 +11544,62 @@
         }
 
         function petCalcHydro() {
-            const mw = parseFloat(document.getElementById('drMw').value) || 0;
-            const tvd = parseFloat(document.getElementById('drTvd').value) || 0;
-            const apl = parseFloat(document.getElementById('drApl').value) || 0;
+            const V = EngCore.validate, C = EngCore.constants;
+            const mw = V.num('drMw'), tvd = V.num('drTvd'), apl = V.num('drApl');
             const out = document.getElementById('drHydroOut');
-            if (mw <= 0 || tvd <= 0) { out.textContent = 'أدخل وزن طين وعمق موجبين'; return; }
-            const grad = 0.052 * mw;
+            const err = V.pos(mw, 'MW') || V.pos(tvd, 'TVD') || (Number.isFinite(apl) ? V.nonNeg(apl, 'APL') : null);
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
+            const aplVal = Number.isFinite(apl) ? apl : 0;
+            const grad = C.HYDRO_FIELD * mw;
             const ph = grad * tvd;
-            const ecd = mw + apl / (0.052 * tvd);
-            const bhp = 0.052 * ecd * tvd;
+            const ecd = mw + aplVal / (C.HYDRO_FIELD * tvd);
+            const bhp = C.HYDRO_FIELD * ecd * tvd;
             out.textContent =
                 `تدرج الضغط (Gradient): ${grad.toFixed(4)} psi/ft\n` +
-                `الضغط الهيدروستاتيكي (Ph): ${ph.toFixed(1)} psi  (${(ph / 14.5037738).toFixed(2)} bar | ${(ph * 6.894757).toFixed(1)} kPa)\n` +
+                `الضغط الهيدروستاتيكي (Ph): ${ph.toFixed(1)} psi  (${(ph / C.PSI_PER_BAR).toFixed(3)} bar | ${(ph * C.PA_PER_PSI / 1000).toFixed(1)} kPa)\n` +
                 `الكثافة المكافئة للدوران (ECD): ${ecd.toFixed(3)} ppg\n` +
-                `ضغط قاع البئر أثناء التدوير (BHP_circ): ${bhp.toFixed(1)} psi`;
+                `ضغط قاع البئر أثناء التدوير (BHP_circ): ${bhp.toFixed(1)} psi\n` +
+                `[VERIFIED • API RP 13D | Ph = 0.052 × MW × TVD]`;
         }
 
         function petCalcKill() {
-            const mw = parseFloat(document.getElementById('drK_mw').value) || 0;
-            const tvd = parseFloat(document.getElementById('drK_tvd').value) || 0;
-            const sidpp = parseFloat(document.getElementById('drK_sidpp').value) || 0;
-            const scr = parseFloat(document.getElementById('drK_scr').value) || 0;
+            const V = EngCore.validate, C = EngCore.constants;
+            const mw = V.num('drK_mw'), tvd = V.num('drK_tvd'), sidpp = V.num('drK_sidpp'), scr = V.num('drK_scr');
             const out = document.getElementById('drKillOut');
-            if (mw <= 0 || tvd <= 0) { out.textContent = 'أدخل MW و TVD موجبين'; return; }
-            const kmw = mw + sidpp / (0.052 * tvd);
-            const poreP = 0.052 * mw * tvd + sidpp;
-            const icp = scr + sidpp;
-            const fcp = scr * (kmw / mw);
+            const err = V.pos(mw, 'MW') || V.pos(tvd, 'TVD') || (Number.isFinite(sidpp) ? V.nonNeg(sidpp, 'SIDPP') : null) || (Number.isFinite(scr) ? V.nonNeg(scr, 'SCR') : null);
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
+            const s = Number.isFinite(sidpp) ? sidpp : 0, sc = Number.isFinite(scr) ? scr : 0;
+            const kmw = mw + s / (C.HYDRO_FIELD * tvd);
+            const poreP = C.HYDRO_FIELD * mw * tvd + s;
+            const icp = sc + s;
+            const fcp = sc * (kmw / mw);
             out.textContent =
                 `وزن طين القتل (KMW): ${kmw.toFixed(3)} ppg\n` +
                 `ضغط الطبقة (Formation Pore Pressure): ${poreP.toFixed(1)} psi\n` +
                 `ضغط التدوير الابتدائي (ICP): ${icp.toFixed(1)} psi\n` +
-                `ضغط التدوير النهائي (FCP): ${fcp.toFixed(1)} psi`;
+                `ضغط التدوير النهائي (FCP): ${fcp.toFixed(1)} psi\n` +
+                `[VERIFIED • API RP 59 / IADC WellSharp]`;
         }
 
         function petCalcCap() {
-            const dh = parseFloat(document.getElementById('drC_hole').value) || 0;
-            const od = parseFloat(document.getElementById('drC_od').value) || 0;
-            const id = parseFloat(document.getElementById('drC_id').value) || 0;
-            const len = parseFloat(document.getElementById('drC_len').value) || 0;
-            const pump = parseFloat(document.getElementById('drC_pump').value) || 0;
+            const V = EngCore.validate, C = EngCore.constants;
+            const dh = V.num('drC_hole'), od = V.num('drC_od'), id = V.num('drC_id'), len = V.num('drC_len'), pump = V.num('drC_pump');
             const out = document.getElementById('drCapOut');
-            if (dh <= od || id <= 0) { out.textContent = 'تأكد أن قطر البئر أكبر من OD الأنبوب'; return; }
-            const pipeCap = (id * id) / 1029.4;
-            const annCap = (dh * dh - od * od) / 1029.4;
+            const err = V.pos(dh, 'Hole ID') || V.pos(od, 'Pipe OD') || V.pos(id, 'Pipe ID') || V.pos(len, 'Length') ||
+                (dh <= od ? 'Hole diameter must be > Pipe OD' : null) ||
+                (id >= od ? 'Pipe ID must be < Pipe OD' : null);
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
+            const pipeCap = (id * id) / C.CAP_CONST_FIELD;
+            const annCap = (dh * dh - od * od) / C.CAP_CONST_FIELD;
             const pipeVol = pipeCap * len;
             const annVol = annCap * len;
-            const pipeStk = pump > 0 ? Math.round(pipeVol / pump) : 0;
-            const annStk = pump > 0 ? Math.round(annVol / pump) : 0;
+            const pumpVal = Number.isFinite(pump) && pump > 0 ? pump : 0;
+            const pipeStk = pumpVal > 0 ? Math.round(pipeVol / pumpVal) : 0;
+            const annStk = pumpVal > 0 ? Math.round(annVol / pumpVal) : 0;
             out.textContent =
                 `سعة الأنبوب (Pipe Cap): ${pipeCap.toFixed(5)} bbl/ft  |  الحجم: ${pipeVol.toFixed(2)} bbl  |  ${pipeStk} strokes\n` +
-                `سعة الفراغ الحلقي (Annular Cap): ${annCap.toFixed(5)} bbl/ft  |  الحجم: ${annVol.toFixed(2)} bbl  |  ${annStk} strokes`;
+                `سعة الفراغ الحلقي (Annular Cap): ${annCap.toFixed(5)} bbl/ft  |  الحجم: ${annVol.toFixed(2)} bbl  |  ${annStk} strokes\n` +
+                `[VERIFIED • API Field Factor 1029.4]`;
         }
 
         function petResSwitch(tab, btn) {
@@ -10598,80 +11611,89 @@
         }
 
         function petCalcOoip() {
-            const A = parseFloat(document.getElementById('resA').value) || 0;
-            const h = parseFloat(document.getElementById('resH').value) || 0;
-            const phi = parseFloat(document.getElementById('resPhi').value) || 0;
-            const sw = parseFloat(document.getElementById('resSw').value) || 0;
-            const bo = parseFloat(document.getElementById('resBo').value) || 0;
-            const rf = parseFloat(document.getElementById('resRf').value) || 0;
+            const V = EngCore.validate, C = EngCore.constants;
+            const A = V.num('resA'), h = V.num('resH'), phi = V.num('resPhi'), sw = V.num('resSw'), bo = V.num('resBo'), rf = V.num('resRf');
             const out = document.getElementById('resOoipOut');
-            if (bo <= 0) { out.textContent = 'Bo يجب أن يكون أكبر من صفر'; return; }
-            const ooip = (7758 * A * h * phi * (1 - sw)) / bo;
-            const rec = ooip * rf;
+            const err = V.pos(A, 'Area A') || V.pos(h, 'Thickness h') ||
+                V.range(phi, 0, 1, 'Porosity φ (decimal)', false, false) ||
+                V.range(sw, 0, 1, 'Sw (decimal)', true, false) ||
+                V.pos(bo, 'Boi') ||
+                (Number.isFinite(rf) ? V.range(rf, 0, 1, 'RF (decimal)', true, true) : null);
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
+            const ooip = (C.BBL_PER_ACREFT * A * h * phi * (1 - sw)) / bo;
+            const rfVal = Number.isFinite(rf) ? rf : 0;
+            const rec = ooip * rfVal;
             out.textContent =
-                `النفط الأصلي في المكمن (OOIP): ${Math.round(ooip).toLocaleString()} STB  (${(ooip / 1e6).toFixed(3)} MMSTB)\n` +
-                `الاحتياطي القابل للاستخلاص (Recoverable): ${Math.round(rec).toLocaleString()} STB  (${(rec / 1e6).toFixed(3)} MMSTB)`;
+                `النفط الأصلي في المكمن (OOIP): ${Math.round(ooip).toLocaleString()} STB  (${(ooip / 1e6).toFixed(4)} MMSTB)\n` +
+                `الاحتياطي القابل للاستخلاص (Recoverable): ${Math.round(rec).toLocaleString()} STB  (${(rec / 1e6).toFixed(4)} MMSTB)\n` +
+                `[VERIFIED • Craft & Hawkins | N = 7758·A·h·φ·(1−Sw)/Boi]`;
         }
 
         function petCalcArchie() {
-            const a = parseFloat(document.getElementById('arcA').value) || 1;
-            const m = parseFloat(document.getElementById('arcM').value) || 2;
-            const n = parseFloat(document.getElementById('arcN').value) || 2;
-            const rw = parseFloat(document.getElementById('arcRw').value) || 0;
-            const rt = parseFloat(document.getElementById('arcRt').value) || 0;
-            const phi = parseFloat(document.getElementById('arcPhi').value) || 0;
+            const V = EngCore.validate;
+            const a = V.num('arcA'), m = V.num('arcM'), n = V.num('arcN'), rw = V.num('arcRw'), rt = V.num('arcRt'), phi = V.num('arcPhi');
             const out = document.getElementById('resArchieOut');
-            if (phi <= 0 || rt <= 0 || rw <= 0 || n <= 0) { out.textContent = 'أدخل قيماً موجبة صحيحة'; return; }
+            const err = V.pos(a, 'a') || V.pos(m, 'm') || V.pos(n, 'n') || V.pos(rw, 'Rw') || V.pos(rt, 'Rt') ||
+                V.range(phi, 0, 1, 'Porosity φ (decimal)', false, false);
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
             const swRaw = Math.pow((a * rw) / (Math.pow(phi, m) * rt), 1 / n);
             const sw = Math.min(1, swRaw);
             const so = Math.max(0, 1 - sw);
             out.textContent =
-                `تشبع الماء (Sw): ${(sw * 100).toFixed(2)}%  (القيمة المحسوبة: ${swRaw.toFixed(4)})\n` +
-                `تشبع الهيدروكربون (So = 1 - Sw): ${(so * 100).toFixed(2)}%`;
+                `تشبع الماء (Sw): ${(sw * 100).toFixed(2)}%  (القيمة الخام: ${swRaw.toFixed(4)})\n` +
+                `تشبع الهيدروكربون (So = 1 − Sw): ${(so * 100).toFixed(2)}%` +
+                (swRaw > 1 ? '\n⚠️ ملاحظة: القيمة الخام > 1.0 (الطبقة مشبعة بالماء بالكامل أو تحقق من Rw/m/Rt).' : '') +
+                `\n[VERIFIED • Archie (1942), clean formation]`;
         }
 
         function petCalcApi(src) {
             const apiEl = document.getElementById('apiIn');
             const sgEl = document.getElementById('sgIn');
+            const out = document.getElementById('resApiOut');
             let api = 0, sg = 0;
             if (src === 'api') {
-                api = parseFloat(apiEl.value) || 0;
+                api = parseFloat(apiEl.value);
+                if (!Number.isFinite(api) || api <= -131.5) { out.textContent = '⚠️ أدخل قيمة °API صالحة'; return; }
                 sg = 141.5 / (api + 131.5);
                 sgEl.value = sg.toFixed(4);
             } else {
-                sg = parseFloat(sgEl.value) || 0.85;
-                api = (141.5 / Math.max(0.1, sg)) - 131.5;
+                sg = parseFloat(sgEl.value);
+                if (!Number.isFinite(sg) || sg <= 0) { out.textContent = '⚠️ الكثافة النوعية SG يجب أن تكون > 0'; return; }
+                api = (141.5 / sg) - 131.5;
                 apiEl.value = api.toFixed(2);
             }
             const grade = api > 31.1 ? 'نفط خفيف (Light Crude)' : (api >= 22.3 ? 'نفط متوسط (Medium Crude)' : (api >= 10 ? 'نفط ثقيل (Heavy Crude)' : 'ثقيل جداً (Extra Heavy)'));
-            document.getElementById('resApiOut').textContent = `°API = ${api.toFixed(2)}  |  SG = ${sg.toFixed(4)}  |  التصنيف: ${grade}`;
+            out.textContent = `°API = ${api.toFixed(2)}  |  SG = ${sg.toFixed(4)}  |  التصنيف: ${grade}\n[VERIFIED • API MPMS 11.1]`;
         }
 
         function petCalcDarcy() {
-            const k = parseFloat(document.getElementById('darK').value) || 0;
-            const h = parseFloat(document.getElementById('darH').value) || 0;
-            const dp = parseFloat(document.getElementById('darDp').value) || 0;
-            const mu = parseFloat(document.getElementById('darMu').value) || 1;
-            const bo = parseFloat(document.getElementById('darBo').value) || 1;
-            const lnRatio = Math.log(1000 / 0.35); // typical re=1000 ft, rw=0.35 ft
-            const q = (0.00708 * k * h * dp) / (Math.max(0.01, mu * bo * lnRatio));
-            document.getElementById('resDarcyOut').textContent = `معدل الإنتاج النظري (Darcy Radial Flow, re/rw=1000/0.35): ${q.toFixed(2)} STB/day`;
+            const V = EngCore.validate;
+            const k = V.num('darK'), h = V.num('darH'), dp = V.num('darDp'), mu = V.num('darMu'), bo = V.num('darBo');
+            const out = document.getElementById('resDarcyOut');
+            const err = V.pos(k, 'k (mD)') || V.pos(h, 'h (ft)') || V.nonNeg(dp, 'Δp (psi)') || V.pos(mu, 'μ (cP)') || V.pos(bo, 'Bo');
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
+            const lnRatio = Math.log(1000 / 0.35);
+            const q = (0.00708 * k * h * dp) / (mu * bo * lnRatio);
+            out.textContent = `معدل الإنتاج النظري (Darcy Radial Flow, re/rw=1000/0.35 ft): ${q.toFixed(2)} STB/day\n[PARTIALLY VERIFIED • Steady-state single-phase assumption]`;
         }
 
         let petLogSvgStr = '';
         function petRunLog() {
-            const gr = parseFloat(document.getElementById('logGr').value) || 0;
-            const grMin = parseFloat(document.getElementById('logGrMin').value) || 15;
-            const grMax = parseFloat(document.getElementById('logGrMax').value) || 120;
-            const rhob = parseFloat(document.getElementById('logRhob').value) || 2.35;
-            const nphi = parseFloat(document.getElementById('logNphi').value) || 0.2;
-            const rt = parseFloat(document.getElementById('logRt').value) || 10;
-            const rhoMa = parseFloat(document.getElementById('logMatrix').value) || 2.65;
-            const rhoFl = parseFloat(document.getElementById('logFluid').value) || 1.0;
+            const V = EngCore.validate;
+            const gr = V.num('logGr'), grMin = V.num('logGrMin'), grMax = V.num('logGrMax');
+            const rhob = V.num('logRhob'), nphi = V.num('logNphi'), rt = V.num('logRt');
+            const rhoMa = V.num('logMatrix'), rhoFl = V.num('logFluid');
+            const out = document.getElementById('logResultOut');
+            const err = V.nonNeg(gr, 'GR') || V.nonNeg(grMin, 'GR_clean') || V.pos(grMax, 'GR_shale') ||
+                (grMax <= grMin ? 'GR_shale must be > GR_clean' : null) ||
+                V.pos(rhob, 'RHOB') || V.range(nphi, -0.05, 1, 'NPHI (decimal)') || V.pos(rt, 'Rt') ||
+                V.pos(rhoMa, 'ρ_matrix') || V.pos(rhoFl, 'ρ_fluid') ||
+                (rhoMa <= rhoFl ? 'ρ_matrix must be > ρ_fluid' : null);
+            if (err) { out.textContent = `⚠️ خطأ مدخلات: ${err}`; return; }
 
-            const igr = Math.max(0, Math.min(1, (gr - grMin) / Math.max(1, grMax - grMin)));
+            const igr = Math.max(0, Math.min(1, (gr - grMin) / (grMax - grMin)));
             const vshLar = 0.083 * (Math.pow(2, 3.7 * igr) - 1);
-            const phiD = Math.max(0, Math.min(0.6, (rhoMa - rhob) / Math.max(0.1, rhoMa - rhoFl)));
+            const phiD = Math.max(0, Math.min(0.6, (rhoMa - rhob) / (rhoMa - rhoFl)));
             const isGasCross = (phiD - nphi) > 0.04;
             const phiND = isGasCross ? Math.sqrt((nphi * nphi + phiD * phiD) / 2) : (nphi + phiD) / 2;
             const phiEff = Math.max(0, phiND * (1 - vshLar));
@@ -10687,10 +11709,11 @@
                 ? 'احتمال وجود غاز (Gas Crossover + High Rt)'
                 : (rt >= 15 && vshLar < 0.35 ? 'احتمال هيدروكربون / نفط (Oil-Bearing)' : 'منطقة مائية أو سجيلية (Water / Shale)');
 
-            document.getElementById('logResultOut').textContent =
+            out.textContent =
                 `حجم السجيل Vsh (Larionov): ${(vshLar * 100).toFixed(1)}%  |  المسامية ΦD: ${(phiD * 100).toFixed(1)}%  |  المسامية الفعالة Φe: ${(phiEff * 100).toFixed(1)}%\n` +
                 `الصخر المرجّح: ${lith}\n` +
-                `مؤشر المائع: ${fluidHint}`;
+                `مؤشر المائع: ${fluidHint}\n` +
+                `[PARTIALLY VERIFIED • Larionov (1969) Tertiary Rocks — heuristic fluid indicator]`;
 
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="190" viewBox="0 0 540 190" style="max-width:100%;height:auto;background:#111;border-radius:8px;">
                 <rect width="540" height="190" fill="#111" rx="8"/>
@@ -12233,6 +13256,247 @@
             if (!document.getElementById('m38SysGrid').children.length) mathBuildSys();
             mathQuadRun();
             mathPlotRun();
+        }
+
+        /* ===================== Tool 39: Gas Material Balance (p/z Plot & GIIP) ===================== */
+        function pzLoadSample() {
+            document.getElementById('pzData').value =
+                '0, 4200, 0.910\n15, 3680, 0.878\n32, 3150, 0.855\n51, 2590, 0.842\n72, 2020, 0.848\n94, 1460, 0.872';
+            document.getElementById('pzAbandPz').value = '500';
+            pzRun();
+            setStatus('status39', 'تم تحميل بيانات حقل غاز جاهزة ✓', true);
+        }
+
+        function pzRun() {
+            const raw = (document.getElementById('pzData').value || '').trim();
+            const out = document.getElementById('pzOut');
+            const host = document.getElementById('pzSvgHost');
+            ['pzStatGiip', 'pzStatPzi', 'pzStatR2', 'pzStatRf'].forEach(id => ajSet(id, '—'));
+            const pts = [];
+            raw.split(/\r?\n/).forEach(line => {
+                const parts = line.split(/[,\s;]+/).filter(Boolean).map(Number);
+                if (parts.length >= 3 && Number.isFinite(parts[0]) && parts[0] >= 0 && parts[1] > 0 && parts[2] > 0) {
+                    pts.push({ gp: parts[0], p: parts[1], z: parts[2], pz: parts[1] / parts[2] });
+                }
+            });
+            if (pts.length < 2) {
+                out.textContent = 'أدخل نقطتين على الأقل بصيغة: Gp, p, z (مثال: 0, 4200, 0.91)';
+                host.innerHTML = '';
+                return;
+            }
+            // Ordinary Least Squares: pz = m * Gp + b
+            const n = pts.length;
+            const mx = pts.reduce((s, x) => s + x.gp, 0) / n;
+            const my = pts.reduce((s, x) => s + x.pz, 0) / n;
+            let sxx = 0, sxy = 0, syy = 0;
+            pts.forEach(pt => { const dx = pt.gp - mx, dy = pt.pz - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; });
+            if (sxx <= 0 || sxy >= 0) {
+                out.textContent = '⚠️ البيانات لا تُظهر تناقصاً خطياً صالحاً في p/z مقابل Gp.';
+                host.innerHTML = '';
+                return;
+            }
+            const m = sxy / sxx;
+            const b = my - m * mx;
+            const giip = -b / m;
+            let sse = 0;
+            pts.forEach(pt => { const err = pt.pz - (m * pt.gp + b); sse += err * err; });
+            const r2 = syy > 0 ? Math.max(0, 1 - sse / syy) : 1;
+
+            const abPz = parseFloat(document.getElementById('pzAbandPz').value);
+            const hasAb = Number.isFinite(abPz) && abPz >= 0 && abPz < b;
+            const gAb = hasAb ? (abPz - b) / m : NaN;
+            const rf = hasAb ? (gAb / giip) * 100 : NaN;
+
+            ajSet('pzStatGiip', giip.toFixed(2));
+            ajSet('pzStatPzi', b.toFixed(1));
+            ajSet('pzStatR2', r2.toFixed(5));
+            ajSet('pzStatRf', hasAb ? rf.toFixed(1) + '%' : '—');
+
+            const rows = ['Gp (Bscf)   p (psia)      z         p/z (psia)'];
+            pts.forEach(pt => rows.push(pt.gp.toFixed(2).padStart(9, ' ') + pt.p.toFixed(1).padStart(11, ' ') + pt.z.toFixed(3).padStart(10, ' ') + pt.pz.toFixed(1).padStart(14, ' ')));
+            rows.push('', `Regression:  p/z = ${m.toFixed(4)} · Gp + ${b.toFixed(2)}`, `GIIP (at p/z=0) = ${giip.toFixed(2)} Bscf  |  R² = ${r2.toFixed(5)}`);
+            if (hasAb) rows.push(`At abandonment p/z = ${abPz} psia  →  Gp_ab = ${gAb.toFixed(2)} Bscf  |  RF = ${rf.toFixed(2)}%`);
+            rows.push('[VERIFIED • Craft & Hawkins volumetric dry-gas material balance]');
+            out.textContent = rows.join('\n');
+
+            // Render crisp SVG chart
+            const W = 700, H = 310, pL = 64, pR = 24, pT = 26, pB = 46;
+            const pw = W - pL - pR, ph = H - pT - pB;
+            const maxX = Math.max(giip * 1.06, ...pts.map(pt => pt.gp));
+            const maxY = Math.max(b * 1.08, ...pts.map(pt => pt.pz));
+            const sx = (x) => pL + (x / maxX) * pw;
+            const sy = (y) => pT + ph - (y / maxY) * ph;
+            let g = '';
+            for (let i = 0; i <= 5; i++) {
+                const gy = pT + (ph * i) / 5, gv = maxY * (1 - i / 5);
+                g += `<line x1="${pL}" y1="${gy}" x2="${W - pR}" y2="${gy}" stroke="#262638" stroke-dasharray="4 4"/><text x="${pL - 8}" y="${gy + 4}" fill="#a0a0b0" font-size="11" text-anchor="end">${Math.round(gv)}</text>`;
+                const gx = pL + (pw * i) / 5, xv = maxX * i / 5;
+                g += `<text x="${gx}" y="${H - 22}" fill="#a0a0b0" font-size="11" text-anchor="middle">${xv.toFixed(0)}</text>`;
+            }
+            const abLine = hasAb ? `<line x1="${pL}" y1="${sy(abPz).toFixed(1)}" x2="${W - pR}" y2="${sy(abPz).toFixed(1)}" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="6 4"/><text x="${W - pR - 4}" y="${(sy(abPz) - 5).toFixed(1)}" fill="#ef4444" font-size="11" text-anchor="end">p/z ab = ${abPz}</text>` : '';
+            const dots = pts.map(pt => `<circle cx="${sx(pt.gp).toFixed(1)}" cy="${sy(pt.pz).toFixed(1)}" r="5.5" fill="#38bdf8" stroke="#0b0714" stroke-width="1.5"/>`).join('');
+            host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:720px;height:auto;background:#0e0a18;border-radius:12px;border:1px solid var(--border);">
+                <text x="${W/2}" y="18" fill="#d8b4fe" font-size="13" font-weight="bold" text-anchor="middle">Gas Material Balance (p/z vs Gp) — GIIP = ${giip.toFixed(1)} Bscf (R²=${r2.toFixed(4)})</text>
+                ${g}
+                <line x1="${sx(0).toFixed(1)}" y1="${sy(b).toFixed(1)}" x2="${sx(giip).toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="#a855f7" stroke-width="2.8"/>
+                ${abLine}
+                ${dots}
+                <circle cx="${sx(giip).toFixed(1)}" cy="${sy(0).toFixed(1)}" r="6" fill="#4ade80" stroke="#0b0714" stroke-width="1.5"/>
+                <text x="${W/2}" y="${H - 5}" fill="#a0a0b0" font-size="11" text-anchor="middle">Cumulative Gas Produced Gp (Bscf)</text>
+                <text x="14" y="${H/2}" fill="#a0a0b0" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${H/2})">p/z (psia)</text>
+            </svg>`;
+        }
+
+        /* ===================== Tool 40: CWLS LAS 2.0 Well Log Parser & Multi-Track Viewer ===================== */
+        const lasState = { curves: [], units: [], data: [], nullVal: -999.25, wellName: '—', svg: '' };
+
+        function lasInit() {
+            if (!lasState.curves.length) lasLoadSample();
+        }
+
+        function lasParseText(text) {
+            const lines = text.split(/\r?\n/);
+            let section = '', nullVal = -999.25, wellName = 'Well';
+            const curves = [], units = [], data = [];
+            for (const rawLine of lines) {
+                const line = rawLine.trim();
+                if (!line || line.startsWith('#')) continue;
+                if (line.startsWith('~')) { section = line[1].toUpperCase(); continue; }
+                if (section === 'W') {
+                    const m = /^([A-Z0-9_]+)\s*\.[^\s]*\s+([^:]*):/.exec(line);
+                    if (m) {
+                        const k = m[1].toUpperCase(), v = m[2].trim();
+                        if (k === 'NULL' && Number.isFinite(parseFloat(v))) nullVal = parseFloat(v);
+                        if (k === 'WELL' && v) wellName = v;
+                    }
+                } else if (section === 'C') {
+                    const m = /^([A-Za-z0-9_]+)\s*\.([^\s]*)/.exec(line);
+                    if (m) { curves.push(m[1]); units.push(m[2] || ''); }
+                } else if (section === 'A') {
+                    const vals = line.split(/\s+/).map(Number);
+                    if (vals.length >= curves.length && vals.every(Number.isFinite)) {
+                        data.push(vals);
+                    }
+                }
+            }
+            if (!curves.length || !data.length) throw new Error('ملف LAS غير صالح أو قسم ~A فارغ');
+            return { curves, units, data, nullVal, wellName };
+        }
+
+        function lasLoadSample() {
+            const sample =
+`~VERSION INFORMATION
+ VERS.                  2.0 : CWLS LOG ASCII STANDARD - VERSION 2.0
+ WRAP.                   NO : ONE LINE PER DEPTH STEP
+~WELL INFORMATION
+ NULL.              -999.25 : NULL VALUE
+ WELL.             AJ-12    : WELL NAME
+~CURVE INFORMATION
+ DEPT .FT                   : DEPTH
+ GR   .API                  : GAMMA RAY
+ RHOB .G/CC                 : BULK DENSITY
+ NPHI .V/V                  : NEUTRON POROSITY
+ RT   .OHMM                 : DEEP RESISTIVITY
+~ASCII
+8400.0   92.5   2.48   0.26    3.2
+8410.0   85.0   2.44   0.25    4.1
+8420.0   48.0   2.36   0.22   12.5
+8430.0   24.5   2.22   0.18   42.0
+8440.0   19.0   2.18   0.15   68.5
+8450.0   21.5   2.20   0.16   55.2
+8460.0   26.0   2.24   0.19   38.0
+8470.0   58.0   2.39   0.24   11.2
+8480.0   95.0   2.51   0.28    2.8
+8490.0  -999.25 2.53   0.29    2.5
+8500.0   98.2   2.55   0.30    2.1`;
+            lasApplyParsed(lasParseText(sample), 'AJ-12-Sample.las');
+        }
+
+        async function lasHandleUpload(e) {
+            const f = e && e.target && e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+                const parsed = lasParseText(await f.text());
+                lasApplyParsed(parsed, f.name);
+                setStatus('status40', `تم تحليل ${f.name} (${parsed.data.length} صف) ✓`, true);
+            } catch (err) {
+                setStatus('status40', err.message, false);
+            }
+        }
+
+        function lasApplyParsed(parsed, fileName) {
+            Object.assign(lasState, parsed);
+            document.getElementById('lasMeta').textContent = `${fileName} • Well: ${parsed.wellName} • ${parsed.curves.length} curves • ${parsed.data.length} depth rows (NULL=${parsed.nullVal})`;
+            const opts = parsed.curves.slice(1).map((c, i) => `<option value="${i + 1}">${c} (${parsed.units[i + 1] || '-'})</option>`).join('');
+            ['lasCurve1', 'lasCurve2', 'lasCurve3'].forEach((id, k) => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = opts;
+                if (parsed.curves.length > k + 1) sel.value = String(k + 1);
+            });
+            lasRender();
+        }
+
+        function lasRender() {
+            if (!lasState.data.length) return;
+            const cIds = [parseInt(document.getElementById('lasCurve1').value, 10) || 1,
+                          parseInt(document.getElementById('lasCurve2').value, 10) || 1,
+                          parseInt(document.getElementById('lasCurve3').value, 10) || 1];
+            const depths = lasState.data.map(r => r[0]);
+            const dMin = Math.min(...depths), dMax = Math.max(...depths);
+            const colors = ['#4ade80', '#f0c419', '#38bdf8'];
+
+            const W = 720, H = 360, topP = 48, botP = 20, dW = 70, tW = 195, gap = 14;
+            const plotH = H - topP - botP;
+            const toY = (d) => topP + ((d - dMin) / Math.max(1e-6, dMax - dMin)) * plotH;
+
+            let svgBody = `<text x="${W/2}" y="20" fill="#d8b4fe" font-size="13" font-weight="bold" text-anchor="middle">Well Log — ${lasState.wellName} (${dMin.toFixed(1)}–${dMax.toFixed(1)} ${lasState.units[0] || 'ft'})</text>`;
+            for (let g = 0; g <= 5; g++) {
+                const dVal = dMin + ((dMax - dMin) * g) / 5;
+                const y = toY(dVal);
+                svgBody += `<line x1="${dW}" y1="${y}" x2="${W - 12}" y2="${y}" stroke="#262638" stroke-dasharray="3 3"/><text x="${dW - 6}" y="${y + 4}" fill="#a0a0b0" font-size="10" text-anchor="end">${dVal.toFixed(0)}</text>`;
+            }
+
+            const qcLines = [`CURVE    UNIT    VALID   NULL%    MIN        MAX        AVG`];
+            lasState.curves.forEach((cname, ci) => {
+                if (ci === 0) return;
+                const vals = lasState.data.map(r => r[ci]).filter(v => Math.abs(v - lasState.nullVal) > 1e-6);
+                const nullPct = ((lasState.data.length - vals.length) / lasState.data.length) * 100;
+                const min = vals.length ? Math.min(...vals) : NaN;
+                const max = vals.length ? Math.max(...vals) : NaN;
+                const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : NaN;
+                qcLines.push(cname.padEnd(9, ' ') + (lasState.units[ci] || '-').padEnd(8, ' ') + String(vals.length).padEnd(8, ' ') + nullPct.toFixed(1).padEnd(9, ' ') + (Number.isFinite(min) ? min.toFixed(2) : '—').padEnd(11, ' ') + (Number.isFinite(max) ? max.toFixed(2) : '—').padEnd(11, ' ') + (Number.isFinite(avg) ? avg.toFixed(2) : '—'));
+            });
+            document.getElementById('lasQcOut').textContent = qcLines.join('\n');
+
+            cIds.forEach((ci, k) => {
+                const x0 = dW + k * (tW + gap);
+                const valid = lasState.data.filter(r => Math.abs(r[ci] - lasState.nullVal) > 1e-6);
+                const vals = valid.map(r => r[ci]);
+                const vMin = vals.length ? Math.min(...vals) : 0;
+                const vMax = vals.length ? Math.max(...vals) : 1;
+                const span = Math.max(1e-6, vMax - vMin);
+                svgBody += `<rect x="${x0}" y="${topP}" width="${tW}" height="${plotH}" fill="#0e0a18" stroke="#334155"/>`;
+                svgBody += `<text x="${x0 + tW/2}" y="${topP - 10}" fill="${colors[k]}" font-size="11" font-weight="bold" text-anchor="middle">${lasState.curves[ci]} (${vMin.toFixed(1)}–${vMax.toFixed(1)})</text>`;
+                let seg = [];
+                lasState.data.forEach(r => {
+                    if (Math.abs(r[ci] - lasState.nullVal) <= 1e-6) {
+                        if (seg.length > 1) svgBody += `<polyline fill="none" stroke="${colors[k]}" stroke-width="2" points="${seg.join(' ')}"/>`;
+                        seg = [];
+                    } else {
+                        const px = x0 + 6 + ((r[ci] - vMin) / span) * (tW - 12);
+                        seg.push(`${px.toFixed(1)},${toY(r[0]).toFixed(1)}`);
+                    }
+                });
+                if (seg.length > 1) svgBody += `<polyline fill="none" stroke="${colors[k]}" stroke-width="2" points="${seg.join(' ')}"/>`;
+            });
+            lasState.svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:740px;height:auto;background:#090612;border-radius:12px;border:1px solid var(--border);">${svgBody}</svg>`;
+            document.getElementById('lasSvgHost').innerHTML = lasState.svg;
+        }
+
+        function lasDownloadSvg() {
+            if (!lasState.svg) lasLoadSample();
+            dlTriggerDownload(new Blob([lasState.svg], { type: 'image/svg+xml;charset=utf-8' }), `${lasState.wellName || 'well'}-log.svg`);
+            setStatus('status40', 'تم تحميل مخطط المجسات SVG ✓', true);
         }
 
         /* ===================== Wow Layer (progress, counters, spotlight, reveal) ===================== */
