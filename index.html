@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>علي جبار - أدوات رقمية احترافية</title>
-    <meta name="description" content="منصة علي جبار: 22 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
+    <meta name="description" content="منصة علي جبار: 38 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
     <meta name="theme-color" content="#a855f7">
     <meta property="og:type" content="website">
     <meta property="og:title" content="علي جبار - أدوات رقمية احترافية">
-    <meta property="og:description" content="منصة أدوات مجانية: إنشاء تقارير جامعية، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
+    <meta property="og:description" content="منصة أدوات مجانية: شارح ملفات ذكي، محوّل ملفات شامل، تحليل هندسة النفط، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="علي جبار - أدوات رقمية احترافية">
-    <meta name="twitter:description" content="22 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
+    <meta name="twitter:description" content="38 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -867,7 +867,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(240px circle at 10% 0%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 65%);
+            background: radial-gradient(280px circle at var(--mx, 10%) var(--my, 0%), color-mix(in srgb, var(--gold) 16%, transparent), transparent 65%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
@@ -991,19 +991,72 @@
             color: var(--text-muted);
         }
 
-        /* Modal */
+        /* ===== Smart Explainer (Study Room) ===== */
+        .exp-details { margin-bottom: 10px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+        .exp-details summary { cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--gold); }
+        .exp-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+        .exp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+        .exp-chip strong { color: var(--gold); }
+        .exp-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+        .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+        .exp-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.82rem; color: var(--text-muted); }
+        .exp-card-head strong { color: var(--gold); font-size: 0.95rem; }
+        .exp-transport { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 12px; }
+        .exp-btn-main { padding: 8px 18px; border-radius: 10px; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; color: #000; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); transition: var(--transition); }
+        .exp-btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--gold) 40%, transparent); }
+        .exp-tabs { display: flex; gap: 6px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .exp-tab-btn { flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-weight: 700; font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: var(--transition); }
+        .exp-tab-btn:hover { color: var(--text-main); }
+        .exp-tab-btn.active { background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 40%, var(--border)); }
+        .exp-pane { display: none; }
+        .exp-pane.active { display: block; }
+        .exp-out { max-height: 340px; overflow-y: auto; white-space: pre-wrap; line-height: 1.9; font-size: 0.95rem; min-height: 120px; }
+        @media (max-width: 900px) { .exp-grid { grid-template-columns: 1fr; } }
+
+        /* ===== Wow Layer ===== */
+        #scrollProgress {
+            position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1100;
+            background: linear-gradient(90deg, var(--gold), #ec4899, var(--gold-dark));
+            transform: scaleX(0); transform-origin: left; pointer-events: none;
+            box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 70%, transparent);
+        }
+        [dir="rtl"] #scrollProgress { transform-origin: right; }
+        #backToTop {
+            position: fixed; bottom: 22px; left: 22px; width: 46px; height: 46px; z-index: 900;
+            border-radius: 14px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+            background: color-mix(in srgb, var(--bg-card) 88%, transparent); color: var(--gold);
+            backdrop-filter: blur(10px); font-size: 1.3rem; font-weight: 800; cursor: pointer;
+            opacity: 0; transform: translateY(14px); pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        #backToTop.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        #backToTop:hover { background: var(--gold); color: #000; }
+        .new-badge {
+            position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+            padding: 2px 10px; border-radius: 999px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.6px;
+            color: #000; background: linear-gradient(135deg, var(--gold), #f472b6);
+            box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 45%, transparent); z-index: 3; pointer-events: none;
+        }
+        .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .hero::after, .tool-card { animation: none !important; }
+        }
+
+        /* Modal (Full-Screen App View) */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
+            background: var(--bg-dark);
             display: none;
             z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 0;
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.22s ease;
         }
 
         .modal-overlay.active {
@@ -1011,63 +1064,74 @@
         }
 
         .modal {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            width: 100%;
-            max-width: 680px;
-            max-height: 88vh;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 5%, var(--bg-dark)), var(--bg-dark) 220px);
+            border: none;
+            border-radius: 0;
+            width: 100vw;
+            max-width: 100vw !important;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100dvh;
             overflow-y: auto;
-            padding: 36px 28px 28px;
+            padding: 22px clamp(16px, 4vw, 64px) 56px;
             position: relative;
-            transform: translateY(16px) scale(0.97);
-            transition: transform 0.25s ease;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            transform: translateY(12px);
+            transition: transform 0.22s ease;
+            box-shadow: none;
         }
 
         .modal-overlay.active .modal {
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
+        }
+
+        .modal > .modal-title,
+        .modal > .tool-content {
+            max-width: 1120px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .modal-close {
             position: sticky;
             top: 0;
             float: left;
-            margin-bottom: -38px;
+            margin-bottom: -42px;
             z-index: 25;
-            background: color-mix(in srgb, var(--bg-card) 85%, var(--border));
+            background: var(--bg-card);
             backdrop-filter: blur(8px);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            width: 38px;
-            height: 38px;
+            border-radius: 10px;
+            width: 42px;
+            height: 42px;
             color: var(--text-muted);
             cursor: pointer;
-            font-size: 1.35rem;
+            font-size: 1.45rem;
             line-height: 1;
             transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
         }
 
         [dir="ltr"] .modal-close {
-            left: auto;
-            right: 20px;
+            float: right;
         }
 
         .modal-close:hover {
             background: var(--gold);
             color: #000;
+            border-color: var(--gold);
         }
 
         .modal-title {
-            font-size: 1.5rem;
+            font-size: 1.65rem;
             font-weight: 800;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
+            padding: 6px 52px 14px;
+            border-bottom: 1px solid var(--border);
             color: var(--text-main);
             text-align: center;
-            padding: 0 38px;
         }
 
         .modal-mini-bar {
@@ -2424,7 +2488,7 @@
     <!-- Hero Section -->
     <section class="hero" id="top">
         <div class="hero-content">
-            <div class="hero-pill">⚡ 32+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
+            <div class="hero-pill" data-i18n="heroPill">⚡ 38+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
             <h1 id="heroTitle">مرحباً بك في موقع <span class="highlight">علي جبار</span></h1>
             <p data-i18n="heroSubtitle">أدوات رقمية احترافية تعمل 100% محلياً بدون سيرفر أو إنترنت، لتعديل النصوص، إنشاء رموز QR، ضغط الصور، وتحويلها إلى PDF بسهولة تامة.</p>
             <div class="hero-buttons">
@@ -2432,17 +2496,17 @@
                 <a href="#about" class="btn btn-secondary" data-i18n="aboutBtn">عن علي جبار</a>
             </div>
             <div class="hero-quick-dock">
-                <button type="button" class="hero-dock-btn" onclick="openModal('modal32')">📈 محلل تناقص الإنتاج</button>
-                <button type="button" class="hero-dock-btn" onclick="openModal('modal22')">🔄 محوّل الملفات الشامل</button>
-                <button type="button" class="hero-dock-btn" onclick="openModal('modal19')">🧊 عارض 3D / CAD</button>
-                <button type="button" class="hero-dock-btn" onclick="openModal('modal18')">🎨 ارسم وتعلّم</button>
-                <button type="button" class="hero-dock-btn" onclick="openModal('modal17')">⏳ منشئ التقارير (قريباً)</button>
+                <button type="button" class="hero-dock-btn" onclick="openModal('modal32')" data-i18n="dockDca">📈 محلل تناقص الإنتاج</button>
+                <button type="button" class="hero-dock-btn" onclick="openModal('modal22')" data-i18n="dockConv">🔄 محوّل الملفات الشامل</button>
+                <button type="button" class="hero-dock-btn" onclick="openModal('modal19')" data-i18n="dockCad">🧊 عارض 3D / CAD</button>
+                <button type="button" class="hero-dock-btn" onclick="openModal('modal18')" data-i18n="dockDraw">🎨 ارسم وتعلّم</button>
+                <button type="button" class="hero-dock-btn" onclick="openModal('modal17')" data-i18n="dockReports">⏳ منشئ التقارير (قريباً)</button>
             </div>
             <div class="hero-metrics">
-                <span><strong>32+</strong> أداة هندسية ورقمية</span>
-                <span><strong>0ms</strong> معالجة فورية محلية</span>
-                <span><strong>100%</strong> خصوصية ملفاتك</span>
-                <span><strong>AR / EN</strong> ثنائي اللغة</span>
+                <span><strong data-count="38" data-suffix="+">38+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
+                <span><strong>0ms</strong> <em style="font-style:normal" data-i18n="metSpeed">معالجة فورية محلية</em></span>
+                <span><strong data-count="100" data-suffix="%">100%</strong> <em style="font-style:normal" data-i18n="metPrivacy">خصوصية ملفاتك</em></span>
+                <span><strong>AR / EN</strong> <em style="font-style:normal" data-i18n="metLang">ثنائي اللغة</em></span>
             </div>
         </div>
     </section>
@@ -2458,7 +2522,7 @@
                         <div class="icon">🏠</div>
                         <span data-i18n="catAll">الرئيسية</span>
                     </div>
-                    <small class="category-count" id="count-all">32</small>
+                    <small class="category-count" id="count-all">38</small>
                 </button>
                 <button type="button" class="category-item" data-cat="favorites" onclick="filterCategory('favorites', this)">
                     <div class="category-left">
@@ -2472,21 +2536,21 @@
                         <div class="icon">🛢️</div>
                         <span data-i18n="catPetro">هندسة النفط</span>
                     </div>
-                    <small class="category-count" id="count-petroleum">4</small>
+                    <small class="category-count" id="count-petroleum">7</small>
                 </button>
                 <button type="button" class="category-item" data-cat="cad" onclick="filterCategory('cad', this)">
                     <div class="category-left">
                         <div class="icon">⚙️</div>
                         <span data-i18n="catCad">الهندسة و 3D</span>
                     </div>
-                    <small class="category-count" id="count-cad">5</small>
+                    <small class="category-count" id="count-cad">6</small>
                 </button>
                 <button type="button" class="category-item" data-cat="pdf" onclick="filterCategory('pdf', this)">
                     <div class="category-left">
                         <div class="icon">📄</div>
                         <span data-i18n="catPdf">المستندات و PDF</span>
                     </div>
-                    <small class="category-count" id="count-pdf">6</small>
+                    <small class="category-count" id="count-pdf">7</small>
                 </button>
                 <button type="button" class="category-item" data-cat="design" onclick="filterCategory('design', this)">
                     <div class="category-left">
@@ -2514,7 +2578,7 @@
                         <div class="icon">🔧</div>
                         <span data-i18n="catTools">النصوص والأدوات</span>
                     </div>
-                    <small class="category-count" id="count-tools">9</small>
+                    <small class="category-count" id="count-tools">10</small>
                 </button>
             </div>
         </aside>
@@ -2534,11 +2598,53 @@
                     <h2 id="toolsHeading" data-i18n="toolsHeading">أدوات علي جبار</h2>
                     <p id="toolsSubheading" data-i18n="toolsSubheading">مجموعة من الأدوات الرقمية المتطورة التي تعمل محلياً بالكامل</p>
                 </div>
-                <div class="tools-count-badge" id="visibleToolsBadge">32 أداة</div>
+                <div class="tools-count-badge" id="visibleToolsBadge">38 أداة</div>
             </div>
 
             <div class="tools-grid" id="toolsGrid">
                 <!-- ===== 0. Petroleum Engineering Tools ===== -->
+                <!-- Card 34: Volumetric Reserves -->
+                <div class="tool-card" data-cat="petroleum" data-modal="modal34" data-hash="volumetric" onclick="openModal('modal34')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">🛢️</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal34" onclick="toggleFav(event, 'modal34')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t34Title">حاسبة الاحتياطي الحجمي (STOIIP / GIIP)</h3>
+                    <p data-i18n="t34Desc">احسب النفط أو الغاز الموجود بالمكمن والاحتياطي القابل للاستخراج من المساحة والسمك والمسامية والتشبع.</p>
+                </div>
+
+                <!-- Card 35: Vogel IPR -->
+                <div class="tool-card" data-cat="petroleum" data-modal="modal35" data-hash="vogel-ipr" onclick="openModal('modal35')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">📉</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal35" onclick="toggleFav(event, 'modal35')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t35Title">منحنى IPR بطريقة Vogel</h3>
+                    <p data-i18n="t35Desc">ارسم أداء الإنتاج للبئر واحسب أقصى إنتاج (AOF) والإنتاج عند أي ضغط قاع من اختبار واحد.</p>
+                </div>
+
+                <!-- Card 36: Oil PVT -->
+                <div class="tool-card" data-cat="petroleum" data-modal="modal36" data-hash="pvt" onclick="openModal('modal36')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">🧪</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal36" onclick="toggleFav(event, 'modal36')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t36Title">خواص PVT للنفط (Standing)</h3>
+                    <p data-i18n="t36Desc">احسب ضغط الفقاعة Pb وذوبانية الغاز Rs ومعامل الحجم Bo واللزوجة بمعادلات Standing و Beggs-Robinson.</p>
+                </div>
+
                 <!-- Card 29: Drilling & Well Control Calculator -->
                 <div class="tool-card" data-cat="petroleum" data-modal="modal29" data-hash="drilling" onclick="openModal('modal29')">
                     <div class="card-header">
@@ -2580,6 +2686,7 @@
 
                 <!-- Card 32: Arps Decline Curve Analyzer (DCA) -->
                 <div class="tool-card" data-cat="petroleum" data-modal="modal32" data-hash="dca" onclick="openModal('modal32')">
+                    <span class="new-badge">NEW ✦</span>
                     <div class="card-header">
                         <div class="tool-icon">📉</div>
                         <div class="card-actions-right">
@@ -2660,6 +2767,7 @@
                 <!-- ===== 2. Documents & PDF Tools ===== -->
                 <!-- Card 22: Universal Document Converter -->
                 <div class="tool-card" data-cat="pdf" data-modal="modal22" data-hash="doc-converter" onclick="openModal('modal22')">
+                    <span class="new-badge">NEW ✦</span>
                     <div class="card-header">
                         <div class="tool-icon">🔄</div>
                         <div class="card-actions-right">
@@ -2734,6 +2842,48 @@
                     </div>
                     <h3 data-i18n="t26Title">استوديو التوقيع والختم الإلكتروني</h3>
                     <p data-i18n="t26Desc">ارسم توقيعك بدقة وصدّره PNG شفافاً أو أضفه مباشرة على صور المستندات والنماذج.</p>
+                </div>
+
+                <!-- Card 37: GPA Calculator -->
+                <div class="tool-card" data-cat="tools" data-modal="modal37" data-hash="gpa" onclick="openModal('modal37')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">🧾</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal37" onclick="toggleFav(event, 'modal37')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t37Title">حاسبة المعدل الفصلي والتراكمي</h3>
+                    <p data-i18n="t37Desc">احسب معدلك الفصلي والتراكمي حسب الوحدات والدرجات من 100 مع التقدير (امتياز، جيد جداً...).</p>
+                </div>
+
+                <!-- Card 38: Math Solver & Plotter -->
+                <div class="tool-card" data-cat="cad" data-modal="modal38" data-hash="math-solver" onclick="openModal('modal38')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">📐</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal38" onclick="toggleFav(event, 'modal38')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t38Title">حاسبة الرياضيات وراسم الدوال</h3>
+                    <p data-i18n="t38Desc">حل المعادلة التربيعية وأنظمة المعادلات الخطية وارسم أي دالة مع الجذور والمشتقة والتكامل.</p>
+                </div>
+
+                <!-- Card 33: Smart File Explainer & Reader -->
+                <div class="tool-card" data-cat="pdf" data-modal="modal33" data-hash="file-explainer" onclick="openModal('modal33')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">🧠</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal33" onclick="toggleFav(event, 'modal33')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t33Title">شارح ومحلل الملفات الذكي</h3>
+                    <p data-i18n="t33Desc">ارفع أي ملف (PDF, Word, CSV, JSON, كود أو نص) ليقوم بتلخيصه وشرحه خطوة بخطوة مع قراءة صوتية والبحث بداخله.</p>
                 </div>
 
                 <!-- ===== 3. Design & Image Tools ===== -->
@@ -2973,7 +3123,7 @@
             <p data-i18n="aboutP2">موقع "علي جبار" يجمع بين التصميم الأنيق والأداء العالي مع عمل جميع الأدوات محلياً في متصفحك بدون الحاجة لأي سيرفر.</p>
             <div class="about-stats">
                 <div class="stat-item">
-                    <span class="stat-number">32+</span>
+                    <span class="stat-number">38+</span>
                     <span class="stat-label" data-i18n="statTools">أداة فورية</span>
                 </div>
                 <div class="stat-item">
@@ -4399,6 +4549,299 @@
         </div>
     </div>
 
+    <!-- Modal 33: Smart File Explainer — Study Room layout -->
+    <div class="modal-overlay" id="modal33">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal33')">&times;</button>
+            <div class="modal-title" data-i18n="t33Title">شارح ومحلل الملفات الذكي</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="expLoadSample()">مثال ملف جاهز</button>
+                    <button type="button" class="mini-bar-btn" onclick="expReset()">مسح</button>
+                </div>
+
+                <!-- Step 1: Upload -->
+                <div id="expDropZone" onclick="document.getElementById('expFileInput').click()" ondragover="event.preventDefault(); this.style.borderColor='var(--gold)';" ondragleave="this.style.borderColor='var(--border)';" ondrop="expHandleDrop(event)" style="border:2px dashed var(--border); border-radius:14px; padding:18px; text-align:center; cursor:pointer; background:rgba(255,255,255,0.02); margin-bottom:10px; transition:border-color 0.2s;">
+                    <div style="font-size:1.6rem; margin-bottom:4px;">📂</div>
+                    <div style="font-weight:700; font-size:0.98rem;">اسحب ملف المحاضرة أو صورة المسألة هنا، أو اضغط للاختيار</div>
+                    <div id="expFileMeta" style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">يدعم: PDF, DOCX, TXT, MD, CSV, JSON, كود برمجي، وصور المسائل (PNG, JPG, WEBP)</div>
+                    <input type="file" id="expFileInput" accept="image/*,.pdf,.docx,.txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.xml,.yaml,.yml,.sql,.js,.py,.css,.ts,.log" onchange="expHandleUpload(event)" style="display:none;">
+                </div>
+                <div id="expImgPreviewWrap" style="display:none; margin-bottom:10px; text-align:center; background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:12px; padding:10px;">
+                    <img id="expImgPreview" alt="معاينة الصورة" style="max-width:100%; max-height:220px; border-radius:8px;">
+                </div>
+
+                <details class="exp-details">
+                    <summary>✍️ أو الصق نصاً مباشرة</summary>
+                    <textarea class="tool-input" id="expRawInput" style="margin-top:8px; min-height:90px; margin-bottom:0;" oninput="expAnalyzeText(this.value, 'text', 'نص مباشر')" placeholder="الصق أي نص / مقال / كود / بيانات هنا ليتم تحليله وشرحه فوراً..."></textarea>
+                </details>
+
+                <details class="exp-details">
+                    <summary>⚙️ الإعدادات واللغة والذكاء العميق (اختياري)</summary>
+                    <div class="color-row" style="margin:10px 0 8px;">
+                        <div style="flex:1; min-width:200px;">
+                            <label class="tool-label" for="expLang">لغة وأسلوب الشرح:</label>
+                            <select id="expLang" class="tool-select" style="margin-bottom:0;" onchange="expRefreshAll()">
+                                <option value="ar">العربية (أسلوب أستاذ يشرح ببساطة)</option>
+                                <option value="en">English (Human Tutor Style)</option>
+                            </select>
+                        </div>
+                        <div style="flex:2; min-width:240px;">
+                            <label class="tool-label" for="expApiKey">مفتاح Gemini المجاني (من Google AI Studio):</label>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <input type="password" id="expApiKey" class="tool-input" style="min-height:42px; margin-bottom:0; flex:1; min-width:180px; direction:ltr;" placeholder="AIza... (ينحفظ بمتصفحك فقط)" onchange="expSaveKey()">
+                                <button type="button" class="mini-bar-btn" style="border-color:var(--gold); color:var(--gold);" onclick="expAiExplainFull()">✨ اشرحلي كأنك بشر</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.7;">بدون مفتاح يشتغل الشرح المحلي المبسّط تلقائياً. مع المفتاح يتحول لأستاذ حقيقي يقرأ الصور والمسائل ويجاوب على أي سؤال.</div>
+                </details>
+
+                <div class="exp-chips">
+                    <span class="exp-chip">📄 <span>النوع</span> <strong id="expStatType">—</strong></span>
+                    <span class="exp-chip">🔤 <span>الكلمات</span> <strong id="expStatWords">0</strong></span>
+                    <span class="exp-chip">🧩 <span>الأقسام</span> <strong id="expStatUnits">0</strong></span>
+                    <span class="exp-chip">⏱️ <span>القراءة</span> <strong id="expStatTime">0 د</strong></span>
+                </div>
+
+                <!-- Step 2: Study room -->
+                <div class="exp-grid">
+                    <div class="exp-card">
+                        <div class="exp-card-head">
+                            <strong>🎬 شرح فيديو تفاعلي</strong>
+                            <span id="expVideoSlideInfo">المشهد 0 من 0</span>
+                        </div>
+                        <canvas id="expVideoCanvas" width="960" height="540" style="width:100%; aspect-ratio:16/9; background:#090612; border-radius:12px; border:1px solid var(--border); display:block;"></canvas>
+                        <div class="exp-transport">
+                            <button type="button" class="exp-btn-main" onclick="expVideoPlay()">▶️ تشغيل بالصوت</button>
+                            <button type="button" class="mini-bar-btn" onclick="expVideoPause()">⏸️</button>
+                            <button type="button" class="mini-bar-btn" onclick="expVideoStep(-1)">⏮️</button>
+                            <button type="button" class="mini-bar-btn" onclick="expVideoStep(1)">⏭️</button>
+                            <select id="expVideoPace" class="tool-select" style="width:auto; min-width:130px; margin-bottom:0; padding:6px 10px; font-size:0.8rem;" title="سرعة الشرح">
+                                <option value="slow" selected>🐢 بطيء (مفصّل)</option>
+                                <option value="normal">⚖️ متوسط</option>
+                                <option value="fast">⚡ سريع</option>
+                            </select>
+                            <button type="button" class="mini-bar-btn" onclick="expVideoExport()">⬇️ تحميل الفيديو</button>
+                        </div>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-tabs">
+                            <button type="button" class="exp-tab-btn active" data-exptab="sum" onclick="expShowTab('sum')">💡 الشرح</button>
+                            <button type="button" class="exp-tab-btn" data-exptab="steps" onclick="expShowTab('steps')">📖 خطوة بخطوة</button>
+                            <button type="button" class="exp-tab-btn" data-exptab="ask" onclick="expShowTab('ask')">💬 اسأل</button>
+                        </div>
+
+                        <div class="exp-pane active" id="expPane-sum">
+                            <div class="tool-output exp-out" id="expSummaryOut"></div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                                <button type="button" class="mini-bar-btn" onclick="copyText('expSummaryOut', 'status33')">📋 نسخ الشرح</button>
+                                <button type="button" class="mini-bar-btn" onclick="expSpeakSummary()">🔊 استمع</button>
+                                <button type="button" class="mini-bar-btn" onclick="expStopSpeak()">⏹️ إيقاف</button>
+                                <button type="button" class="mini-bar-btn" onclick="expCopyAiPrompt()">🤖 برومبت جاهز</button>
+                            </div>
+                        </div>
+
+                        <div class="exp-pane" id="expPane-steps">
+                            <div class="exp-card-head" style="margin-bottom:8px;">
+                                <span id="expStepCounter">القسم 0 من 0</span>
+                                <label style="font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
+                                    <input type="checkbox" id="expAutoSpeak"> قراءة صوتية تلقائية
+                                </label>
+                            </div>
+                            <div class="tool-output exp-out" id="expStepOut" style="max-height:260px;"></div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                                <button type="button" class="mini-bar-btn" onclick="expStepMove(-1)">➡️ السابق</button>
+                                <button type="button" class="exp-btn-main" style="padding:6px 14px;" onclick="expStepMove(1)">⬅️ اشرح التالي</button>
+                                <button type="button" class="mini-bar-btn" onclick="expSpeak()">🔊 استمع</button>
+                                <button type="button" class="mini-bar-btn" onclick="expStopSpeak()">⏹️</button>
+                            </div>
+                        </div>
+
+                        <div class="exp-pane" id="expPane-ask">
+                            <label class="tool-label" for="expQuestion">اسأل المعلم عن أي شيء بالملف:</label>
+                            <div style="display:flex; gap:8px;">
+                                <input type="text" id="expQuestion" class="tool-input" style="min-height:44px; margin-bottom:0; flex:1;" placeholder="مثال: اشرحلي الفكرة ببساطة، ما هي النتائج؟..." onkeydown="if(event.key==='Enter'){ expAskFile(); expShowTab('sum'); }">
+                                <button type="button" class="exp-btn-main" onclick="expAskFile(); expShowTab('sum');">اسأل</button>
+                            </div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:8px; line-height:1.7;">الجواب يظهر في تبويب «الشرح». مع مفتاح Gemini تحصل على جواب بشري كامل، وبدونه يطلعلك الأقرب من نص الملف.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-msg" id="status33"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 34: Volumetric Reserves (STOIIP / GIIP) -->
+    <div class="modal-overlay" id="modal34">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal34')">&times;</button>
+            <div class="modal-title" data-i18n="t34Title">حاسبة الاحتياطي الحجمي (STOIIP / GIIP)</div>
+            <div class="tool-content">
+                <label class="tool-label" for="v34Mode">نوع المكمن:</label>
+                <select id="v34Mode" class="tool-select" onchange="volRun()">
+                    <option value="oil">نفط — STOIIP (وحدات حقلية: acre • ft • STB)</option>
+                    <option value="gas">غاز — GIIP (وحدات حقلية: acre • ft • scf)</option>
+                </select>
+                <div class="color-row">
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v34A">المساحة A (acre):</label><input type="number" id="v34A" class="tool-input" value="640" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v34H">السمك الصافي h (ft):</label><input type="number" id="v34H" class="tool-input" value="50" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v34Phi">المسامية φ (%):</label><input type="number" id="v34Phi" class="tool-input" value="20" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v34Sw">التشبع المائي Sw (%):</label><input type="number" id="v34Sw" class="tool-input" value="25" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="color-row" id="v34OilBox" style="margin-top:10px;">
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v34Boi">معامل حجم التكوين Boi (bbl/STB):</label><input type="number" id="v34Boi" class="tool-input" value="1.25" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="color-row" id="v34GasBox" style="margin-top:10px; display:none;">
+                    <div style="flex:1; min-width:110px;"><label class="tool-label" for="v34P">الضغط p (psia):</label><input type="number" id="v34P" class="tool-input" value="3000" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:110px;"><label class="tool-label" for="v34T">الحرارة T (°F):</label><input type="number" id="v34T" class="tool-input" value="200" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:110px;"><label class="tool-label" for="v34Z">معامل انضغاطية z:</label><input type="number" id="v34Z" class="tool-input" value="0.85" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v34Bg">أو أدخل Bgi مباشرة (ft³/scf):</label><input type="number" id="v34Bg" class="tool-input" step="any" placeholder="اختياري" oninput="volRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="color-row" style="margin:10px 0 14px;">
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v34Rf">معامل الاستخلاص RF (%):</label><input type="number" id="v34Rf" class="tool-input" value="30" step="any" oninput="volRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="mini-stat"><strong id="v34R1">—</strong><span id="v34L1">—</span></div>
+                    <div class="mini-stat"><strong id="v34R2">—</strong><span id="v34L2">—</span></div>
+                    <div class="mini-stat"><strong id="v34R3">—</strong><span id="v34L3">—</span></div>
+                    <div class="mini-stat"><strong id="v34R4">—</strong><span id="v34L4">—</span></div>
+                </div>
+                <div class="tool-output" id="v34Out" style="white-space:pre-wrap; line-height:1.8; font-size:0.9rem; direction:ltr; text-align:left;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 35: Vogel IPR -->
+    <div class="modal-overlay" id="modal35">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal35')">&times;</button>
+            <div class="modal-title" data-i18n="t35Title">منحنى IPR بطريقة Vogel</div>
+            <div class="tool-content">
+                <div class="color-row">
+                    <div style="flex:1; min-width:130px;"><label class="tool-label" for="v35Pr">ضغط المكمن المتوسط Pr (psi):</label><input type="number" id="v35Pr" class="tool-input" value="3000" step="any" oninput="vogelRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:130px;"><label class="tool-label" for="v35Pt">ضغط القاع بالاختبار Pwf (psi):</label><input type="number" id="v35Pt" class="tool-input" value="2000" step="any" oninput="vogelRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:130px;"><label class="tool-label" for="v35Qt">معدل الاختبار q (STB/d):</label><input type="number" id="v35Qt" class="tool-input" value="500" step="any" oninput="vogelRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="color-row" style="margin:10px 0 14px;">
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v35Pwf">أريد الإنتاج عند Pwf (psi):</label><input type="number" id="v35Pwf" class="tool-input" value="1000" step="any" oninput="vogelRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v35QTarget">أو: أريد Pwf عند إنتاج q (STB/d):</label><input type="number" id="v35QTarget" class="tool-input" step="any" placeholder="اختياري" oninput="vogelRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="mini-stat"><strong id="v35R1">—</strong><span>q<sub>max</sub> = AOF (STB/d)</span></div>
+                    <div class="mini-stat"><strong id="v35R2">—</strong><span>q عند Pwf المطلوب (STB/d)</span></div>
+                    <div class="mini-stat"><strong id="v35R3">—</strong><span>Pwf عند q المطلوب (psi)</span></div>
+                    <div class="mini-stat"><strong id="v35R4">—</strong><span>q/q<sub>max</sub> للاختبار</span></div>
+                </div>
+                <div id="v35Svg" style="margin-bottom:12px;"></div>
+                <div class="tool-output" id="v35Out" style="white-space:pre-wrap; line-height:1.7; font-size:0.86rem; direction:ltr; text-align:left; max-height:260px; overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 36: Oil PVT (Standing + Beggs-Robinson) -->
+    <div class="modal-overlay" id="modal36">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal36')">&times;</button>
+            <div class="modal-title" data-i18n="t36Title">خواص PVT للنفط (Standing)</div>
+            <div class="tool-content">
+                <div class="color-row">
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v36Api">كثافة النفط °API:</label><input type="number" id="v36Api" class="tool-input" value="30" step="any" oninput="pvtRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v36Gg">الكثافة النوعية للغاز γg:</label><input type="number" id="v36Gg" class="tool-input" value="0.75" step="any" oninput="pvtRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:120px;"><label class="tool-label" for="v36T">حرارة المكمن T (°F):</label><input type="number" id="v36T" class="tool-input" value="180" step="any" oninput="pvtRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="color-row" style="margin:10px 0 14px;">
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v36Rsb">نسبة الغاز للنفط عند الفقاعة Rsb (scf/STB):</label><input type="number" id="v36Rsb" class="tool-input" value="500" step="any" oninput="pvtRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="v36P">الضغط المطلوب p (psia):</label><input type="number" id="v36P" class="tool-input" value="2000" step="any" oninput="pvtRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="mini-stat"><strong id="v36R1">—</strong><span>P<sub>b</sub> (psia)</span></div>
+                    <div class="mini-stat"><strong id="v36R2">—</strong><span>R<sub>s</sub> عند p (scf/STB)</span></div>
+                    <div class="mini-stat"><strong id="v36R3">—</strong><span>B<sub>o</sub> عند p (bbl/STB)</span></div>
+                    <div class="mini-stat"><strong id="v36R4">—</strong><span>μ<sub>o</sub> عند p (cP)</span></div>
+                </div>
+                <div class="tool-output" id="v36Out" style="white-space:pre-wrap; line-height:1.75; font-size:0.86rem; direction:ltr; text-align:left; max-height:340px; overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 37: GPA Calculator -->
+    <div class="modal-overlay" id="modal37">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal37')">&times;</button>
+            <div class="modal-title" data-i18n="t37Title">حاسبة المعدل الفصلي والتراكمي</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="gpaAddRow()">➕ إضافة مادة</button>
+                    <button type="button" class="mini-bar-btn" onclick="gpaReset()">مسح</button>
+                </div>
+                <div id="g37Rows"></div>
+                <div class="color-row" style="margin:10px 0 14px;">
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="g37PrevAvg">معدلك التراكمي السابق (اختياري):</label><input type="number" id="g37PrevAvg" class="tool-input" step="any" placeholder="مثلاً 75" oninput="gpaRun()" style="margin-bottom:0;"></div>
+                    <div style="flex:1; min-width:150px;"><label class="tool-label" for="g37PrevUnits">عدد الوحدات المنجزة سابقاً:</label><input type="number" id="g37PrevUnits" class="tool-input" step="any" placeholder="مثلاً 60" oninput="gpaRun()" style="margin-bottom:0;"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="mini-stat"><strong id="g37Avg">—</strong><span>المعدل الفصلي</span></div>
+                    <div class="mini-stat"><strong id="g37Class">—</strong><span>التقدير</span></div>
+                    <div class="mini-stat"><strong id="g37Units">—</strong><span>مجموع الوحدات</span></div>
+                    <div class="mini-stat"><strong id="g37Cum">—</strong><span>المعدل التراكمي الجديد</span></div>
+                </div>
+                <div class="tool-output" id="g37Out" style="white-space:pre-wrap; line-height:1.8; font-size:0.9rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 38: Math Solver & Function Plotter -->
+    <div class="modal-overlay" id="modal38">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal38')">&times;</button>
+            <div class="modal-title" data-i18n="t38Title">حاسبة الرياضيات وراسم الدوال</div>
+            <div class="tool-content">
+                <div class="exp-tabs">
+                    <button type="button" class="exp-tab-btn active" data-m38tab="plot" onclick="mathTab('plot')">📈 راسم الدوال</button>
+                    <button type="button" class="exp-tab-btn" data-m38tab="quad" onclick="mathTab('quad')">x² تربيعية</button>
+                    <button type="button" class="exp-tab-btn" data-m38tab="sys" onclick="mathTab('sys')">≣ أنظمة خطية</button>
+                </div>
+
+                <div class="exp-pane active" id="m38Pane-plot">
+                    <label class="tool-label" for="m38Expr">الدالة f(x) — استخدم x و + - * / ^ ودوال sin cos tan sqrt ln log exp abs وثوابت pi و e (الزوايا بالراديان):</label>
+                    <input type="text" id="m38Expr" class="tool-input" value="x^2-4" oninput="mathPlotRun()" style="min-height:46px; direction:ltr; text-align:left; font-family:Consolas,monospace; margin-bottom:10px;">
+                    <div class="color-row" style="margin-bottom:12px;">
+                        <div style="flex:1; min-width:100px;"><label class="tool-label" for="m38Xmin">x من:</label><input type="number" id="m38Xmin" class="tool-input" value="-5" step="any" oninput="mathPlotRun()" style="margin-bottom:0;"></div>
+                        <div style="flex:1; min-width:100px;"><label class="tool-label" for="m38Xmax">x إلى:</label><input type="number" id="m38Xmax" class="tool-input" value="5" step="any" oninput="mathPlotRun()" style="margin-bottom:0;"></div>
+                        <div style="flex:1; min-width:100px;"><label class="tool-label" for="m38X0">احسب عند x =</label><input type="number" id="m38X0" class="tool-input" value="3" step="any" oninput="mathPlotRun()" style="margin-bottom:0;"></div>
+                    </div>
+                    <div id="m38Svg" style="margin-bottom:12px;"></div>
+                    <div class="tool-output" id="m38PlotOut" style="white-space:pre-wrap; line-height:1.8; font-size:0.9rem; direction:ltr; text-align:left;"></div>
+                </div>
+
+                <div class="exp-pane" id="m38Pane-quad">
+                    <div style="direction:ltr; text-align:center; font-weight:700; margin-bottom:10px;">ax² + bx + c = 0</div>
+                    <div class="color-row" style="margin-bottom:12px;">
+                        <div style="flex:1; min-width:90px;"><label class="tool-label" for="m38A">a:</label><input type="number" id="m38A" class="tool-input" value="1" step="any" oninput="mathQuadRun()" style="margin-bottom:0;"></div>
+                        <div style="flex:1; min-width:90px;"><label class="tool-label" for="m38B">b:</label><input type="number" id="m38B" class="tool-input" value="-3" step="any" oninput="mathQuadRun()" style="margin-bottom:0;"></div>
+                        <div style="flex:1; min-width:90px;"><label class="tool-label" for="m38C">c:</label><input type="number" id="m38C" class="tool-input" value="2" step="any" oninput="mathQuadRun()" style="margin-bottom:0;"></div>
+                    </div>
+                    <div class="tool-output" id="m38QuadOut" style="white-space:pre-wrap; line-height:1.8; font-size:0.92rem; direction:ltr; text-align:left;"></div>
+                </div>
+
+                <div class="exp-pane" id="m38Pane-sys">
+                    <label class="tool-label" for="m38N">عدد المجاهيل:</label>
+                    <select id="m38N" class="tool-select" onchange="mathBuildSys()" style="max-width:200px;">
+                        <option value="2">2 (x, y)</option>
+                        <option value="3" selected>3 (x, y, z)</option>
+                        <option value="4">4 (x1..x4)</option>
+                    </select>
+                    <div id="m38SysGrid" style="direction:ltr; margin-bottom:12px;"></div>
+                    <div class="tool-output" id="m38SysOut" style="white-space:pre-wrap; line-height:1.8; font-size:0.9rem; direction:ltr; text-align:left;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Settings Modal -->
     <div class="modal-overlay" id="modalSettings">
         <div class="modal">
@@ -4519,6 +4962,16 @@
             ar: {
                 brandName: 'علي جبار',
                 searchPlaceholder: 'ابحث عن أداة...',
+                heroPill: '⚡ 38+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
+                dockDca: '📈 محلل تناقص الإنتاج',
+                dockConv: '🔄 محوّل الملفات الشامل',
+                dockCad: '🧊 عارض 3D / CAD',
+                dockDraw: '🎨 ارسم وتعلّم',
+                dockReports: '⏳ منشئ التقارير (قريباً)',
+                metTools: 'أداة هندسية ورقمية',
+                metSpeed: 'معالجة فورية محلية',
+                metPrivacy: 'خصوصية ملفاتك',
+                metLang: 'ثنائي اللغة',
                 heroTitleHTML: 'مرحباً بك في موقع <span class="highlight">علي جبار</span>',
                 heroSubtitle: 'أدوات رقمية احترافية تعمل 100% محلياً بدون سيرفر أو إنترنت، لتعديل النصوص، إنشاء رموز QR، ضغط الصور، وتحويلها إلى PDF بسهولة تامة.',
                 exploreBtn: 'استكشف الأدوات',
@@ -4616,6 +5069,18 @@
                 dlExportJpg: '📷 تحميل الرسمة المكتملة (JPG)',
                 dlShareBtn: '📤 مشاركة الرسمة النهائية',
                 dlExportPdf: '📄 تصدير عملية الرسم كاملة (PDF)',
+                t34Title: 'حاسبة الاحتياطي الحجمي (STOIIP / GIIP)',
+                t34Desc: 'احسب النفط أو الغاز الموجود بالمكمن والاحتياطي القابل للاستخراج من المساحة والسمك والمسامية والتشبع.',
+                t35Title: 'منحنى IPR بطريقة Vogel',
+                t35Desc: 'ارسم أداء الإنتاج للبئر واحسب أقصى إنتاج (AOF) والإنتاج عند أي ضغط قاع من اختبار واحد.',
+                t36Title: 'خواص PVT للنفط (Standing)',
+                t36Desc: 'احسب ضغط الفقاعة Pb وذوبانية الغاز Rs ومعامل الحجم Bo واللزوجة بمعادلات Standing و Beggs-Robinson.',
+                t37Title: 'حاسبة المعدل الفصلي والتراكمي',
+                t37Desc: 'احسب معدلك الفصلي والتراكمي حسب الوحدات والدرجات من 100 مع التقدير (امتياز، جيد جداً...).',
+                t38Title: 'حاسبة الرياضيات وراسم الدوال',
+                t38Desc: 'حل المعادلة التربيعية وأنظمة المعادلات الخطية وارسم أي دالة مع الجذور والمشتقة والتكامل.',
+                t33Title: 'شارح ومحلل الملفات الذكي',
+                t33Desc: 'ارفع أي ملف (PDF, Word, CSV, JSON, كود أو نص) ليقوم بتلخيصه وشرحه خطوة بخطوة مع قراءة صوتية والبحث بداخله.',
                 t19Title: 'عارض CAD و 3D المتفكك',
                 t19Desc: 'اعرض نماذج STL/OBJ/PLY/3MF وSTEP/IGES، فكّك الأجزاء (Exploded View)، اعرض شجرة القطع وقس المسافات.',
                 cadSample1: 'نموذج: محرك سيرفو وحامل',
@@ -4662,6 +5127,16 @@
             en: {
                 brandName: 'Ali Jabbar',
                 searchPlaceholder: 'Search for a tool...',
+                heroPill: '⚡ 38+ pro tools • 100% local & private • no server',
+                dockDca: '📈 Decline Curve Analyzer',
+                dockConv: '🔄 Universal File Converter',
+                dockCad: '🧊 3D / CAD Viewer',
+                dockDraw: '🎨 Draw & Learn',
+                dockReports: '⏳ Report Builder (Soon)',
+                metTools: 'engineering & digital tools',
+                metSpeed: 'instant local processing',
+                metPrivacy: 'privacy for your files',
+                metLang: 'bilingual',
                 heroTitleHTML: 'Welcome to <span class="highlight">Ali Jabbar</span>',
                 heroSubtitle: 'Professional digital tools running 100% locally with zero server — edit text, generate Wi-Fi/vCard QR codes, edit images, and build PDFs effortlessly.',
                 exploreBtn: 'Explore Tools',
@@ -4759,6 +5234,18 @@
                 dlExportJpg: '📷 Export Completed Drawing (JPG)',
                 dlShareBtn: '📤 Share Final Drawing',
                 dlExportPdf: '📄 Export Complete Process (PDF)',
+                t34Title: 'Volumetric Reserves (STOIIP / GIIP)',
+                t34Desc: 'Compute oil/gas in place and recoverable reserves from area, thickness, porosity and saturation.',
+                t35Title: 'Vogel IPR Curve',
+                t35Desc: 'Plot well inflow performance, AOF and the rate at any flowing pressure from a single test.',
+                t36Title: 'Oil PVT Properties (Standing)',
+                t36Desc: 'Bubble point Pb, solution GOR Rs, formation volume factor Bo and viscosity via Standing and Beggs-Robinson.',
+                t37Title: 'GPA / Average Calculator',
+                t37Desc: 'Semester and cumulative average from units and grades out of 100, with the grade description.',
+                t38Title: 'Math Solver & Function Plotter',
+                t38Desc: 'Solve quadratics and linear systems, and plot any function with roots, derivative and integral.',
+                t33Title: 'Smart File Explainer & Reader',
+                t33Desc: 'Upload any file (PDF, Word, CSV, JSON, Code or Text) to get an instant breakdown, step-by-step explanation & voice reading.',
                 t19Title: '3D & Exploded CAD Viewer',
                 t19Desc: 'View STL/OBJ/PLY/3MF & STEP/IGES assemblies with Exploded View slider, parts tree, distance measurement & PNG capture.',
                 cadSample1: 'Sample: Servo & Mount',
@@ -5016,6 +5503,12 @@
             if (modalId === 'modal31') { petRunLog(); }
             if (modalId === 'modal22') ucInitUi();
             if (modalId === 'modal32') { dcaSyncModelUi(); dcaRun(); }
+            if (modalId === 'modal33') { expInitUi(); }
+            if (modalId === 'modal34') { volRun(); }
+            if (modalId === 'modal35') { vogelRun(); }
+            if (modalId === 'modal36') { pvtRun(); }
+            if (modalId === 'modal37') { gpaInit(); }
+            if (modalId === 'modal38') { mathInit(); }
         }
 
         function closeModal(modalId) {
@@ -10410,9 +10903,1392 @@
             img.src = url;
         }
 
+        /* ===================== Tool 33: Smart File Explainer & Step-by-Step Reader ===================== */
+        const expState = {
+            text: '',
+            kind: 'text',
+            name: '',
+            sections: [],
+            stepIdx: 0,
+            imageBase64: '',
+            imageMime: ''
+        };
+
+        function ensurePdfJs() {
+            if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+                s.onload = () => {
+                    if (window.pdfjsLib) {
+                        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                        resolve(window.pdfjsLib);
+                    } else reject(new Error('تعذر تحميل قارئ PDF'));
+                };
+                s.onerror = () => reject(new Error('تعذر الاتصال لتحميل مكتبة قراءة PDF'));
+                document.head.appendChild(s);
+            });
+        }
+
+        function expLoadSample() {
+            const sample = '# تقرير تقييم بئر نفطي AJ-12\n\n' +
+                '## 1. ملخص البيانات المكمنية\n' +
+                'يقع البئر في تكوين الحجر الجيري على عمق 8,450 قدم. أظهرت قياسات المجسات أن المسامية المتوسطة تبلغ 19.4% والنفاذية 145 ملي دارسي.\n\n' +
+                '## 2. نتائج اختبار الإنتاج\n' +
+                'تم تسجيل معدل إنتاج أولي يبلغ 1,620 برميل/يوم مع نسبة ماء منخفضة أقل من 3% وضغط قاع بئر مستقر.\n\n' +
+                '## 3. التوصيات الهندسية\n' +
+                'يوصى بالاستمرار على معدل الإنتاج الحالي ومراقبة تناقص الضغط الشهري لتحديد وقت الحقن المائي.';
+            document.getElementById('expRawInput').value = sample;
+            document.getElementById('expFileMeta').textContent = 'مثال جاهز: تقرير بئر نفطي AJ-12';
+            expAnalyzeText(sample, 'md', 'AJ-12-Report.md');
+            setStatus('status33', 'تم تحميل وتحليل المثال بنجاح ✓', true);
+        }
+
+        function expReset() {
+            expStopSpeak();
+            expState.text = '';
+            expState.sections = [];
+            expState.stepIdx = 0;
+            expState.imageBase64 = '';
+            expState.imageMime = '';
+            expVideoPause();
+            expVideoState.slides = [];
+            expVideoDrawFrame(0, 1);
+            document.getElementById('expImgPreviewWrap').style.display = 'none';
+            document.getElementById('expImgPreview').removeAttribute('src');
+            document.getElementById('expFileInput').value = '';
+            document.getElementById('expRawInput').value = '';
+            document.getElementById('expQuestion').value = '';
+            document.getElementById('expSummaryOut').textContent = '';
+            document.getElementById('expStepOut').textContent = '';
+            document.getElementById('expStepCounter').textContent = 'القسم 0 من 0';
+            document.getElementById('expStatType').textContent = '—';
+            document.getElementById('expStatWords').textContent = '0';
+            document.getElementById('expStatUnits').textContent = '0';
+            document.getElementById('expStatTime').textContent = '0 د';
+            document.getElementById('expFileMeta').textContent = 'يدعم: PDF, DOCX, TXT, MD, CSV, JSON, HTML, XML, YAML, SQL, JS, PY';
+            setStatus('status33', '');
+        }
+
+        function expHandleDrop(e) {
+            e.preventDefault();
+            const dz = document.getElementById('expDropZone');
+            if (dz) dz.style.borderColor = 'var(--border)';
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length) expHandleUpload({ target: { files } });
+        }
+
+        async function expHandleUpload(e) {
+            const file = e && e.target && e.target.files && e.target.files[0];
+            if (!file) return;
+            const ext = (file.name.split('.').pop() || 'txt').toLowerCase();
+            const kb = (file.size / 1024).toFixed(1);
+            document.getElementById('expFileMeta').textContent = `${file.name} (${kb} KB)`;
+            expState.imageBase64 = '';
+            expState.imageMime = '';
+            expVideoPause();
+            expVideoState.slides = [];
+            expVideoDrawFrame(0, 1);
+            document.getElementById('expImgPreviewWrap').style.display = 'none';
+            setStatus('status33', 'جاري قراءة وتحليل الملف...', true);
+
+            try {
+                if (file.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif'].includes(ext)) {
+                    const dataUrl = await new Promise((res, rej) => {
+                        const r = new FileReader();
+                        r.onload = () => res(r.result);
+                        r.onerror = () => rej(new Error('تعذر قراءة الصورة'));
+                        r.readAsDataURL(file);
+                    });
+                    const commaIdx = dataUrl.indexOf(',');
+                    expState.imageBase64 = dataUrl.slice(commaIdx + 1);
+                    expState.imageMime = file.type || 'image/png';
+                    expState.kind = 'image';
+                    expState.name = file.name;
+                    expState.text = `[صورة: ${file.name}]`;
+                    expState.sections = [];
+                    document.getElementById('expImgPreview').src = dataUrl;
+                    document.getElementById('expImgPreviewWrap').style.display = 'block';
+                    document.getElementById('expStatType').textContent = ext.toUpperCase();
+                    document.getElementById('expStatWords').textContent = 'صورة';
+                    document.getElementById('expStatUnits').textContent = '1';
+                    document.getElementById('expStatTime').textContent = 'فوري';
+                    document.getElementById('expStepCounter').textContent = 'صورة جاهزة للشرح';
+                    document.getElementById('expStepOut').textContent = '📷 الصورة محمّلة وجاهزة — اضغط "✨ اشرحلي كأنك بشر" أو اكتب سؤالك عن المسألة بالصورة.';
+
+                    const key = (document.getElementById('expApiKey') && document.getElementById('expApiKey').value || '').trim();
+                    if (key) {
+                        await expAiExplainFull();
+                    } else {
+                        document.getElementById('expSummaryOut').textContent =
+                            `📷 تم تحميل الصورة "${file.name}" بنجاح.\n\n` +
+                            `لشرح وحل المسائل أو الرسوم الموجودة داخل الصورة خطوة بخطوة كأنك ويه أستاذ:\n` +
+                            `• افتح "🤖 تفعيل الذكاء البشري العميق" فوك وحط مفتاح Gemini المجاني (ينحفظ بمتصفحك)، وبعدها اضغط "✨ اشرحلي كأنك بشر" أو اكتب سؤالك.\n` +
+                            `• بدون مفتاح، المتصفح وحده ما يقدر يقرأ خط اليد أو المعادلات من الصورة محلياً.`;
+                        setStatus('status33', 'تم تحميل الصورة — فعّل مفتاح Gemini المجاني لشرح المسائل داخلها ✓', true);
+                    }
+                    return;
+                }
+
+                let text = '';
+                let kind = ext;
+                if (ext === 'pdf') {
+                    const pdfjs = await ensurePdfJs();
+                    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+                    const pages = [];
+                    for (let p = 1; p <= pdf.numPages; p++) {
+                        const page = await pdf.getPage(p);
+                        const tc = await page.getTextContent();
+                        const line = tc.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+                        pages.push(`## صفحة ${p}\n${line}`);
+                    }
+                    text = pages.join('\n\n');
+                } else if (ext === 'docx') {
+                    const map = await readZipEntriesTextMap(await file.arrayBuffer(), n => n === 'word/document.xml');
+                    const xmlStr = map['word/document.xml'];
+                    if (!xmlStr) throw new Error('لم يتم العثور على محتوى DOCX');
+                    const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+                    const paras = [];
+                    doc.querySelectorAll('p').forEach(p => {
+                        const t = Array.from(p.querySelectorAll('t')).map(x => x.textContent).join('').trim();
+                        if (t) paras.push(t);
+                    });
+                    text = paras.join('\n\n');
+                } else {
+                    text = await file.text();
+                }
+
+                if (!text.trim()) throw new Error('الملف لا يحتوي على نص قابل للقراءة');
+                document.getElementById('expRawInput').value = text.slice(0, 50000);
+                expAnalyzeText(text, kind, file.name);
+                setStatus('status33', `تم تحليل وشرح ${file.name} بنجاح ✓`, true);
+            } catch (err) {
+                setStatus('status33', err.message || 'تعذر قراءة الملف', false);
+            }
+        }
+
+        function expSplitSections(text, kind) {
+            const trimmed = (text || '').trim();
+            if (!trimmed) return [];
+
+            // Heading-based split (Markdown / PDF pages)
+            const headingBlocks = trimmed.split(/\n(?=#{1,3}\s+)/g).map(s => s.trim()).filter(Boolean);
+            if (headingBlocks.length > 1) return headingBlocks;
+
+            // Paragraph-based grouping (~900 chars per section)
+            const paras = trimmed.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
+            const sections = [];
+            let buf = '';
+            for (const p of paras) {
+                if ((buf + '\n\n' + p).length > 900 && buf) {
+                    sections.push(buf);
+                    buf = p;
+                } else {
+                    buf = buf ? (buf + '\n\n' + p) : p;
+                }
+            }
+            if (buf) sections.push(buf);
+            if (sections.length === 1 && sections[0].length > 1200) {
+                const lines = sections[0].split(/\r?\n/);
+                const out = [];
+                for (let i = 0; i < lines.length; i += 18) {
+                    out.push(lines.slice(i, i + 18).join('\n'));
+                }
+                return out;
+            }
+            return sections;
+        }
+
+        function expTopKeywords(text, limit = 7) {
+            const stop = new Set(['the','and','for','with','that','this','from','are','was','were','have','has','into','your','you','can','not','but','all','use','من','في','على','إلى','عن','أن','إن','هذا','هذه','التي','الذي','مع','تم','بعد','قبل','أو','كما','عند','هو','هي','كان','ما','لا','كل','بين','خلال']);
+            const words = (text.toLowerCase().match(/[\p{L}\p{N}_]{3,}/gu) || []);
+            const freq = {};
+            for (const w of words) {
+                if (stop.has(w) || /^\d+$/.test(w)) continue;
+                freq[w] = (freq[w] || 0) + 1;
+            }
+            return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, limit).map(e => `${e[0]} (${e[1]})`);
+        }
+
+        const EXP_KEY_STORAGE = 'aj_gemini_key_v1';
+
+        function expShowTab(name) {
+            document.querySelectorAll('.exp-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-exptab') === name));
+            document.querySelectorAll('.exp-pane').forEach(p => p.classList.toggle('active', p.id === 'expPane-' + name));
+        }
+
+        function expInitUi() {
+            const inp = document.getElementById('expApiKey');
+            if (inp) {
+                try { inp.value = localStorage.getItem(EXP_KEY_STORAGE) || ''; } catch (_) {}
+            }
+        }
+
+        function expSaveKey() {
+            const inp = document.getElementById('expApiKey');
+            if (!inp) return;
+            try { localStorage.setItem(EXP_KEY_STORAGE, inp.value.trim()); } catch (_) {}
+            setStatus('status33', inp.value.trim() ? 'تم حفظ المفتاح بمتصفحك بنجاح ✓' : 'تم مسح المفتاح', true);
+        }
+
+        async function expCallGeminiHuman(promptText) {
+            const key = (document.getElementById('expApiKey') && document.getElementById('expApiKey').value || '').trim();
+            if (!key) return null;
+            const parts = [{ text: promptText }];
+            if (expState.imageBase64) {
+                parts.push({ inlineData: { mimeType: expState.imageMime || 'image/png', data: expState.imageBase64 } });
+            }
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${encodeURIComponent(key)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts }],
+                    generationConfig: { temperature: 0.55, maxOutputTokens: 1400 }
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error((data && data.error && data.error.message) || 'فشل الاتصال بنموذج Gemini');
+            return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || []).map(p => p.text || '').join('\n').trim();
+        }
+
+        async function expAiExplainFull() {
+            if (!expState.text && !expState.imageBase64) { setStatus('status33', 'ارفع ملفاً أو صورة أو الصق نصاً أولاً', false); return; }
+            const lang = document.getElementById('expLang').value === 'en' ? 'English (as a friendly tutor talking to a beginner student, using simple everyday analogies and zero jargon)' : 'العربية بأسلوب أستاذ خصوصي ودود ينزل لمستوى الطالب، يشرح ببساطة شديدة، ويضرب مثالاً واقعياً لكل فكرة أو معادلة';
+            const key = (document.getElementById('expApiKey').value || '').trim();
+            if (!key) { setStatus('status33', 'أدخل مفتاح Gemini المجاني أولاً لتفعيل الشرح البشري العميق', false); return; }
+            setStatus('status33', expState.imageBase64 ? 'المعلم يقرأ المسألة ويبسّطها لك خطوة بخطوة...' : 'المعلم يحوّل المحاضرة إلى شرح مبسّط بمستوى الطالب...', true);
+            try {
+                const prompt = expState.imageBase64
+                    ? `تحدث واشرح باللغة ${lang}. اقرأ المسألة أو الرسم الموجود في هذه الصورة، وانزل لمستوى الطالب: 1) اشرح أولاً شنو المطلوب بالضبط بكلمات بسيطة، 2) وضّح كل خطوة بالحل وليش سويناها، 3) اذكر النتيجة النهائية بشكل واضح.`
+                    : `اشرح باللغة ${lang}. لا تلخّص بشكل جاف ولا تكرر نفس النص! افهم المحاضرة وانزل لمستوى الطالب: وضّح الفكرة الأساسية بكلمات سهلة، اشرح المصطلحات الصعبة بتشبيه من الحياة اليومية، ورتّب الشرح كأنك تشرحله وجهاً لوجه.\n\nمحتوى المحاضرة (${expState.name}):\n` + expState.text.slice(0, 14000);
+                const reply = await expCallGeminiHuman(prompt);
+                document.getElementById('expSummaryOut').textContent = reply;
+
+                // Also build student-level video slides using AI when not an image-only upload
+                if (!expState.imageBase64 && expState.sections.length) {
+                    try {
+                        const slideJson = await expCallGeminiHuman(
+                            `حوّل هذه المحاضرة إلى 4 إلى 6 مشاهد فيديو تعليمية تنزل لمستوى الطالب باللغة ${lang}. أرجع JSON فقط بصيغة مصفوفة [{"title":"عنوان قصير","body":"شرح مبسّط جداً بمثال أو تشبيه من 2-3 جمل فقط"}] بدون أي نص إضافي:\n\n` + expState.text.slice(0, 10000)
+                        );
+                        const m = slideJson && slideJson.match(/\[[\s\S]*\]/);
+                        if (m) {
+                            const parsed = JSON.parse(m[0]);
+                            if (Array.isArray(parsed) && parsed.length) {
+                                expVideoState.slides = parsed.map((s, i) => ({
+                                    title: String(s.title || `المشهد ${i + 1}`),
+                                    badge: `المشهد ${i + 1} من ${parsed.length} • بمستوى الطالب`,
+                                    body: String(s.body || ''),
+                                    spoken: String(s.title || '') + '. ' + String(s.body || '')
+                                }));
+                                expVideoState.idx = 0;
+                                expVideoDrawFrame(0, 1);
+                                const info = document.getElementById('expVideoSlideInfo');
+                                if (info) info.textContent = `المشهد 1 من ${expVideoState.slides.length}`;
+                            }
+                        }
+                    } catch (_) {}
+                }
+                setStatus('status33', 'تم الشرح بمستوى الطالب وتحديث مشاهد الفيديو ✓', true);
+                if (document.getElementById('expAutoSpeak') && document.getElementById('expAutoSpeak').checked) expSpeakSummary();
+            } catch (err) {
+                setStatus('status33', err.message, false);
+            }
+        }
+
+        function expSpeakSummary() {
+            if (!('speechSynthesis' in window)) return;
+            const txt = document.getElementById('expSummaryOut').textContent;
+            if (!txt.trim()) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt.replace(/[📌•📘📊💻🧩🔍🎙️👋✨]/g, ''));
+            u.lang = document.getElementById('expLang').value === 'en' ? 'en-US' : 'ar-SA';
+            u.rate = 0.98;
+            window.speechSynthesis.speak(u);
+        }
+
+        function expExplainSectionText(sec, idx, total, lang) {
+            const isEn = lang === 'en';
+            const lines = sec.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const first = lines[0] || '';
+            const title = first.startsWith('#') ? first.replace(/^#+\s*/, '') : (isEn ? `part ${idx + 1}` : `الجزء ${idx + 1}`);
+            const body = (first.startsWith('#') ? lines.slice(1).join(' ') : lines.join(' ')).trim();
+            const sentences = body.split(/(?<=[.!؟\n])\s+/).filter(Boolean);
+            const preview = sentences.slice(0, 3).join(' ') || body.slice(0, 420);
+
+            if (isEn) {
+                return `🎙️ Let's look at part ${idx + 1} of ${total} (${title}):\n` +
+                    `Here, the main idea is straightforward — ${preview}\n` +
+                    (idx + 1 < total ? `\nClick "Next Section" whenever you're ready and I'll walk you through the next part.` : `\nThat wraps up the final section of this file!`);
+            }
+            return `🎙️ خلّيني أشرحلك الجزء ${idx + 1} من ${total} (${title}):\n` +
+                `الفكرة الأساسية بهذا الجزء بكل بساطة هي إن ${preview}\n` +
+                (idx + 1 < total ? `\nاضغط "اشرح القسم التالي" حتى نكمل للجزء اللي بعده.` : `\nوبهذا نكون خلّصنا آخر جزء من الملف!`);
+        }
+
+        function expAnalyzeText(text, kind, name) {
+            expState.text = text || '';
+            expState.kind = kind || 'text';
+            expState.name = name || 'Document';
+            expState.sections = expSplitSections(expState.text, expState.kind);
+            expState.stepIdx = 0;
+            expRefreshAll();
+        }
+
+        function expRefreshAll() {
+            const text = expState.text.trim();
+            if (!text) return;
+            const lang = document.getElementById('expLang').value;
+            const isEn = lang === 'en';
+            const kind = expState.kind;
+            const words = (text.match(/\S+/g) || []).length;
+            const readMin = Math.max(1, Math.ceil(words / 180));
+
+            document.getElementById('expStatType').textContent = kind.toUpperCase();
+            document.getElementById('expStatWords').textContent = words.toLocaleString();
+            document.getElementById('expStatUnits').textContent = expState.sections.length;
+            document.getElementById('expStatTime').textContent = isEn ? `${readMin} min` : `${readMin} د`;
+
+            let summary = '';
+            if (kind === 'csv' || kind === 'tsv') {
+                const delim = kind === 'tsv' ? '\t' : ',';
+                const rows = ucParseDelimited(text, delim);
+                const hdrs = rows[0] || [];
+                const dataRows = rows.slice(1);
+                const numSummaries = [];
+                hdrs.forEach((h, ci) => {
+                    const nums = dataRows.map(r => parseFloat(r[ci])).filter(v => Number.isFinite(v));
+                    if (nums.length >= Math.max(1, Math.floor(dataRows.length * 0.5))) {
+                        const min = Math.min(...nums), max = Math.max(...nums);
+                        const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+                        numSummaries.push(`  - ${h}: Min=${min}, Max=${max}, Avg=${avg.toFixed(2)}`);
+                    }
+                });
+                summary = isEn
+                    ? `📊 Table Analysis (${expState.name}):\n• Rows: ${dataRows.length} | Columns (${hdrs.length}): ${hdrs.join(', ')}\n` + (numSummaries.length ? `• Numeric Columns:\n${numSummaries.join('\n')}` : '')
+                    : `📊 شرح ملف البيانات (${expState.name}):\n• عدد الصفوف: ${dataRows.length} | عدد الأعمدة: ${hdrs.length}\n• أسماء الأعمدة: ${hdrs.join(' ، ')}\n` + (numSummaries.length ? `• ملخص الأعمدة الرقمية:\n${numSummaries.join('\n')}` : '');
+            } else if (kind === 'json') {
+                try {
+                    const parsed = JSON.parse(text);
+                    const isArr = Array.isArray(parsed);
+                    const keys = isArr && parsed[0] && typeof parsed[0] === 'object' ? Object.keys(parsed[0]) : (typeof parsed === 'object' && parsed ? Object.keys(parsed) : []);
+                    summary = isEn
+                        ? `🧩 JSON Breakdown (${expState.name}):\n• Root Type: ${isArr ? `Array (${parsed.length} items)` : 'Object'}\n• Main Keys: ${keys.join(', ')}`
+                        : `🧩 شرح ملف JSON (${expState.name}):\n• البنية الأساسية: ${isArr ? `مصفوفة تحتوي ${parsed.length} عنصر` : 'كائن (Object)'}\n• الحقول الرئيسية: ${keys.join(' ، ')}`;
+                } catch (_) {
+                    summary = isEn ? 'JSON text (invalid syntax detected).' : 'ملف JSON (يوجد خطأ في صياغة الأقواس أو الفواصل).';
+                }
+            } else if (['js', 'ts', 'py', 'html', 'htm', 'css', 'sql'].includes(kind)) {
+                const fns = Array.from(text.matchAll(/(?:function\s+([A-Za-z0-9_$]+)|def\s+([A-Za-z0-9_]+)|class\s+([A-Za-z0-9_]+))/g)).map(m => m[1] || m[2] || m[3]);
+                const lineCount = text.split(/\r?\n/).length;
+                summary = isEn
+                    ? `💻 Code Breakdown (${kind.toUpperCase()} — ${lineCount} lines):\n• Detected Functions/Classes (${fns.length}): ${fns.slice(0, 15).join(', ') || 'None'}\n• Use the step-by-step reader below to walk through the code block by block.`
+                    : `💻 شرح الملف البرمجي (${kind.toUpperCase()} — ${lineCount} سطر):\n• الدوال والكلاسات المكتشفة (${fns.length}): ${fns.slice(0, 15).join(' ، ') || 'سكربت مباشر'}\n• استخدم "الشرح المتسلسل" بالأسفل لقراءة الكود جزءاً بجزء.`;
+            } else {
+                const headings = text.split(/\r?\n/).filter(l => /^#{1,3}\s+/.test(l.trim())).map(l => l.trim().replace(/^#+\s*/, ''));
+                const kws = expTopKeywords(text, 7);
+                const sentences = text.replace(/^#+\s*.*$/gm, '').split(/(?<=[.!؟\n])\s+/).map(s => s.trim()).filter(s => s.length > 20);
+                const lead = sentences.slice(0, 3).join(' ');
+                summary = isEn
+                    ? `👋 Hi! I read "${expState.name}" for you.\nIn short, this document talks about: ${lead || text.slice(0, 400)}\n` +
+                      (headings.length ? `\nIt is organized around ${headings.length} main topics: ${headings.slice(0, 8).join(', ')}.` : '') +
+                      `\nYou can use "Next Section" below and I'll explain it step by step, or ask me any question above.`
+                    : `👋 أهلاً بك! قرأت ملف "${expState.name}" وهاي خلاصة فكرته ببساطة:\n${lead || text.slice(0, 400)}\n` +
+                      (headings.length ? `\nالملف مقسّم إلى ${headings.length} محاور رئيسية هي: ${headings.slice(0, 8).join('، ')}.` : '') +
+                      `\nتكدر تضغط "اشرح القسم التالي" جوه حتى أمشي وياك خطوة بخطوة، أو تسألني أي سؤال فوك!`;
+            }
+
+            document.getElementById('expSummaryOut').textContent = summary;
+            expRenderStep();
+            expVideoBuildSlides();
+            if ((document.getElementById('expApiKey') && document.getElementById('expApiKey').value || '').trim()) {
+                expAiExplainFull();
+            }
+        }
+
+        /* ===================== Video Lecture Engine (Modal 33) ===================== */
+        const expVideoState = {
+            slides: [],
+            idx: 0,
+            playing: false,
+            timer: null,
+            animRaf: null,
+            slideStart: 0,
+            slideDuration: 15000,
+            speechDone: true
+        };
+
+        function expGetSlideDurationMs(slide) {
+            const pace = (document.getElementById('expVideoPace') && document.getElementById('expVideoPace').value) || 'slow';
+            const factor = pace === 'slow' ? 95 : (pace === 'fast' ? 42 : 68);
+            const minMs = pace === 'slow' ? 14000 : (pace === 'fast' ? 6000 : 10000);
+            const len = ((slide && slide.body) || '').length;
+            return Math.max(minMs, Math.min(35000, len * factor));
+        }
+
+        function expWrapLines(ctx, text, maxW) {
+            const words = String(text || '').split(/\s+/);
+            const lines = [];
+            let cur = '';
+            for (const w of words) {
+                const test = cur ? (cur + ' ' + w) : w;
+                if (ctx.measureText(test).width > maxW && cur) {
+                    lines.push(cur);
+                    cur = w;
+                } else {
+                    cur = test;
+                }
+            }
+            if (cur) lines.push(cur);
+            return lines;
+        }
+
+        function expVideoBuildSlides() {
+            const slides = [];
+            const lang = document.getElementById('expLang') ? document.getElementById('expLang').value : 'ar';
+            const isEn = lang === 'en';
+            slides.push({
+                title: expState.name || (isEn ? 'Lecture Overview' : 'مقدمة المحاضرة'),
+                badge: isEn ? 'LECTURE VIDEO' : 'فيديو شرح المحاضرة',
+                body: isEn
+                    ? `Welcome! Let's walk through "${expState.name}" step by step (${expState.sections.length || 1} key parts).`
+                    : `أهلاً بك! خلّينا نشرح محاضرة "${expState.name}" خطوة بخطوة على شكل مشاهد مبسطة (${expState.sections.length || 1} أجزاء).`
+            });
+            if (expState.sections.length) {
+                expState.sections.forEach((sec, i) => {
+                    const lines = sec.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    const first = lines[0] || '';
+                    const title = first.startsWith('#') ? first.replace(/^#+\s*/, '') : (isEn ? `Part ${i + 1}` : `الجزء ${i + 1}`);
+                    const rawBody = (first.startsWith('#') ? lines.slice(1).join(' ') : lines.join(' ')).trim();
+                    const sents = rawBody.split(/(?<=[.!؟\n])\s+/).map(s => s.trim()).filter(Boolean);
+                    const core = sents.slice(0, 2).join(' ') || rawBody.slice(0, 220);
+                    const nums = Array.from(new Set((rawBody.match(/\d+(?:[.,]\d+)?%?/g) || []))).slice(0, 4);
+                    const hint = nums.length
+                        ? (isEn ? `\nKey numbers to remember: ${nums.join(', ')}.` : `\nأهم الأرقام اللي لازم تركز عليها هنا: ${nums.join(' ، ')}.`)
+                        : '';
+                    const studentBody = (isEn
+                        ? `Simply put: ${core}${hint}`
+                        : `ببساطة، الفكرة هنا تكول: ${core}${hint}`).slice(0, 360);
+                    const spoken = (isEn ? `Part ${i + 1}, ${title}. ` : `خلّينا نفهم الجزء ${i + 1}، ${title}. `) + studentBody;
+                    slides.push({
+                        title,
+                        badge: isEn ? `SCENE ${i + 1} / ${expState.sections.length} • STUDENT VIEW` : `المشهد ${i + 1} من ${expState.sections.length} • شرح مبسّط`,
+                        body: studentBody,
+                        spoken
+                    });
+                });
+            } else if (expState.imageBase64) {
+                slides.push({
+                    title: expState.name,
+                    badge: isEn ? 'IMAGE PROBLEM' : 'شرح المسألة',
+                    body: document.getElementById('expSummaryOut').textContent.slice(0, 380),
+                    spoken: document.getElementById('expSummaryOut').textContent.slice(0, 380)
+                });
+            }
+            expVideoState.slides = slides;
+            expVideoState.idx = 0;
+            expVideoDrawFrame(0, 1);
+            const info = document.getElementById('expVideoSlideInfo');
+            if (info) info.textContent = slides.length ? `المشهد 1 من ${slides.length}` : 'المشهد 0 من 0';
+        }
+
+        function expVideoDrawFrame(slideIdx, progress = 1) {
+            const canvas = document.getElementById('expVideoCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width, H = canvas.height;
+            const accent = getComputedStyle(document.body).getPropertyValue('--gold').trim() || '#a855f7';
+
+            // Background gradient
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, '#090612');
+            grad.addColorStop(1, '#140e24');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle board grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+            for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+            // Outer frame
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(20, 20, W - 40, H - 40);
+
+            const slide = expVideoState.slides[slideIdx];
+            if (!slide) {
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 26px "Cairo", "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('ارفع محاضرة أو اضغط "مثال ملف جاهز" لتشغيل الفيديو', W / 2, H / 2);
+                return;
+            }
+
+            const isAr = /[\u0600-\u06FF]/.test(slide.title + slide.body);
+            ctx.direction = isAr ? 'rtl' : 'ltr';
+            ctx.textAlign = isAr ? 'right' : 'left';
+            const anchorX = isAr ? W - 56 : 56;
+
+            // Badge
+            ctx.fillStyle = accent;
+            ctx.font = 'bold 18px "Cairo", "Segoe UI", sans-serif';
+            ctx.fillText(slide.badge, anchorX, 70);
+
+            // Title
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 34px "Cairo", "Segoe UI", sans-serif';
+            const titleLines = expWrapLines(ctx, slide.title, W - 120).slice(0, 2);
+            let y = 122;
+            titleLines.forEach(line => { ctx.fillText(line, anchorX, y); y += 44; });
+
+            // Divider
+            ctx.fillStyle = accent;
+            ctx.fillRect(56, y - 10, W - 112, 2);
+            y += 32;
+
+            // Progressive typing reveal of body (smoothly finishes in ~55% of slide time so student has time to read)
+            const fullBody = slide.body || '';
+            const revealCount = Math.max(1, Math.floor(fullBody.length * Math.min(1, progress * 1.8)));
+            const visibleBody = fullBody.slice(0, revealCount);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '23px "IBM Plex Sans Arabic", "Segoe UI", sans-serif';
+            const bodyLines = expWrapLines(ctx, visibleBody, W - 120).slice(0, 8);
+            bodyLines.forEach(line => { ctx.fillText(line, anchorX, y); y += 36; });
+
+            // Bottom progress bar
+            const totalSlides = expVideoState.slides.length || 1;
+            const overallPct = ((slideIdx + progress) / totalSlides);
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(40, H - 44, W - 80, 8);
+            ctx.fillStyle = accent;
+            ctx.fillRect(40, H - 44, (W - 80) * overallPct, 8);
+
+            // Watermark
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.font = '14px sans-serif';
+            ctx.fillText('Ali Jabbar • Lecture Video', 44, H - 56);
+        }
+
+        function expVideoSpeakSlide(slide) {
+            if (!('speechSynthesis' in window) || !slide) { expVideoState.speechDone = true; return; }
+            window.speechSynthesis.cancel();
+            expVideoState.speechDone = false;
+            const u = new SpeechSynthesisUtterance((slide.spoken || (slide.title + '. ' + slide.body)).replace(/[📌•📘📊💻🧩🔍🎙️👋✨]/g, ''));
+            u.lang = document.getElementById('expLang') && document.getElementById('expLang').value === 'en' ? 'en-US' : 'ar-SA';
+            const pace = (document.getElementById('expVideoPace') && document.getElementById('expVideoPace').value) || 'slow';
+            u.rate = pace === 'slow' ? 0.88 : (pace === 'fast' ? 1.12 : 0.96);
+            u.onend = () => { expVideoState.speechDone = true; };
+            u.onerror = () => { expVideoState.speechDone = true; };
+            window.speechSynthesis.speak(u);
+            // Safety fallback in case browser speechSynthesis doesn't fire onend
+            setTimeout(() => { if (expVideoState.playing) expVideoState.speechDone = true; }, expVideoState.slideDuration + 12000);
+        }
+
+        function expVideoTick() {
+            if (!expVideoState.playing) return;
+            const elapsed = performance.now() - expVideoState.slideStart;
+            const p = Math.min(1, elapsed / expVideoState.slideDuration);
+            expVideoDrawFrame(expVideoState.idx, p);
+            const canAdvance = p >= 1 && (expVideoState.speechDone || elapsed > expVideoState.slideDuration + 10000);
+            if (canAdvance) {
+                if (expVideoState.idx + 1 < expVideoState.slides.length) {
+                    expVideoState.idx++;
+                    expVideoState.slideStart = performance.now();
+                    expVideoState.slideDuration = expGetSlideDurationMs(expVideoState.slides[expVideoState.idx]);
+                    const info = document.getElementById('expVideoSlideInfo');
+                    if (info) info.textContent = `المشهد ${expVideoState.idx + 1} من ${expVideoState.slides.length}`;
+                    expVideoSpeakSlide(expVideoState.slides[expVideoState.idx]);
+                } else {
+                    expVideoState.playing = false;
+                    setStatus('status33', 'اكتمل عرض فيديو شرح المحاضرة ✓', true);
+                    return;
+                }
+            }
+            expVideoState.animRaf = requestAnimationFrame(expVideoTick);
+        }
+
+        function expVideoPlay() {
+            if (!expVideoState.slides.length) {
+                if (expState.text) expVideoBuildSlides();
+                else { setStatus('status33', 'ارفع محاضرة أو اضغط مثال ملف جاهز أولاً', false); return; }
+            }
+            expVideoState.playing = true;
+            if (expVideoState.idx >= expVideoState.slides.length) expVideoState.idx = 0;
+            expVideoState.slideStart = performance.now();
+            expVideoState.slideDuration = expGetSlideDurationMs(expVideoState.slides[expVideoState.idx]);
+            const info = document.getElementById('expVideoSlideInfo');
+            if (info) info.textContent = `المشهد ${expVideoState.idx + 1} من ${expVideoState.slides.length}`;
+            expVideoSpeakSlide(expVideoState.slides[expVideoState.idx]);
+            cancelAnimationFrame(expVideoState.animRaf);
+            expVideoTick();
+        }
+
+        function expVideoPause() {
+            expVideoState.playing = false;
+            cancelAnimationFrame(expVideoState.animRaf);
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function expVideoStep(delta) {
+            if (!expVideoState.slides.length) return;
+            expVideoPause();
+            expVideoState.idx = (expVideoState.idx + delta + expVideoState.slides.length) % expVideoState.slides.length;
+            expVideoDrawFrame(expVideoState.idx, 1);
+            const info = document.getElementById('expVideoSlideInfo');
+            if (info) info.textContent = `المشهد ${expVideoState.idx + 1} من ${expVideoState.slides.length}`;
+        }
+
+        async function expVideoExport() {
+            if (!expVideoState.slides.length) { setStatus('status33', 'ارفع محاضرة أولاً لتصدير الفيديو', false); return; }
+            const canvas = document.getElementById('expVideoCanvas');
+            if (!canvas || !canvas.captureStream || typeof MediaRecorder === 'undefined') {
+                setStatus('status33', 'متصفحك لا يدعم تسجيل الفيديو مباشرة', false);
+                return;
+            }
+            expVideoPause();
+            setStatus('status33', 'جاري إنشاء فيديو المحاضرة وتحميله...', true);
+            const stream = canvas.captureStream(30);
+            const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+            const rec = new MediaRecorder(stream, { mimeType: mime });
+            const chunks = [];
+            rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+            const done = new Promise(r => { rec.onstop = r; });
+            rec.start();
+
+            for (let i = 0; i < expVideoState.slides.length; i++) {
+                const perSlideMs = Math.max(6000, Math.min(14000, ((expVideoState.slides[i].body || '').length * 42)));
+                const start = performance.now();
+                while (performance.now() - start < perSlideMs) {
+                    const p = Math.min(1, (performance.now() - start) / perSlideMs);
+                    expVideoDrawFrame(i, p);
+                    await new Promise(r => setTimeout(r, 33));
+                }
+                expVideoDrawFrame(i, 1);
+            }
+            rec.stop();
+            await done;
+            const ext = mime === 'video/mp4' ? 'mp4' : 'webm';
+            dlTriggerDownload(new Blob(chunks, { type: mime }), `lecture-explainer.${ext}`);
+            setStatus('status33', `تم تصدير فيديو شرح المحاضرة (.${ext}) بنجاح ✓`, true);
+        }
+
+        function expRenderStep() {
+            const total = expState.sections.length;
+            const counter = document.getElementById('expStepCounter');
+            const out = document.getElementById('expStepOut');
+            if (!total) {
+                counter.textContent = 'القسم 0 من 0';
+                out.textContent = '';
+                return;
+            }
+            expState.stepIdx = Math.max(0, Math.min(total - 1, expState.stepIdx));
+            const lang = document.getElementById('expLang').value;
+            counter.textContent = lang === 'en' ? `Section ${expState.stepIdx + 1} of ${total}` : `القسم ${expState.stepIdx + 1} من ${total}`;
+            out.textContent = expExplainSectionText(expState.sections[expState.stepIdx], expState.stepIdx, total, lang);
+        }
+
+        async function expStepMove(delta) {
+            if (!expState.sections.length) { setStatus('status33', 'ارفع ملفاً أو الصق نصاً أولاً', false); return; }
+            expState.stepIdx = (expState.stepIdx + delta + expState.sections.length) % expState.sections.length;
+            expRenderStep();
+            const key = (document.getElementById('expApiKey') && document.getElementById('expApiKey').value || '').trim();
+            if (key) {
+                setStatus('status33', 'جاري شرح هذا القسم بأسلوب بشري...', true);
+                try {
+                    const lang = document.getElementById('expLang').value === 'en' ? 'English' : 'العربية بأسلوب بشري مبسّط';
+                    const sec = expState.sections[expState.stepIdx];
+                    const aiSec = await expCallGeminiHuman(`اشرح هذا الجزء (${expState.stepIdx + 1}/${expState.sections.length}) من الملف بلغة ${lang} كأنك أستاذ يشرح لطالب وجهاً لوجه بدون تكرار ممل:\n\n${sec}`);
+                    if (aiSec) document.getElementById('expStepOut').textContent = aiSec;
+                    setStatus('status33', 'تم شرح القسم ✓', true);
+                } catch (err) { setStatus('status33', err.message, false); }
+            }
+            if (document.getElementById('expAutoSpeak') && document.getElementById('expAutoSpeak').checked) {
+                expSpeak();
+            }
+        }
+
+        async function expAskFile() {
+            const q = (document.getElementById('expQuestion').value || '').trim();
+            if (!expState.text) { setStatus('status33', 'ارفع ملفاً أولاً', false); return; }
+            if (!q) { expRefreshAll(); return; }
+
+            const key = (document.getElementById('expApiKey') && document.getElementById('expApiKey').value || '').trim();
+            if (key) {
+                setStatus('status33', 'المعلم الذكي يفكر بسؤالك...', true);
+                try {
+                    const lang = document.getElementById('expLang').value === 'en' ? 'English' : 'العربية بأسلوب بشري ودود';
+                    const ans = await expCallGeminiHuman(`أنت أستاذ تشرح الملف (${expState.name}) للمستخدم بلغة ${lang}. أجب عن سؤاله هذا بشكل بشري مباشر ومفهوم اعتماداً على الملف:\nالسؤال: ${q}\n\nمحتوى الملف:\n${expState.text.slice(0, 14000)}`);
+                    if (ans) document.getElementById('expSummaryOut').textContent = ans;
+                    setStatus('status33', 'تمت الإجابة ✓', true);
+                    if (document.getElementById('expAutoSpeak') && document.getElementById('expAutoSpeak').checked) expSpeakSummary();
+                    return;
+                } catch (err) { setStatus('status33', err.message, false); }
+            }
+
+            const terms = q.toLowerCase().split(/\s+/).filter(t => t.length >= 2);
+            const chunks = expState.text.split(/\n\s*\n+|\r?\n/).map(s => s.trim()).filter(Boolean);
+            const scored = chunks.map(c => {
+                const lc = c.toLowerCase();
+                let score = 0;
+                terms.forEach(t => { if (lc.includes(t)) score++; });
+                return { c, score };
+            }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+
+            const out = document.getElementById('expSummaryOut');
+            if (!scored.length) {
+                out.textContent = `🤔 بحثت عن "${q}" بالملف وما لقيت إشارة مباشرة إلها. جرّب تسأل بكلمة ثانية أو فعّل مفتاح Gemini المجاني حتى يجاوبك بحرية كاملة.`;
+            } else {
+                out.textContent = `💬 بخصوص سؤالك عن "${q}"، هذا اللي يذكره الملف:\n\n` + scored.map((s, i) => `${i + 1}) ${s.c}`).join('\n\n');
+            }
+        }
+
+        function expSpeak() {
+            if (!('speechSynthesis' in window)) { setStatus('status33', 'المتصفح لا يدعم القراءة الصوتية', false); return; }
+            const txt = document.getElementById('expStepOut').textContent || document.getElementById('expSummaryOut').textContent;
+            if (!txt.trim()) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt.replace(/[📌•📘📊💻🧩🔍]/g, ''));
+            u.lang = document.getElementById('expLang').value === 'en' ? 'en-US' : 'ar-SA';
+            u.rate = 0.98;
+            window.speechSynthesis.speak(u);
+            setStatus('status33', 'جاري قراءة الشرح صوتياً 🔊', true);
+        }
+
+        function expStopSpeak() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function expCopyAiPrompt() {
+            if (!expState.text) { setStatus('status33', 'ارفع ملفاً أولاً', false); return; }
+            const prompt = `اشرح لي هذا الملف (${expState.name}) بأسلوب مبسط ومرتب على شكل نقاط، ثم لخّص أهم الاستنتاجات:\n\n` + expState.text.slice(0, 12000);
+            navigator.clipboard.writeText(prompt).then(() => {
+                setStatus('status33', 'تم نسخ برومبت الشرح العميق — الصقه بأي محادثة ذكاء اصطناعي ✓', true);
+            }).catch(() => setStatus('status33', 'تعذر النسخ التلقائي', false));
+        }
+
+        /* ===================== Exact Calculators (Tools 34-38) ===================== */
+        function ajNum(id) {
+            const el = document.getElementById(id);
+            const v = el ? parseFloat(el.value) : NaN;
+            return Number.isFinite(v) ? v : NaN;
+        }
+        function ajFmt(v, d = 8) { return Number.isFinite(v) ? String(+v.toPrecision(d)) : '—'; }
+        function ajGroup(v, dec = 0) {
+            return Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : '—';
+        }
+        function ajSet(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+
+        /* ---- Tool 34: Volumetric STOIIP / GIIP ---- */
+        const VOL_BBL_PER_ACREFT = 7758;
+        const VOL_FT2_PER_ACRE = 43560;
+        const VOL_SC_FACTOR = 14.696 / 519.67;
+        const VOL_M3_PER_STB = 0.158987294928;
+
+        function volRun() {
+            const gas = document.getElementById('v34Mode').value === 'gas';
+            document.getElementById('v34OilBox').style.display = gas ? 'none' : 'flex';
+            document.getElementById('v34GasBox').style.display = gas ? 'flex' : 'none';
+            const A = ajNum('v34A'), h = ajNum('v34H'), phi = ajNum('v34Phi') / 100, sw = ajNum('v34Sw') / 100, rf = ajNum('v34Rf') / 100;
+            const out = document.getElementById('v34Out');
+            ['v34R1', 'v34R2', 'v34R3', 'v34R4'].forEach(id => ajSet(id, '—'));
+            if (![A, h, phi, sw].every(Number.isFinite) || !(A > 0) || !(h > 0) || !(phi > 0 && phi < 1) || !(sw >= 0 && sw < 1)) {
+                out.textContent = 'أدخل قيماً صحيحة: المساحة والسمك > 0، المسامية بين 0 و 100%، التشبع المائي بين 0 و 100%.';
+                return;
+            }
+            const rfOk = Number.isFinite(rf) && rf >= 0 && rf <= 1;
+            const bulk = VOL_FT2_PER_ACRE * A * h;
+            const hcpv = bulk * phi * (1 - sw);
+            if (!gas) {
+                const boi = ajNum('v34Boi');
+                if (!(boi > 0)) { out.textContent = 'أدخل Boi أكبر من صفر.'; return; }
+                const pv = VOL_BBL_PER_ACREFT * A * h * phi;
+                const hcpvBbl = pv * (1 - sw);
+                const N = hcpvBbl / boi;
+                const rec = rfOk ? N * rf : NaN;
+                ajSet('v34L1', 'STOIIP (MMSTB)'); ajSet('v34R1', ajFmt(N / 1e6, 6));
+                ajSet('v34L2', 'الاحتياطي القابل للاستخراج (MMSTB)'); ajSet('v34R2', rfOk ? ajFmt(rec / 1e6, 6) : '—');
+                ajSet('v34L3', 'حجم المسام (MMbbl)'); ajSet('v34R3', ajFmt(pv / 1e6, 6));
+                ajSet('v34L4', 'حجم الهيدروكربون (MMbbl)'); ajSet('v34R4', ajFmt(hcpvBbl / 1e6, 6));
+                out.textContent =
+                    'STOIIP = 7758 × A × h × φ × (1 − Sw) / Boi\n' +
+                    '       = 7758 × ' + ajFmt(A) + ' × ' + ajFmt(h) + ' × ' + ajFmt(phi, 6) + ' × (1 − ' + ajFmt(sw, 6) + ') / ' + ajFmt(boi) + '\n' +
+                    '       = ' + ajGroup(N, 0) + ' STB  (' + ajGroup(N * VOL_M3_PER_STB, 0) + ' m³)\n' +
+                    (rfOk ? 'Recoverable = STOIIP × RF = ' + ajGroup(rec, 0) + ' STB  (' + ajGroup(rec * VOL_M3_PER_STB, 0) + ' m³)\n' : '') +
+                    '\nالثابت 7758 = برميل لكل acre·ft (القيمة القياسية بالمراجع).';
+            } else {
+                const p = ajNum('v34P'), T = ajNum('v34T'), z = ajNum('v34Z'), bgIn = ajNum('v34Bg');
+                let bg, how;
+                if (bgIn > 0) { bg = bgIn; how = 'Bgi (مدخل مباشرة) = ' + ajFmt(bg, 8) + ' ft³/scf'; }
+                else {
+                    if (!(p > 0) || !(z > 0) || !Number.isFinite(T) || !(T + 459.67 > 0)) { out.textContent = 'أدخل p و T و z بشكل صحيح أو أدخل Bgi مباشرة.'; return; }
+                    bg = VOL_SC_FACTOR * z * (T + 459.67) / p;
+                    how = 'Bgi = (14.696/519.67) × z × (T+459.67) / p = ' + ajFmt(bg, 8) + ' ft³/scf';
+                }
+                const G = hcpv / bg;
+                const rec = rfOk ? G * rf : NaN;
+                ajSet('v34L1', 'GIIP (Bscf)'); ajSet('v34R1', ajFmt(G / 1e9, 6));
+                ajSet('v34L2', 'الاحتياطي القابل للاستخراج (Bscf)'); ajSet('v34R2', rfOk ? ajFmt(rec / 1e9, 6) : '—');
+                ajSet('v34L3', 'Bgi (ft³/scf)'); ajSet('v34R3', ajFmt(bg, 6));
+                ajSet('v34L4', 'حجم الهيدروكربون (MMft³)'); ajSet('v34R4', ajFmt(hcpv / 1e6, 6));
+                out.textContent =
+                    how + '\n\n' +
+                    'GIIP = 43560 × A × h × φ × (1 − Sw) / Bgi\n' +
+                    '     = 43560 × ' + ajFmt(A) + ' × ' + ajFmt(h) + ' × ' + ajFmt(phi, 6) + ' × (1 − ' + ajFmt(sw, 6) + ') / ' + ajFmt(bg, 8) + '\n' +
+                    '     = ' + ajGroup(G, 0) + ' scf  (' + ajFmt(G / 1e9, 8) + ' Bscf)\n' +
+                    (rfOk ? 'Recoverable = GIIP × RF = ' + ajGroup(rec, 0) + ' scf  (' + ajFmt(rec / 1e9, 8) + ' Bscf)\n' : '') +
+                    '\nالظروف القياسية: 14.696 psia و 60°F (519.67°R).';
+            }
+        }
+
+        /* ---- Tool 35: Vogel IPR ---- */
+        function vogelRatio(x) { return 1 - 0.2 * x - 0.8 * x * x; }
+        function vogelPwfFromRatio(r, pr) {
+            const disc = 81 - 80 * r;
+            return disc < 0 ? NaN : pr * 0.125 * (-1 + Math.sqrt(disc));
+        }
+
+        function vogelRun() {
+            const pr = ajNum('v35Pr'), pt = ajNum('v35Pt'), qt = ajNum('v35Qt'), pw = ajNum('v35Pwf'), qTarget = ajNum('v35QTarget');
+            const out = document.getElementById('v35Out'), host = document.getElementById('v35Svg');
+            ['v35R1', 'v35R2', 'v35R3', 'v35R4'].forEach(id => ajSet(id, '—'));
+            if (!(pr > 0) || !(pt >= 0) || !(pt < pr) || !(qt > 0)) {
+                out.textContent = 'تأكد: Pr > 0 ، 0 ≤ Pwf(اختبار) < Pr ، و q(اختبار) > 0.';
+                host.innerHTML = '';
+                return;
+            }
+            const qmax = qt / vogelRatio(pt / pr);
+            const pwOk = Number.isFinite(pw) && pw >= 0 && pw <= pr;
+            const qAtPw = pwOk ? qmax * vogelRatio(pw / pr) : NaN;
+            const qtOk = Number.isFinite(qTarget) && qTarget >= 0 && qTarget <= qmax;
+            const pwAtQ = qtOk ? vogelPwfFromRatio(qTarget / qmax, pr) : NaN;
+            ajSet('v35R1', ajFmt(qmax, 7));
+            ajSet('v35R2', pwOk ? ajFmt(qAtPw, 7) : '—');
+            ajSet('v35R3', qtOk ? ajFmt(pwAtQ, 7) : '—');
+            ajSet('v35R4', ajFmt(qt / qmax, 6));
+
+            const lines = ['Vogel:  q / qmax = 1 − 0.2(Pwf/Pr) − 0.8(Pwf/Pr)²',
+                'qmax = q_test / [1 − 0.2(' + ajFmt(pt / pr, 6) + ') − 0.8(' + ajFmt(pt / pr, 6) + ')²] = ' + ajFmt(qmax, 8) + ' STB/d', '',
+                'Pwf (psi)    q (STB/d)    q/qmax'];
+            for (let i = 0; i <= 10; i++) {
+                const pwf = pr * (1 - i / 10);
+                const q = qmax * vogelRatio(pwf / pr);
+                lines.push(ajGroup(pwf, 1).padStart(10, ' ') + '   ' + ajGroup(q, 1).padStart(11, ' ') + '   ' + (q / qmax).toFixed(4).padStart(8, ' '));
+            }
+            lines.push('', 'الطريقة صالحة لمكمن ضغطه أقل من ضغط الفقاعة (غاز مذاب متحرر، تدفق منتظم شعاعي).');
+            out.textContent = lines.join('\n');
+
+            const W = 680, H = 330, pL = 66, pR = 22, pT = 20, pB = 44;
+            const pw2 = W - pL - pR, ph2 = H - pT - pB;
+            const sx = (q) => pL + (q / qmax) * pw2;
+            const sy = (p) => pT + ph2 - (p / pr) * ph2;
+            let g = '';
+            for (let i = 0; i <= 5; i++) {
+                const gy = pT + (ph2 * i) / 5, gv = pr * (1 - i / 5);
+                g += '<line x1="' + pL + '" y1="' + gy + '" x2="' + (W - pR) + '" y2="' + gy + '" stroke="#2a2a3a" stroke-dasharray="4 4"/><text x="' + (pL - 8) + '" y="' + (gy + 4) + '" fill="#a0a0b0" font-size="11" text-anchor="end">' + Math.round(gv) + '</text>';
+                const gx = pL + (pw2 * i) / 5, qv = qmax * i / 5;
+                g += '<text x="' + gx + '" y="' + (H - 24) + '" fill="#a0a0b0" font-size="11" text-anchor="middle">' + Math.round(qv) + '</text>';
+            }
+            const pts = [];
+            for (let i = 0; i <= 60; i++) {
+                const pwf = pr * (1 - i / 60);
+                pts.push(sx(qmax * vogelRatio(pwf / pr)).toFixed(1) + ',' + sy(pwf).toFixed(1));
+            }
+            let marks = '<circle cx="' + sx(qt).toFixed(1) + '" cy="' + sy(pt).toFixed(1) + '" r="6" fill="#38bdf8" stroke="#0b0714" stroke-width="2"/>';
+            marks += '<circle cx="' + sx(qmax).toFixed(1) + '" cy="' + sy(0).toFixed(1) + '" r="6" fill="#ef4444" stroke="#0b0714" stroke-width="2"/>';
+            if (pwOk) marks += '<circle cx="' + sx(qAtPw).toFixed(1) + '" cy="' + sy(pw).toFixed(1) + '" r="6" fill="#f0c419" stroke="#0b0714" stroke-width="2"/>';
+            if (qtOk) marks += '<circle cx="' + sx(qTarget).toFixed(1) + '" cy="' + sy(pwAtQ).toFixed(1) + '" r="6" fill="#4ade80" stroke="#0b0714" stroke-width="2"/>';
+            host.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; height:auto; background:#0e0a18; border-radius:12px; border:1px solid var(--border);">' +
+                '<text x="' + (W / 2) + '" y="14" fill="#d8b4fe" font-size="13" font-weight="bold" text-anchor="middle">Vogel IPR</text>' + g +
+                '<polyline fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round" points="' + pts.join(' ') + '"/>' + marks +
+                '<text x="' + (W / 2) + '" y="' + (H - 6) + '" fill="#a0a0b0" font-size="11" text-anchor="middle">q (STB/d)  —  أزرق: نقطة الاختبار • أحمر: AOF • ذهبي/أخضر: النتائج المطلوبة</text>' +
+                '<text x="14" y="' + (H / 2) + '" fill="#a0a0b0" font-size="11" text-anchor="middle" transform="rotate(-90 14 ' + (H / 2) + ')">Pwf (psi)</text></svg>';
+        }
+
+        /* ---- Tool 36: Oil PVT (Standing + Beggs-Robinson) ---- */
+        function pvtCalc(api, gg, T, rsb, p) {
+            const go = 141.5 / (131.5 + api);
+            const expo = Math.pow(10, 0.00091 * T - 0.0125 * api);
+            const pb = 18.2 * (Math.pow(rsb / gg, 0.83) * expo - 1.4);
+            const rsAt = (pp) => gg * Math.pow((pp / 18.2 + 1.4) / expo, 1 / 0.83);
+            const boOf = (rs) => 0.9759 + 0.000120 * Math.pow(rs * Math.sqrt(gg / go) + 1.25 * T, 1.2);
+            const z = 3.0324 - 0.02023 * api;
+            const y = Math.pow(10, z);
+            const mud = Math.pow(10, y * Math.pow(T, -1.163)) - 1;
+            const muOf = (rs) => 10.715 * Math.pow(rs + 100, -0.515) * Math.pow(mud, 5.44 * Math.pow(rs + 150, -0.338));
+            const sat = p <= pb;
+            const rs = sat ? rsAt(p) : rsb;
+            return { go, pb, rsAt, boOf, muOf, mud, sat, rs, bo: boOf(rs), mu: muOf(rs) };
+        }
+
+        function pvtRun() {
+            const api = ajNum('v36Api'), gg = ajNum('v36Gg'), T = ajNum('v36T'), rsb = ajNum('v36Rsb'), p = ajNum('v36P');
+            const out = document.getElementById('v36Out');
+            ['v36R1', 'v36R2', 'v36R3', 'v36R4'].forEach(id => ajSet(id, '—'));
+            if (![api, gg, T, rsb, p].every(Number.isFinite) || !(api > 0) || !(gg > 0) || !(T > 0) || !(rsb > 0) || !(p > 0)) {
+                out.textContent = 'أدخل قيماً موجبة لكل الحقول.';
+                return;
+            }
+            const r = pvtCalc(api, gg, T, rsb, p);
+            if (!(r.pb > 0)) { out.textContent = 'المدخلات تعطي ضغط فقاعة غير منطقي فراجع القيم.'; return; }
+            ajSet('v36R1', ajFmt(r.pb, 7));
+            ajSet('v36R2', ajFmt(r.rs, 7));
+            ajSet('v36R3', ajFmt(r.bo, 6));
+            ajSet('v36R4', ajFmt(r.mu, 5));
+            const lines = [
+                'γo = 141.5 / (131.5 + API) = ' + ajFmt(r.go, 6),
+                'Pb = 18.2 [ (Rsb/γg)^0.83 · 10^(0.00091T − 0.0125API) − 1.4 ] = ' + ajFmt(r.pb, 8) + ' psia',
+                r.sat ? 'الضغط p ≤ Pb  → مشبع: Rs من معادلة Standing' : 'الضغط p > Pb  → غير مشبع: Rs = Rsb',
+                'Rs = ' + ajFmt(r.rs, 8) + ' scf/STB',
+                'Bo = 0.9759 + 0.000120 [ Rs·(γg/γo)^0.5 + 1.25T ]^1.2 = ' + ajFmt(r.bo, 8) + ' bbl/STB' + (r.sat ? '' : '  (عند ضغط الفقاعة Bob، فوقه ينخفض قليلاً بحسب انضغاطية النفط)'),
+                'μod (Beggs-Robinson, نفط ميت) = ' + ajFmt(r.mud, 7) + ' cP',
+                'μo = A·μod^B  (A=10.715(Rs+100)^-0.515 , B=5.44(Rs+150)^-0.338) = ' + ajFmt(r.mu, 7) + ' cP',
+                '', '       p (psia)     Rs (scf/STB)    Bo (bbl/STB)    μo (cP)'
+            ];
+            for (let i = 1; i <= 10; i++) {
+                const pp = r.pb * i / 10;
+                const rs = r.rsAt(pp);
+                lines.push(ajGroup(pp, 1).padStart(14, ' ') + ajGroup(rs, 2).padStart(16, ' ') + r.boOf(rs).toFixed(5).padStart(16, ' ') + r.muOf(rs).toFixed(4).padStart(12, ' '));
+            }
+            const warn = [];
+            if (api < 16.5 || api > 63.8) warn.push('API');
+            if (T < 100 || T > 258) warn.push('T');
+            if (gg < 0.59 || gg > 0.95) warn.push('γg');
+            if (rsb < 20 || rsb > 1425) warn.push('Rsb');
+            lines.push('', warn.length ? '⚠️ خارج مدى البيانات التي بُنيت عليها المعادلات: ' + warn.join(', ') + ' — النتيجة تقديرية.' : 'المدخلات ضمن مدى صلاحية معادلات Standing.', 'ملاحظة: هذه معادلات تجريبية تقريبية من المراجع، دقتها تتبع دقة المعادلة نفسها وليس قياس مختبر PVT.');
+            out.textContent = lines.join('\n');
+        }
+
+        /* ---- Tool 37: GPA / Average (grades out of 100) ---- */
+        function gpaAddRow() {
+            const host = document.getElementById('g37Rows');
+            if (!host) return;
+            const row = document.createElement('div');
+            row.className = 'color-row';
+            row.style.marginBottom = '8px';
+            row.setAttribute('data-g37row', '1');
+            row.innerHTML = '<input type="text" class="tool-input g37n" placeholder="اسم المادة" style="flex:2; min-width:120px; margin-bottom:0;" oninput="gpaRun()">' +
+                '<input type="number" class="tool-input g37u" placeholder="الوحدات" min="0" step="any" style="flex:1; min-width:80px; margin-bottom:0;" oninput="gpaRun()">' +
+                '<input type="number" class="tool-input g37g" placeholder="الدرجة من 100" min="0" max="100" step="any" style="flex:1; min-width:100px; margin-bottom:0;" oninput="gpaRun()">' +
+                '<button type="button" class="mini-bar-btn" title="حذف" onclick="this.parentElement.remove(); gpaRun();">✕</button>';
+            host.appendChild(row);
+        }
+        function gpaInit() {
+            if (!document.querySelector('#g37Rows [data-g37row]')) { for (let i = 0; i < 5; i++) gpaAddRow(); }
+            gpaRun();
+        }
+        function gpaReset() {
+            document.getElementById('g37Rows').innerHTML = '';
+            document.getElementById('g37PrevAvg').value = '';
+            document.getElementById('g37PrevUnits').value = '';
+            gpaInit();
+        }
+        function gpaClass(avg) {
+            if (avg >= 90) return 'امتياز';
+            if (avg >= 80) return 'جيد جداً';
+            if (avg >= 70) return 'جيد';
+            if (avg >= 60) return 'متوسط';
+            if (avg >= 50) return 'مقبول';
+            return 'راسب';
+        }
+        function gpaRun() {
+            const rows = document.querySelectorAll('#g37Rows [data-g37row]');
+            let sumU = 0, sumUG = 0;
+            const lines = [], fails = [], bad = [];
+            rows.forEach((row, i) => {
+                const name = row.querySelector('.g37n').value.trim() || ('مادة ' + (i + 1));
+                const uRaw = row.querySelector('.g37u').value, gRaw = row.querySelector('.g37g').value;
+                if (uRaw === '' && gRaw === '') return;
+                const u = parseFloat(uRaw), g = parseFloat(gRaw);
+                if (!(u > 0) || !(g >= 0 && g <= 100)) { bad.push(name); return; }
+                sumU += u; sumUG += u * g;
+                lines.push(name + ':  ' + ajFmt(u) + ' × ' + ajFmt(g) + ' = ' + ajFmt(u * g));
+                if (g < 50) fails.push(name);
+            });
+            ['g37Avg', 'g37Class', 'g37Units', 'g37Cum'].forEach(id => ajSet(id, '—'));
+            const out = document.getElementById('g37Out');
+            if (!(sumU > 0)) { out.textContent = 'أدخل الوحدات (> 0) والدرجة (0–100) لمادة واحدة على الأقل.' + (bad.length ? '\nمواد بقيم غير صحيحة: ' + bad.join('، ') : ''); return; }
+            const avg = sumUG / sumU;
+            const cls = gpaClass(+avg.toFixed(2));
+            ajSet('g37Avg', avg.toFixed(2));
+            ajSet('g37Class', cls);
+            ajSet('g37Units', ajFmt(sumU));
+            const pa = ajNum('g37PrevAvg'), pu = ajNum('g37PrevUnits');
+            let cumLine = '';
+            if (pa >= 0 && pa <= 100 && pu > 0) {
+                const cum = (pa * pu + sumUG) / (pu + sumU);
+                ajSet('g37Cum', cum.toFixed(2));
+                cumLine = '\nالتراكمي الجديد = (' + ajFmt(pa) + ' × ' + ajFmt(pu) + ' + ' + ajFmt(sumUG) + ') / (' + ajFmt(pu) + ' + ' + ajFmt(sumU) + ') = ' + cum.toFixed(2) + ' → ' + gpaClass(+cum.toFixed(2));
+            }
+            out.textContent = lines.join('\n') + '\n\nالمعدل الفصلي = Σ(الوحدات × الدرجة) / Σ الوحدات = ' + ajFmt(sumUG) + ' / ' + ajFmt(sumU) + ' = ' + avg.toFixed(2) + ' → ' + cls +
+                cumLine + (fails.length ? '\n⚠️ مواد بدرجة أقل من 50 (راسب): ' + fails.join('، ') : '') + (bad.length ? '\n⚠️ تم تجاهل مواد بقيم غير صحيحة: ' + bad.join('، ') : '') +
+                '\n\nالتقدير: 90+ امتياز • 80–89 جيد جداً • 70–79 جيد • 60–69 متوسط • 50–59 مقبول • أقل من 50 راسب (يُصنّف حسب المعدل المقرّب لخانتين). تأكد من نظام جامعتك إن كان يختلف.';
+        }
+
+        /* ---- Tool 38: Math solver & function plotter ---- */
+        function mathTab(name) {
+            document.querySelectorAll('#modal38 .exp-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-m38tab') === name));
+            document.querySelectorAll('#modal38 .exp-pane').forEach(p => p.classList.toggle('active', p.id === 'm38Pane-' + name));
+        }
+
+        function mathTokenize(src) {
+            const s = String(src || '').toLowerCase().replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').replace(/√/g, 'sqrt');
+            if (!s) throw new Error('اكتب دالة');
+            const toks = [];
+            let i = 0;
+            while (i < s.length) {
+                const c = s[i];
+                if (/[0-9.]/.test(c)) {
+                    const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i));
+                    if (!m) throw new Error('رقم غير صالح');
+                    toks.push({ t: 'n', v: parseFloat(m[0]) });
+                    i += m[0].length;
+                } else if (/[a-z]/.test(c)) {
+                    const m = /^[a-z]+[0-9]*/.exec(s.slice(i));
+                    toks.push({ t: 'id', v: m[0] });
+                    i += m[0].length;
+                } else if ('+-*/^()'.indexOf(c) !== -1) {
+                    toks.push({ t: 'op', v: c });
+                    i++;
+                } else {
+                    throw new Error('رمز غير مدعوم: ' + c);
+                }
+            }
+            return toks;
+        }
+
+        function mathCompile(src) {
+            const toks = mathTokenize(src);
+            let pos = 0;
+            const peek = () => toks[pos];
+            const next = () => toks[pos++];
+            const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, ln: Math.log, log: Math.log10, log10: Math.log10, log2: Math.log2, exp: Math.exp, floor: Math.floor, ceil: Math.ceil, round: Math.round, sign: Math.sign };
+            const CONST = { pi: Math.PI, e: Math.E };
+            const startsPrimary = (tk) => tk && (tk.t === 'n' || tk.t === 'id' || (tk.t === 'op' && tk.v === '('));
+            function parseExpr() {
+                let l = parseTerm();
+                while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+                    const op = next().v;
+                    const r = parseTerm();
+                    const a = l;
+                    l = op === '+' ? (x) => a(x) + r(x) : (x) => a(x) - r(x);
+                }
+                return l;
+            }
+            function parseTerm() {
+                let l = parseUnary();
+                for (;;) {
+                    const tk = peek();
+                    if (!tk) break;
+                    let op = null;
+                    if (tk.t === 'op' && (tk.v === '*' || tk.v === '/')) op = next().v;
+                    else if (startsPrimary(tk)) op = '*';
+                    else break;
+                    const r = parseUnary();
+                    const a = l;
+                    l = op === '*' ? (x) => a(x) * r(x) : (x) => a(x) / r(x);
+                }
+                return l;
+            }
+            function parseUnary() {
+                const tk = peek();
+                if (tk && tk.t === 'op' && tk.v === '-') { next(); const f = parseUnary(); return (x) => -f(x); }
+                if (tk && tk.t === 'op' && tk.v === '+') { next(); return parseUnary(); }
+                return parsePower();
+            }
+            function parsePower() {
+                const base = parsePrimary();
+                const tk = peek();
+                if (tk && tk.t === 'op' && tk.v === '^') {
+                    next();
+                    const ex = parseUnary();
+                    return (x) => Math.pow(base(x), ex(x));
+                }
+                return base;
+            }
+            function expectClose() {
+                const c = next();
+                if (!c || c.v !== ')') throw new Error('قوس الإغلاق مفقود');
+            }
+            function parsePrimary() {
+                const tk = next();
+                if (!tk) throw new Error('تعبير ناقص');
+                if (tk.t === 'n') { const v = tk.v; return () => v; }
+                if (tk.t === 'id') {
+                    if (Object.prototype.hasOwnProperty.call(FN, tk.v)) {
+                        const open = next();
+                        if (!open || open.v !== '(') throw new Error('اكتب قوسين بعد اسم الدالة ' + tk.v);
+                        const inner = parseExpr();
+                        expectClose();
+                        const fn = FN[tk.v];
+                        return (x) => fn(inner(x));
+                    }
+                    if (tk.v === 'x') return (x) => x;
+                    if (Object.prototype.hasOwnProperty.call(CONST, tk.v)) { const c = CONST[tk.v]; return () => c; }
+                    throw new Error('رمز غير معروف: ' + tk.v);
+                }
+                if (tk.t === 'op' && tk.v === '(') {
+                    const inner = parseExpr();
+                    expectClose();
+                    return inner;
+                }
+                throw new Error('رمز غير متوقع: ' + tk.v);
+            }
+            const f = parseExpr();
+            if (pos < toks.length) throw new Error('تعبير غير مكتمل أو أقواس زائدة');
+            return f;
+        }
+
+        function mathQuadRun() {
+            const a = ajNum('m38A'), b = ajNum('m38B'), c = ajNum('m38C');
+            const out = document.getElementById('m38QuadOut');
+            if (![a, b, c].every(Number.isFinite)) { out.textContent = 'أدخل a و b و c.'; return; }
+            if (a === 0) {
+                if (b === 0) { out.textContent = c === 0 ? '0 = 0 → عدد لا نهائي من الحلول' : 'لا يوجد حل (معادلة متناقضة)'; return; }
+                out.textContent = 'a = 0 → معادلة خطية:  x = −c / b = ' + ajFmt(-c / b, 10);
+                return;
+            }
+            const D = b * b - 4 * a * c;
+            let txt = 'المميّز Δ = b² − 4ac = ' + ajFmt(D, 12) + '\n';
+            if (D > 0) {
+                const q = -0.5 * (b + (b >= 0 ? 1 : -1) * Math.sqrt(D));
+                const x1 = q / a, x2 = c / q;
+                txt += 'جذران حقيقيان مختلفان:\nx₁ = ' + ajFmt(Math.min(x1, x2), 12) + '\nx₂ = ' + ajFmt(Math.max(x1, x2), 12);
+            } else if (D === 0) {
+                txt += 'جذر حقيقي مكرر:\nx = ' + ajFmt(-b / (2 * a), 12);
+            } else {
+                const re = -b / (2 * a), im = Math.sqrt(-D) / (2 * Math.abs(a));
+                txt += 'جذران مركبان (مترافقان):\nx = ' + ajFmt(re, 12) + ' ± ' + ajFmt(im, 12) + ' i';
+            }
+            txt += '\n\nالرأس (القمة): x = ' + ajFmt(-b / (2 * a), 10) + ' ، y = ' + ajFmt(c - b * b / (4 * a), 10);
+            out.textContent = txt;
+        }
+
+        const MATH_SYS_DEFAULTS = {
+            2: [[2, 1, 5], [1, -1, 1]],
+            3: [[1, 1, 1, 6], [0, 2, 5, -4], [2, 5, -1, 27]],
+            4: [[4, 1, 0, 0, 9], [1, 4, 1, 0, 15], [0, 1, 4, 1, 19], [0, 0, 1, 4, 13]]
+        };
+        function mathBuildSys() {
+            const n = parseInt(document.getElementById('m38N').value, 10) || 3;
+            const def = MATH_SYS_DEFAULTS[n];
+            let h = '';
+            for (let i = 0; i < n; i++) {
+                h += '<div style="display:flex; gap:6px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">';
+                for (let j = 0; j < n; j++) {
+                    h += '<input type="number" step="any" id="m38s_' + i + '_' + j + '" class="tool-input" value="' + def[i][j] + '" oninput="mathSysRun()" style="width:76px; min-height:38px; margin-bottom:0; text-align:center;">' +
+                        '<span style="font-size:0.8rem; color:var(--text-muted);">' + (n === 2 ? ['x', 'y'][j] : (n === 3 ? ['x', 'y', 'z'][j] : 'x' + (j + 1))) + (j < n - 1 ? ' +' : ' =') + '</span>';
+                }
+                h += '<input type="number" step="any" id="m38s_' + i + '_' + n + '" class="tool-input" value="' + def[i][n] + '" oninput="mathSysRun()" style="width:84px; min-height:38px; margin-bottom:0; text-align:center;"></div>';
+            }
+            document.getElementById('m38SysGrid').innerHTML = h;
+            mathSysRun();
+        }
+
+        function mathGauss(aug, n) {
+            const M = aug.map(r => r.slice());
+            let maxAbs = 0;
+            M.forEach(r => r.forEach(v => { maxAbs = Math.max(maxAbs, Math.abs(v)); }));
+            const eps = 1e-12 * Math.max(1, maxAbs);
+            let row = 0;
+            const pivCols = [];
+            for (let col = 0; col < n && row < n; col++) {
+                let piv = row;
+                for (let r = row + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+                if (Math.abs(M[piv][col]) <= eps) continue;
+                const tmp = M[row]; M[row] = M[piv]; M[piv] = tmp;
+                for (let r = 0; r < n; r++) {
+                    if (r === row) continue;
+                    const f = M[r][col] / M[row][col];
+                    if (f === 0) continue;
+                    for (let c = col; c <= n; c++) M[r][c] -= f * M[row][c];
+                }
+                pivCols.push(col);
+                row++;
+            }
+            for (let r = row; r < n; r++) if (Math.abs(M[r][n]) > eps * 10) return { type: 'none' };
+            if (row < n) return { type: 'infinite', rank: row };
+            return { type: 'unique', x: M.map((r, i) => r[n] / r[pivCols[i]]) };
+        }
+
+        function mathSysRun() {
+            const n = parseInt(document.getElementById('m38N').value, 10) || 3;
+            const out = document.getElementById('m38SysOut');
+            const aug = [];
+            for (let i = 0; i < n; i++) {
+                const r = [];
+                for (let j = 0; j <= n; j++) r.push(ajNum('m38s_' + i + '_' + j));
+                aug.push(r);
+            }
+            if (!aug.every(r => r.every(Number.isFinite))) { out.textContent = 'أدخل كل المعاملات.'; return; }
+            const res = mathGauss(aug, n);
+            if (res.type === 'none') { out.textContent = 'لا يوجد حل — النظام متناقض.'; return; }
+            if (res.type === 'infinite') { out.textContent = 'عدد لا نهائي من الحلول — رتبة المصفوفة = ' + res.rank + ' أقل من عدد المجاهيل (' + n + ').'; return; }
+            const names = n === 2 ? ['x', 'y'] : (n === 3 ? ['x', 'y', 'z'] : ['x1', 'x2', 'x3', 'x4']);
+            let maxRes = 0;
+            for (let i = 0; i < n; i++) {
+                let s = 0;
+                for (let j = 0; j < n; j++) s += aug[i][j] * res.x[j];
+                maxRes = Math.max(maxRes, Math.abs(s - aug[i][n]));
+            }
+            out.textContent = 'حل وحيد:\n' + res.x.map((v, i) => names[i] + ' = ' + ajFmt(v, 12)).join('\n') + '\n\nالتحقق (أكبر فرق بعد التعويض): ' + ajFmt(maxRes, 3);
+        }
+
+        function mathPlotRun() {
+            const out = document.getElementById('m38PlotOut'), host = document.getElementById('m38Svg');
+            const src = document.getElementById('m38Expr').value;
+            let f;
+            try { f = mathCompile(src); } catch (e) { out.textContent = 'خطأ في الدالة: ' + e.message; host.innerHTML = ''; return; }
+            const xmin = ajNum('m38Xmin'), xmax = ajNum('m38Xmax'), x0 = ajNum('m38X0');
+            if (!(Number.isFinite(xmin) && Number.isFinite(xmax) && xmax > xmin)) { out.textContent = 'المدى: يجب أن تكون x من < x إلى.'; host.innerHTML = ''; return; }
+            const ev = (x) => { try { const y = f(x); return Number.isFinite(y) ? y : NaN; } catch (_) { return NaN; } };
+            const N = 900;
+            const xs = [], ys = [];
+            for (let i = 0; i <= N; i++) { const x = xmin + (xmax - xmin) * i / N; xs.push(x); ys.push(ev(x)); }
+            const fin = ys.filter(Number.isFinite).sort((a, b) => a - b);
+            if (!fin.length) { out.textContent = 'الدالة غير معرّفة في هذا المدى.'; host.innerHTML = ''; return; }
+            let mn = fin[0], mx = fin[fin.length - 1];
+            const q1 = fin[Math.floor(fin.length * 0.02)], q2 = fin[Math.min(fin.length - 1, Math.floor(fin.length * 0.98))];
+            if (q2 > q1 && (mx - mn) / (q2 - q1) > 20) { mn = q1; mx = q2; }
+            if (mx === mn) { mn -= 1; mx += 1; }
+            const pad = (mx - mn) * 0.08;
+            const ymin = mn - pad, ymax = mx + pad;
+            const W = 700, H = 340, pL = 56, pR = 16, pT = 18, pB = 34;
+            const pw = W - pL - pR, ph = H - pT - pB;
+            const sx = (x) => pL + ((x - xmin) / (xmax - xmin)) * pw;
+            const sy = (y) => pT + ph - ((y - ymin) / (ymax - ymin)) * ph;
+            let g = '';
+            for (let i = 0; i <= 5; i++) {
+                const gy = pT + (ph * i) / 5, gv = ymax - ((ymax - ymin) * i) / 5;
+                g += '<line x1="' + pL + '" y1="' + gy + '" x2="' + (W - pR) + '" y2="' + gy + '" stroke="#2a2a3a" stroke-dasharray="4 4"/><text x="' + (pL - 6) + '" y="' + (gy + 4) + '" fill="#a0a0b0" font-size="10" text-anchor="end">' + ajFmt(gv, 3) + '</text>';
+                const gx = pL + (pw * i) / 5, xv = xmin + ((xmax - xmin) * i) / 5;
+                g += '<line x1="' + gx + '" y1="' + pT + '" x2="' + gx + '" y2="' + (pT + ph) + '" stroke="#1f1f2e"/><text x="' + gx + '" y="' + (H - 14) + '" fill="#a0a0b0" font-size="10" text-anchor="middle">' + ajFmt(xv, 3) + '</text>';
+            }
+            if (ymin < 0 && ymax > 0) g += '<line x1="' + pL + '" y1="' + sy(0) + '" x2="' + (W - pR) + '" y2="' + sy(0) + '" stroke="#6b6b85" stroke-width="1.4"/>';
+            if (xmin < 0 && xmax > 0) g += '<line x1="' + sx(0) + '" y1="' + pT + '" x2="' + sx(0) + '" y2="' + (pT + ph) + '" stroke="#6b6b85" stroke-width="1.4"/>';
+            const segs = [];
+            let cur = [], prev = NaN;
+            for (let i = 0; i <= N; i++) {
+                const y = ys[i];
+                const inside = Number.isFinite(y) && y >= ymin && y <= ymax;
+                const jump = Number.isFinite(prev) && Number.isFinite(y) && Math.abs(y - prev) > 0.7 * (ymax - ymin);
+                if (!inside || jump) { if (cur.length > 1) segs.push(cur); cur = []; }
+                if (inside) cur.push(sx(xs[i]).toFixed(1) + ',' + sy(y).toFixed(1));
+                prev = y;
+            }
+            if (cur.length > 1) segs.push(cur);
+            const paths = segs.map(s => '<polyline fill="none" stroke="#a855f7" stroke-width="2.6" stroke-linejoin="round" points="' + s.join(' ') + '"/>').join('');
+
+            const roots = [];
+            const M = 4000;
+            let px = xmin, py = ev(px);
+            for (let i = 1; i <= M && roots.length < 10; i++) {
+                const x = xmin + (xmax - xmin) * i / M, y = ev(x);
+                if (Number.isFinite(py) && Number.isFinite(y)) {
+                    if (py === 0) { roots.push(px); }
+                    else if (py * y < 0) {
+                        let a = px, b = x, fa = py;
+                        for (let k = 0; k < 80; k++) {
+                            const m = (a + b) / 2, fm = ev(m);
+                            if (!Number.isFinite(fm)) break;
+                            if (fa * fm <= 0) b = m; else { a = m; fa = fm; }
+                        }
+                        const r = (a + b) / 2, fr = ev(r);
+                        if (Number.isFinite(fr) && Math.abs(fr) < 1e-6 * (1 + Math.max(Math.abs(py), Math.abs(y)))) roots.push(r);
+                    }
+                }
+                px = x; py = y;
+            }
+            if (ev(xmax) === 0) roots.push(xmax);
+            const uniq = [];
+            roots.forEach(r => { if (!uniq.some(u => Math.abs(u - r) < 1e-7)) uniq.push(r); });
+            let rootMarks = '';
+            if (ymin < 0 && ymax > 0) uniq.forEach(r => { rootMarks += '<circle cx="' + sx(r).toFixed(1) + '" cy="' + sy(0).toFixed(1) + '" r="5" fill="#f0c419" stroke="#0b0714" stroke-width="1.5"/>'; });
+
+            host.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; height:auto; background:#0e0a18; border-radius:12px; border:1px solid var(--border);">' + g + paths + rootMarks + '</svg>';
+
+            const fx0 = ev(x0);
+            const h = 1e-5 * Math.max(1, Math.abs(x0));
+            const d = (ev(x0 + h) - ev(x0 - h)) / (2 * h);
+            const n = 2000, hh = (xmax - xmin) / n;
+            let s = ev(xmin) + ev(xmax), okInt = Number.isFinite(s);
+            for (let i = 1; i < n && okInt; i++) {
+                const y = ev(xmin + i * hh);
+                if (!Number.isFinite(y)) { okInt = false; break; }
+                s += (i % 2 ? 4 : 2) * y;
+            }
+            const integral = okInt ? s * hh / 3 : NaN;
+            out.textContent =
+                'f(x) = ' + src + '\n' +
+                (Number.isFinite(x0) ? 'f(' + ajFmt(x0) + ') = ' + (Number.isFinite(fx0) ? ajFmt(fx0, 10) : 'غير معرّف') + '\n' +
+                    'f\'(' + ajFmt(x0) + ') ≈ ' + (Number.isFinite(d) ? ajFmt(d, 8) : 'غير معرّف') + '   (مشتقة عددية)\n' : '') +
+                '∫[' + ajFmt(xmin) + ', ' + ajFmt(xmax) + '] f dx ≈ ' + (Number.isFinite(integral) ? ajFmt(integral, 10) : 'غير ممكن (الدالة غير معرّفة أو لا نهائية بالمدى)') + '   (Simpson)\n' +
+                'جذور f(x)=0 ضمن المدى: ' + (uniq.length ? uniq.map(r => 'x ≈ ' + ajFmt(r, 10)).join(' ,  ') : 'لا يوجد') + '\n' +
+                '(الزوايا بالراديان، المشتقة والتكامل تقريبان عدديان بدقة عالية)';
+        }
+
+        function mathInit() {
+            if (!document.getElementById('m38SysGrid').children.length) mathBuildSys();
+            mathQuadRun();
+            mathPlotRun();
+        }
+
+        /* ===================== Wow Layer (progress, counters, spotlight, reveal) ===================== */
+        (function initWowLayer() {
+            const bar = document.createElement('div');
+            bar.id = 'scrollProgress';
+            document.body.appendChild(bar);
+            const topBtn = document.createElement('button');
+            topBtn.id = 'backToTop';
+            topBtn.type = 'button';
+            topBtn.setAttribute('aria-label', 'Back to top');
+            topBtn.textContent = '↑';
+            topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.body.appendChild(topBtn);
+            const onScroll = () => {
+                const h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`;
+                topBtn.classList.toggle('show', window.scrollY > 500);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            const grid = document.getElementById('toolsGrid');
+            if (grid) {
+                grid.addEventListener('mousemove', (e) => {
+                    const card = e.target.closest('.tool-card');
+                    if (!card) return;
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                });
+            }
+
+            document.querySelectorAll('[data-count]').forEach(el => {
+                const target = parseInt(el.dataset.count, 10);
+                const suf = el.dataset.suffix || '';
+                const t0 = performance.now();
+                const step = (now) => {
+                    const p = Math.min(1, (now - t0) / 1400);
+                    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); } });
+                }, { threshold: 0.1 });
+                document.querySelectorAll('.about-section, footer').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+            }
+        })();
+
         /* ===================== Auto-Save (Petroleum & Engineering) ===================== */
         const AJ_PETRO_SAVE_KEY = 'aj_petro_autosave_v1';
-        const AJ_AUTOSAVE_MODALS = ['modal29', 'modal30', 'modal31', 'modal32', 'modal23'];
+        const AJ_AUTOSAVE_MODALS = ['modal29', 'modal30', 'modal31', 'modal32', 'modal23', 'modal34', 'modal35', 'modal36'];
 
         function initPetroAutoSave() {
             let saved = {};
