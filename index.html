@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>علي جبار - أدوات رقمية احترافية</title>
-    <meta name="description" content="منصة علي جبار: 40 أداة رقمية وهندسية مجانية — عارض CAD و3D، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
+    <meta name="description" content="منصة علي جبار: 42 أداة رقمية وهندسية مجانية — عارض CAD و3D، محاكي الدوائر الكهربائية VoltSim، مكتبة قطع STEP، محوّل مستندات وصيغ 3D، رسم وتعلّم MP4، مولد QR، وPDF.">
     <meta name="theme-color" content="#a855f7">
     <meta property="og:type" content="website">
     <meta property="og:title" content="علي جبار - أدوات رقمية احترافية">
     <meta property="og:description" content="منصة أدوات مجانية: شارح ملفات ذكي، محوّل ملفات شامل، تحليل هندسة النفط، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="علي جبار - أدوات رقمية احترافية">
-    <meta name="twitter:description" content="40 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
+    <meta name="twitter:description" content="42 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1351,6 +1351,106 @@
             .ajai-starters { grid-template-columns: 1fr; }
             .ajai-welcome h3 { font-size: 1.4rem; }
         }
+
+        /* ===== Top Picks, View Toggle & Verified Badges ===== */
+        .top-picks-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .top-pick-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 14%, var(--bg-card)), var(--bg-card));
+            border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--border));
+            color: var(--text-main);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: start;
+            transition: var(--transition);
+        }
+        .top-pick-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px color-mix(in srgb, var(--gold) 18%, rgba(0,0,0,0.3));
+        }
+        .top-pick-icon { font-size: 1.35rem; flex-shrink: 0; }
+        .top-pick-meta { display: flex; flex-direction: column; min-width: 0; }
+        .top-pick-meta strong { font-size: 0.86rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .top-pick-meta small { font-size: 0.72rem; color: var(--gold); font-weight: 700; }
+
+        .view-toggle-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .view-toggle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .view-toggle-btn.active,
+        .view-toggle-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+        }
+
+        .tools-grid.list-view {
+            grid-template-columns: 1fr !important;
+            gap: 10px;
+        }
+        .tools-grid.list-view .tool-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 16px;
+        }
+        .tools-grid.list-view .card-header { margin-bottom: 0; flex-shrink: 0; }
+        .tools-grid.list-view .card-actions-right { display: none; }
+        .tools-grid.list-view .tool-icon { width: 42px; height: 42px; font-size: 1.2rem; }
+        .tools-grid.list-view h3 { margin-bottom: 2px; font-size: 0.98rem; white-space: nowrap; }
+        .tools-grid.list-view p { -webkit-line-clamp: 1; font-size: 0.82rem; }
+        .tools-grid.list-view .new-badge { display: none; }
+
+        .verified-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-top: 10px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            width: fit-content;
+        }
+        .tools-grid.list-view .verified-pill { margin-top: 0; margin-inline-start: auto; flex-shrink: 0; }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .about-badge { animation: badgeFloat 5s ease-in-out infinite; }
+
+        @media (max-width: 1024px) { .top-picks-row { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .top-picks-row { grid-template-columns: 1fr; } }
 
         /* ===== Wow Layer ===== */
         #scrollProgress {
@@ -2952,7 +3052,7 @@
     <!-- Hero Section -->
     <section class="hero" id="top">
         <div class="hero-content">
-            <div class="hero-pill" data-i18n="heroPill">⚡ 40+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
+            <div class="hero-pill" data-i18n="heroPill">⚡ 42+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
             <h1 id="heroTitle">مرحباً بك في موقع <span class="highlight">علي جبار</span></h1>
             <p data-i18n="heroSubtitle">أدوات رقمية احترافية تعمل 100% محلياً بدون سيرفر أو إنترنت، لتعديل النصوص، إنشاء رموز QR، ضغط الصور، وتحويلها إلى PDF بسهولة تامة.</p>
             <div class="hero-buttons">
@@ -2968,7 +3068,7 @@
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal17')" data-i18n="dockReports">⏳ منشئ التقارير (قريباً)</button>
             </div>
             <div class="hero-metrics">
-                <span><strong data-count="40" data-suffix="+">40+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
+                <span><strong data-count="42" data-suffix="+">42+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
                 <span><strong>0ms</strong> <em style="font-style:normal" data-i18n="metSpeed">معالجة فورية محلية</em></span>
                 <span><strong data-count="100" data-suffix="%">100%</strong> <em style="font-style:normal" data-i18n="metPrivacy">خصوصية ملفاتك</em></span>
                 <span><strong>AR / EN</strong> <em style="font-style:normal" data-i18n="metLang">ثنائي اللغة</em></span>
@@ -2987,7 +3087,7 @@
                         <div class="icon">🏠</div>
                         <span data-i18n="catAll">الرئيسية</span>
                     </div>
-                    <small class="category-count" id="count-all">40</small>
+                    <small class="category-count" id="count-all">42</small>
                 </button>
                 <button type="button" class="category-item" data-cat="favorites" onclick="filterCategory('favorites', this)">
                     <div class="category-left">
@@ -3008,7 +3108,7 @@
                         <div class="icon">⚙️</div>
                         <span data-i18n="catCad">الهندسة و 3D</span>
                     </div>
-                    <small class="category-count" id="count-cad">6</small>
+                    <small class="category-count" id="count-cad">7</small>
                 </button>
                 <button type="button" class="category-item" data-cat="pdf" onclick="filterCategory('pdf', this)">
                     <div class="category-left">
@@ -3029,7 +3129,7 @@
                         <div class="icon">🖼️</div>
                         <span data-i18n="catImages">الصور</span>
                     </div>
-                    <small class="category-count" id="count-images">2</small>
+                    <small class="category-count" id="count-images">3</small>
                 </button>
                 <button type="button" class="category-item" data-cat="developers" onclick="filterCategory('developers', this)">
                     <div class="category-left">
@@ -3063,7 +3163,30 @@
                     <h2 id="toolsHeading" data-i18n="toolsHeading">أدوات علي جبار</h2>
                     <p id="toolsSubheading" data-i18n="toolsSubheading">مجموعة من الأدوات الرقمية المتطورة التي تعمل محلياً بالكامل</p>
                 </div>
-                <div class="tools-count-badge" id="visibleToolsBadge">40 أداة</div>
+                <div class="view-toggle-wrap">
+                    <div class="tools-count-badge" id="visibleToolsBadge">42 أداة</div>
+                    <button type="button" class="view-toggle-btn active" id="btnViewGrid" title="عرض شبكة" onclick="setToolsViewMode('grid')">⊞</button>
+                    <button type="button" class="view-toggle-btn" id="btnViewList" title="عرض قائمة" onclick="setToolsViewMode('list')">☰</button>
+                </div>
+            </div>
+
+            <div class="top-picks-row" id="topPicksRow">
+                <button type="button" class="top-pick-btn" onclick="openModal('modal19')">
+                    <span class="top-pick-icon">🧊</span>
+                    <span class="top-pick-meta"><strong>مختبر CAD و 3D</strong><small>STEP • GLB • STL</small></span>
+                </button>
+                <button type="button" class="top-pick-btn" onclick="openModal('modal22')">
+                    <span class="top-pick-icon">🔄</span>
+                    <span class="top-pick-meta"><strong>محوّل الملفات الشامل</strong><small>7 فئات كاملة</small></span>
+                </button>
+                <button type="button" class="top-pick-btn" onclick="openModal('modal39')">
+                    <span class="top-pick-icon">🔥</span>
+                    <span class="top-pick-meta"><strong>توازن المادة للغاز p/z</strong><small>GIIP • R² • PDF</small></span>
+                </button>
+                <button type="button" class="top-pick-btn" onclick="openModal('modal33')">
+                    <span class="top-pick-icon">🧠</span>
+                    <span class="top-pick-meta"><strong>شارح الملفات الذكي</strong><small>فيديو • صوت • صور</small></span>
+                </button>
             </div>
 
             <div class="tools-grid" id="toolsGrid">
@@ -3365,6 +3488,20 @@
                     <p data-i18n="t38Desc">حل المعادلة التربيعية وأنظمة المعادلات الخطية وارسم أي دالة مع الجذور والمشتقة والتكامل.</p>
                 </div>
 
+                <!-- Card 42: VoltSim Circuit Simulator Lab -->
+                <div class="tool-card" data-cat="cad" data-modal="modal42" data-hash="voltsim" onclick="openModal('modal42')">
+                    <span class="new-badge">NEW ⚡</span>
+                    <div class="card-header">
+                        <div class="tool-icon">⚡</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal42" onclick="toggleFav(event, 'modal42')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t42Title">محاكي الدوائر الكهربائية (VoltSim Lab)</h3>
+                    <p data-i18n="t42Desc">صمّم وشغّل دوائر كهربائية حقيقية بتحليل عقدي MNA: بطاريات، مقاومات، LED، مفاتيح، متسعات، أسلاك، وأوسيلوسكوب حي.</p>
+                </div>
+
                 <!-- Card 33: Smart File Explainer & Reader -->
                 <div class="tool-card" data-cat="pdf" data-modal="modal33" data-hash="file-explainer" onclick="openModal('modal33')">
                     <span class="new-badge">NEW ✦</span>
@@ -3417,6 +3554,20 @@
                     </div>
                     <h3 data-i18n="t28Title">ضغط الصور الجماعي ومقارنة صورتين</h3>
                     <p data-i18n="t28Desc">اضغط عدة صور دفعة واحدة مع حساب نسبة التوفير، أو قارن بين صورتين بشريط سحب تفاعلي.</p>
+                </div>
+
+                <!-- Card 41: Image to Text OCR -->
+                <div class="tool-card" data-cat="images" data-modal="modal41" data-hash="ocr" onclick="openModal('modal41')">
+                    <span class="new-badge">NEW ✦</span>
+                    <div class="card-header">
+                        <div class="tool-icon">📝</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal41" onclick="toggleFav(event, 'modal41')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t41Title">استخراج النص من الصور (OCR → Word)</h3>
+                    <p data-i18n="t41Desc">ارفع صورة ورقة أو سلايد لاستخراج النص بالعربي أو الإنجليزي مع النسخ المباشر أو التصدير Word بخط Times New Roman.</p>
                 </div>
 
                 <!-- Card 8: Color & Gradient -->
@@ -3616,7 +3767,7 @@
             <p data-i18n="aboutP2">موقع "علي جبار" يجمع بين التصميم الأنيق والأداء العالي مع عمل جميع الأدوات محلياً في متصفحك بدون الحاجة لأي سيرفر.</p>
             <div class="about-stats">
                 <div class="stat-item">
-                    <span class="stat-number">40+</span>
+                    <span class="stat-number">42+</span>
                     <span class="stat-label" data-i18n="statTools">أداة فورية</span>
                 </div>
                 <div class="stat-item">
@@ -5482,6 +5633,168 @@
         </div>
     </div>
 
+    <!-- Modal 41: Image to Text OCR (Copy & Times New Roman Word) -->
+    <div class="modal-overlay" id="modal41">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal('modal41')">&times;</button>
+            <div class="modal-title" data-i18n="t41Title">استخراج النص من الصور (OCR → Word)</div>
+            <div class="tool-content">
+                <div class="modal-mini-bar">
+                    <button type="button" class="mini-bar-btn" onclick="ocrReset()">مسح</button>
+                </div>
+
+                <div id="ocrDropZone" onclick="document.getElementById('ocrFileInput').click()" ondragover="event.preventDefault(); this.style.borderColor='var(--gold)';" ondragleave="this.style.borderColor='var(--border)';" ondrop="ocrHandleDrop(event)" style="border:2px dashed var(--border); border-radius:14px; padding:18px; text-align:center; cursor:pointer; background:rgba(255,255,255,0.02); margin-bottom:12px;">
+                    <div style="font-size:1.6rem; margin-bottom:4px;">📷📝</div>
+                    <div style="font-weight:700; font-size:0.96rem;">اسحب صورة ورقة أو سلايد هنا أو اضغط للاختيار</div>
+                    <div id="ocrMeta" style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">يدعم: PNG, JPG, JPEG, WEBP, BMP (يشتغل مباشرة بمتصفحك)</div>
+                    <input type="file" id="ocrFileInput" accept="image/*" onchange="ocrHandleFile(event)" style="display:none;">
+                </div>
+
+                <div id="ocrPreviewWrap" style="display:none; margin-bottom:12px; text-align:center; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:10px;">
+                    <img id="ocrPreviewImg" alt="معاينة الصورة" style="max-width:100%; max-height:240px; border-radius:8px;">
+                </div>
+
+                <div class="color-row" style="margin-bottom:12px;">
+                    <div style="flex:1; min-width:160px;">
+                        <label class="tool-label" for="ocrLang">لغة النص بالصورة:</label>
+                        <select id="ocrLang" class="tool-select" style="margin-bottom:0;">
+                            <option value="ara+eng" selected>العربية + الإنجليزية (ara+eng)</option>
+                            <option value="ara">العربية فقط (ara)</option>
+                            <option value="eng">الإنجليزية فقط (eng)</option>
+                        </select>
+                    </div>
+                    <div style="flex:1; min-width:160px; display:flex; align-items:flex-end;">
+                        <button type="button" class="tool-btn" id="ocrRunBtn" style="margin-bottom:0;" onclick="ocrRun()">🔍 استخراج النص الآن</button>
+                    </div>
+                </div>
+
+                <div id="ocrProgWrap" style="display:none; margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">
+                        <span id="ocrProgLabel">جاري التحضير...</span>
+                        <strong id="ocrProgPct" style="color:var(--gold);">0%</strong>
+                    </div>
+                    <div style="width:100%; height:8px; background:var(--bg-card); border-radius:999px; overflow:hidden; border:1px solid var(--border);">
+                        <div id="ocrProgBar" style="width:0%; height:100%; background:linear-gradient(90deg, var(--gold), var(--gold-dark)); transition:width 0.2s ease;"></div>
+                    </div>
+                </div>
+
+                <label class="tool-label" for="ocrOutput">النص المستخرج (قابل للتعديل قبل النسخ أو التصدير):</label>
+                <textarea id="ocrOutput" class="tool-input" dir="auto" style="min-height:190px; font-family:'Times New Roman', Times, serif; font-size:1.05rem; line-height:1.8;" placeholder="سيظهر النص المستخرج من الصورة هنا..."></textarea>
+
+                <div class="tool-actions">
+                    <button type="button" class="tool-btn" onclick="ocrExportWord()">📝 تصدير Word (.doc) بخط Times New Roman</button>
+                    <button type="button" class="copy-btn" onclick="ocrCopyText()">📋 نسخ النص</button>
+                    <button type="button" class="copy-btn" onclick="ocrExportTxt()">📄 تحميل TXT</button>
+                </div>
+                <div class="status-msg" id="status41"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 42: VoltSim-Style Real-Time Circuit Simulator (MNA Physics) -->
+    <div class="modal-overlay" id="modal42">
+        <div class="modal" style="padding:14px 16px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal42')">&times;</button>
+            <div class="modal-title" data-i18n="t42Title" style="margin-bottom:8px; font-size:1.25rem;">محاكي الدوائر الكهربائية (VoltSim Lab)</div>
+            <div class="tool-content" style="display:flex; flex-direction:column; gap:10px; max-width:none; width:100%; height:calc(100dvh - 82px);">
+                <!-- Top Control Bar -->
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:rgba(15,23,42,0.88); border:1px solid rgba(168,85,247,0.35); border-radius:12px; padding:8px 12px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                        <button type="button" class="mini-bar-btn" id="vsPlayBtn" onclick="vsToggleRun()" style="background:#10b981; color:#052e16; font-weight:800; border-color:#34d399;">⏸ إيقاف مؤقت</button>
+                        <button type="button" class="mini-bar-btn" onclick="vsResetTime()" title="إعادة ضبط الزمن والمنحنى">↺ تصفير الزمن</button>
+                        <button type="button" class="mini-bar-btn" onclick="vsClearAll()" style="color:#fda4af; border-color:rgba(244,63,94,0.4);">🗑 مسح الدائرة</button>
+                        <span style="color:var(--text-muted); font-size:0.78rem; margin:0 4px;">| أمثلة جاهزة:</span>
+                        <select id="vsPresetSelect" class="tool-select" onchange="vsLoadPreset(this.value)" style="margin:0; width:auto; padding:5px 10px; font-size:0.82rem; min-width:170px;">
+                            <option value="led">LED + مقاومة + مفتاح</option>
+                            <option value="divider">مقسم جهد (10V / 1k / 1k)</option>
+                            <option value="ohm">قانون أوم (12V / 2kΩ)</option>
+                            <option value="rc">شحن متسعة RC + أوسيلوسكوب</option>
+                        </select>
+                    </div>
+                    <div id="vsHud" style="display:flex; flex-wrap:wrap; gap:10px; font-family:monospace; font-size:0.82rem; direction:ltr; color:#e2e8f0;">
+                        <span id="vsHudTime">t = 0.00 s</span>
+                        <span id="vsHudNodes">Nodes: 0</span>
+                        <span id="vsHudProbe" style="color:#38bdf8; font-weight:700;">V: 0.00 V | I: 0.00 mA</span>
+                    </div>
+                </div>
+
+                <!-- Main Workspace -->
+                <div style="display:flex; flex:1; gap:10px; min-height:360px; flex-wrap:wrap;">
+                    <!-- Left Palette -->
+                    <div id="vsPalette" style="display:flex; flex-direction:column; gap:6px; width:148px; min-width:130px; background:rgba(15,23,42,0.88); border:1px solid var(--border); border-radius:12px; padding:8px; overflow-y:auto;">
+                        <div style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-bottom:2px; font-weight:700;">الأدوات والقطع</div>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="select" onclick="vsSetTool('select')" style="text-align:right; justify-content:flex-start; background:rgba(168,85,247,0.28); border-color:#a855f7;">🖱 تحديد / مفتاح</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="wire" onclick="vsSetTool('wire')" style="text-align:right; justify-content:flex-start;">━ سلك توصيل</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="voltage" onclick="vsSetTool('voltage')" style="text-align:right; justify-content:flex-start;">🔋 مصدر DC (V)</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="resistor" onclick="vsSetTool('resistor')" style="text-align:right; justify-content:flex-start;">▭ مقاومة (Ω)</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="led" onclick="vsSetTool('led')" style="text-align:right; justify-content:flex-start;">💡 دايود ضوئي LED</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="switch" onclick="vsSetTool('switch')" style="text-align:right; justify-content:flex-start;">⏻ مفتاح (Switch)</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="capacitor" onclick="vsSetTool('capacitor')" style="text-align:right; justify-content:flex-start;">╢ متسعة (µF)</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="ground" onclick="vsSetTool('ground')" style="text-align:right; justify-content:flex-start;">⏚ أرضي (GND)</button>
+                        <button type="button" class="mini-bar-btn vs-tool-btn" data-tool="delete" onclick="vsSetTool('delete')" style="text-align:right; justify-content:flex-start; color:#fda4af;">✖ حذف قطعة</button>
+                        <div style="margin-top:auto; font-size:0.7rem; color:#94a3b8; line-height:1.5; border-top:1px solid var(--border); padding-top:6px;">
+                            • اختر قطعة واضغط نقطتين على الشبكة لرسمها.<br>
+                            • أداة «تحديد» لتغيير القيم أو فتح/غلق المفتاح.
+                        </div>
+                    </div>
+
+                    <!-- Center Canvas -->
+                    <div id="vsCanvasWrap" style="flex:1; min-width:280px; position:relative; background:#070b14; border:1px solid rgba(168,85,247,0.35); border-radius:12px; overflow:hidden; min-height:320px;">
+                        <canvas id="vsCanvas" style="display:block; width:100%; height:100%; cursor:crosshair; touch-action:none;"></canvas>
+                        <div id="vsHintBanner" style="position:absolute; top:8px; left:10px; background:rgba(15,23,42,0.82); color:#cbd5e1; font-size:0.74rem; padding:4px 10px; border-radius:999px; border:1px solid rgba(148,163,184,0.25); pointer-events:none; direction:rtl;">الوضع: تحديد — اضغط على أي قطعة لتعديلها أو على المفتاح لتبديله</div>
+                        <div style="position:absolute; bottom:8px; left:10px; background:rgba(15,23,42,0.78); color:#94a3b8; font-size:0.7rem; padding:3px 9px; border-radius:8px; pointer-events:none; direction:ltr;">MNA Physics Solver • Gaussian Elimination</div>
+                    </div>
+
+                    <!-- Right Inspector & Oscilloscope -->
+                    <div style="display:flex; flex-direction:column; gap:10px; width:250px; min-width:220px; background:rgba(15,23,42,0.88); border:1px solid var(--border); border-radius:12px; padding:10px; overflow-y:auto;">
+                        <div>
+                            <div style="font-size:0.78rem; font-weight:800; color:#c084fc; margin-bottom:6px;">خصائص القطعة المحددة</div>
+                            <div id="vsPropsEmpty" style="font-size:0.78rem; color:var(--text-muted); line-height:1.6;">اضغط على أي قطعة في الشبكة لعرض الجهد والتيار والقدرة وتعديل قيمتها.</div>
+                            <div id="vsPropsBody" style="display:none; flex-direction:column; gap:7px; font-size:0.8rem;">
+                                <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">النوع:</span><strong id="vsPropType" style="color:#f8fafc;">-</strong></div>
+                                <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">فرق الجهد (ΔV):</span><strong id="vsPropV" style="color:#38bdf8; direction:ltr;">0.00 V</strong></div>
+                                <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">التيار (I):</span><strong id="vsPropI" style="color:#34d399; direction:ltr;">0.00 mA</strong></div>
+                                <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">القدرة (P):</span><strong id="vsPropP" style="color:#fbbf24; direction:ltr;">0.00 mW</strong></div>
+                                <div id="vsPropValWrap" style="display:none; margin-top:2px;">
+                                    <label id="vsPropValLabel" class="tool-label" for="vsPropValInput" style="font-size:0.75rem; margin-bottom:4px;">القيمة:</label>
+                                    <input id="vsPropValInput" type="number" step="any" class="tool-input" style="margin-bottom:0; padding:6px 8px; font-size:0.85rem; direction:ltr;" oninput="vsUpdateSelectedProp(this.value)">
+                                </div>
+                                <div id="vsPropColorWrap" style="display:none;">
+                                    <label class="tool-label" for="vsPropColor" style="font-size:0.75rem; margin-bottom:4px;">لون LED:</label>
+                                    <select id="vsPropColor" class="tool-select" style="margin-bottom:0; padding:5px 8px; font-size:0.82rem;" onchange="vsUpdateLedColor(this.value)">
+                                        <option value="#22c55e">أخضر (Green)</option>
+                                        <option value="#ef4444">أحمر (Red)</option>
+                                        <option value="#3b82f6">أزرق (Blue)</option>
+                                        <option value="#eab308">أصفر (Yellow)</option>
+                                        <option value="#a855f7">بنفسجي (Purple)</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="tool-btn" id="vsPropToggleSw" style="display:none; margin:2px 0 0; padding:7px;" onclick="vsToggleSelectedSwitch()">تبديل حالة المفتاح</button>
+                                <button type="button" class="mini-bar-btn" style="color:#fda4af; border-color:rgba(244,63,94,0.4);" onclick="vsDeleteSelected()">حذف هذه القطعة</button>
+                            </div>
+                        </div>
+
+                        <div style="border-top:1px solid var(--border); padding-top:8px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <span style="font-size:0.76rem; font-weight:800; color:#38bdf8;">الأوسيلوسكوب (Oscilloscope)</span>
+                                <span style="font-size:0.68rem; color:var(--text-muted); direction:ltr;">V / mA</span>
+                            </div>
+                            <canvas id="vsScope" width="230" height="125" style="width:100%; height:125px; background:#030712; border:1px solid rgba(56,189,248,0.3); border-radius:8px; display:block;"></canvas>
+                            <div style="display:flex; justify-content:space-between; font-size:0.68rem; margin-top:4px; direction:ltr;">
+                                <span style="color:#38bdf8;">■ Voltage (V)</span>
+                                <span style="color:#34d399;">■ Current (mA)</span>
+                            </div>
+                        </div>
+
+                        <div style="border-top:1px solid var(--border); padding-top:8px; font-size:0.74rem; color:var(--text-muted); line-height:1.6;">
+                            تم التصميم والتطوير بواسطة <strong style="color:#c084fc;">المهندس علي جبار</strong> • منصة <strong style="color:#e2e8f0;">ENG AJ</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- AJ AI General-Purpose Assistant Modal (Coming Soon) -->
     <div class="modal-overlay" id="modalAjAi">
         <div class="modal" style="text-align:center;">
@@ -5639,7 +5952,7 @@
             ar: {
                 brandName: 'علي جبار',
                 searchPlaceholder: 'ابحث عن أداة...',
-                heroPill: '⚡ 40+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
+                heroPill: '⚡ 42+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
                 dockDca: '📈 محلل تناقص الإنتاج',
                 dockConv: '🔄 محوّل الملفات الشامل',
                 dockCad: '🧊 عارض 3D / CAD',
@@ -5748,6 +6061,10 @@
                 dlExportPdf: '📄 تصدير عملية الرسم كاملة (PDF)',
                 t39Title: 'توازن المادة للغاز (p/z Plot & GIIP)',
                 t39Desc: 'ارسم خط الانحدار الخطي لـ p/z مقابل Gp واحسب الاحتياطي الأصلي للغاز GIIP ومعامل الارتباط R² وتصدير التقرير.',
+                t41Title: 'استخراج النص من الصور (OCR → Word)',
+                t41Desc: 'ارفع صورة ورقة أو سلايد لاستخراج النص بالعربي أو الإنجليزي مع النسخ المباشر أو التصدير Word بخط Times New Roman.',
+                t42Title: 'محاكي الدوائر الكهربائية (VoltSim Lab)',
+                t42Desc: 'صمّم وشغّل دوائر كهربائية حقيقية بتحليل عقدي MNA: بطاريات، مقاومات، LED، مفاتيح، متسعات، أسلاك، وأوسيلوسكوب حي.',
                 t40Title: 'قارئ وراسم ملفات المجسات (.LAS Viewer)',
                 t40Desc: 'ارفع ملف .las حقيقي من أي بئر لفحص جودة البيانات ورسم مسارات المجسات حسب العمق مع تصدير SVG/PNG وتقرير رسمي.',
                 t34Title: 'حاسبة الاحتياطي الحجمي (STOIIP / GIIP)',
@@ -5808,7 +6125,7 @@
             en: {
                 brandName: 'Ali Jabbar',
                 searchPlaceholder: 'Search for a tool...',
-                heroPill: '⚡ 40+ pro tools • 100% local & private • no server',
+                heroPill: '⚡ 42+ pro tools • 100% local & private • no server',
                 dockDca: '📈 Decline Curve Analyzer',
                 dockConv: '🔄 Universal File Converter',
                 dockCad: '🧊 3D / CAD Viewer',
@@ -5917,6 +6234,10 @@
                 dlExportPdf: '📄 Export Complete Process (PDF)',
                 t39Title: 'Gas Material Balance (p/z Plot)',
                 t39Desc: 'Plot p/z vs Gp with exact linear regression to determine GIIP, R², and abandonment recovery factor.',
+                t41Title: 'Image to Text OCR (Word / Copy)',
+                t41Desc: 'Extract Arabic or English text from images/slides locally, copy immediately or export to Word (.doc) in Times New Roman.',
+                t42Title: 'Circuit Simulator (VoltSim Lab)',
+                t42Desc: 'Build and simulate real-time circuits with MNA physics: DC sources, resistors, LEDs, switches, capacitors, wires, and live oscilloscope.',
                 t40Title: 'LAS Well Log Viewer & QC (.las)',
                 t40Desc: 'Parse real CWLS LAS 2.0 files, check NULL/missing data quality, and plot multi-track depth logs to SVG/PNG.',
                 t34Title: 'Volumetric Reserves (STOIIP / GIIP)',
@@ -6196,6 +6517,7 @@
             if (modalId === 'modal38') { mathInit(); }
             if (modalId === 'modal39') { pzRun(); }
             if (modalId === 'modal40') { lasInit(); }
+            if (modalId === 'modal42') { vsInit(); }
             if (modalId === 'modalAjAi') { ajAiInit(); }
         }
 
@@ -6209,6 +6531,7 @@
             }, 250);
             modalTimers.set(overlay, timer);
             document.body.style.overflow = '';
+            if (overlay.id === 'modal42' && typeof vsPauseLoop === 'function') vsPauseLoop();
             if (location.hash && document.querySelector(`.tool-card[data-hash="${location.hash.slice(1)}"]`)) {
                 try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
             }
@@ -14178,8 +14501,173 @@
             }
         }
 
+        function setToolsViewMode(mode) {
+            const isList = mode === 'list';
+            const grid = document.getElementById('toolsGrid');
+            if (grid) grid.classList.toggle('list-view', isList);
+            const bg = document.getElementById('btnViewGrid'), bl = document.getElementById('btnViewList');
+            if (bg) bg.classList.toggle('active', !isList);
+            if (bl) bl.classList.toggle('active', isList);
+            try { localStorage.setItem('aj_view_mode', isList ? 'list' : 'grid'); } catch {}
+        }
+
+        /* ===================== Tool 41: Image to Text OCR (Tesseract.js -> Copy / Times New Roman Word) ===================== */
+        const ocrState = { file: null, dataUrl: '' };
+        let tesseractLoaderPromise = null;
+
+        function ensureTesseract() {
+            if (window.Tesseract) return Promise.resolve(window.Tesseract);
+            if (tesseractLoaderPromise) return tesseractLoaderPromise;
+            tesseractLoaderPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('تعذر تحميل محرك OCR'));
+                s.onerror = () => reject(new Error('تعذر الاتصال لتحميل محرك OCR (تأكد من وجود إنترنت بأول مرة)'));
+                document.head.appendChild(s);
+            });
+            return tesseractLoaderPromise;
+        }
+
+        function ocrHandleDrop(e) {
+            e.preventDefault();
+            const dz = document.getElementById('ocrDropZone');
+            if (dz) dz.style.borderColor = 'var(--border)';
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length) ocrHandleFile({ target: { files } });
+        }
+
+        function ocrHandleFile(e) {
+            const f = e && e.target && e.target.files && e.target.files[0];
+            if (!f) return;
+            ocrState.file = f;
+            document.getElementById('ocrMeta').textContent = `${f.name} (${(f.size / 1024).toFixed(1)} KB) — جاهز للاستخراج`;
+            const r = new FileReader();
+            r.onload = (ev) => {
+                ocrState.dataUrl = ev.target.result;
+                document.getElementById('ocrPreviewImg').src = ocrState.dataUrl;
+                document.getElementById('ocrPreviewWrap').style.display = 'block';
+            };
+            r.readAsDataURL(f);
+            setStatus('status41', 'تم تحميل الصورة — اضغط "🔍 استخراج النص الآن" ✓', true);
+        }
+
+        function ocrReset() {
+            ocrState.file = null;
+            ocrState.dataUrl = '';
+            document.getElementById('ocrFileInput').value = '';
+            document.getElementById('ocrPreviewWrap').style.display = 'none';
+            document.getElementById('ocrPreviewImg').removeAttribute('src');
+            document.getElementById('ocrProgWrap').style.display = 'none';
+            document.getElementById('ocrOutput').value = '';
+            document.getElementById('ocrMeta').textContent = 'يدعم: PNG, JPG, JPEG, WEBP, BMP (يشتغل مباشرة بمتصفحك)';
+            setStatus('status41', '');
+        }
+
+        async function ocrRun() {
+            if (!ocrState.dataUrl) { setStatus('status41', 'يرجى اختيار صورة أولاً', false); return; }
+            const lang = document.getElementById('ocrLang').value || 'ara+eng';
+            const btn = document.getElementById('ocrRunBtn');
+            const pWrap = document.getElementById('ocrProgWrap');
+            const pBar = document.getElementById('ocrProgBar');
+            const pPct = document.getElementById('ocrProgPct');
+            const pLbl = document.getElementById('ocrProgLabel');
+
+            btn.disabled = true;
+            pWrap.style.display = 'block';
+            pBar.style.width = '5%';
+            pPct.textContent = '5%';
+            pLbl.textContent = 'جاري تحميل محرك OCR...';
+            setStatus('status41', 'جاري قراءة النص من الصورة...', true);
+
+            try {
+                const Tesseract = await ensureTesseract();
+                const res = await Tesseract.recognize(ocrState.dataUrl, lang, {
+                    logger: (m) => {
+                        if (m && typeof m.progress === 'number') {
+                            const pct = Math.max(5, Math.round(m.progress * 100));
+                            pBar.style.width = pct + '%';
+                            pPct.textContent = pct + '%';
+                            pLbl.textContent = m.status || 'جاري المعالجة...';
+                        }
+                    }
+                });
+                const text = (res && res.data && res.data.text || '').trim();
+                document.getElementById('ocrOutput').value = text;
+                pBar.style.width = '100%';
+                pPct.textContent = '100%';
+                pLbl.textContent = 'اكتمل الاستخراج ✓';
+                setStatus('status41', text ? 'تم استخراج النص بنجاح! يمكنك تعديله أو نسخه أو تصديره Word ✓' : 'لم يُعثر على نص واضح في الصورة', Boolean(text));
+            } catch (err) {
+                setStatus('status41', err.message || 'تعذر استخراج النص', false);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function ocrCopyText() {
+            const txt = (document.getElementById('ocrOutput').value || '').trim();
+            if (!txt) { setStatus('status41', 'لا يوجد نص للنسخ', false); return; }
+            navigator.clipboard.writeText(txt).then(() => {
+                setStatus('status41', 'تم نسخ النص بنجاح ✓', true);
+            }).catch(() => setStatus('status41', 'تعذر النسخ التلقائي', false));
+        }
+
+        function ocrBuildWordHtml(text) {
+            const isAr = /[\u0600-\u06FF]/.test(text);
+            const esc = s => String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+            const paras = text.split(/\r?\n/).map(line => line.trim() ? `<p>${esc(line)}</p>` : '<p>&nbsp;</p>').join('\n');
+            return `<!DOCTYPE html>
+<html lang="${isAr ? 'ar' : 'en'}" dir="${isAr ? 'rtl' : 'ltr'}">
+<head>
+<meta charset="UTF-8">
+<title>Extracted Text — ENG AJ</title>
+<style>
+  @page { size: A4; margin: 20mm; }
+  * { font-family: 'Times New Roman', Times, serif !important; }
+  body { font-size: 13pt; line-height: 1.8; color: #111; margin: 0; padding: 10px 18px; }
+  p { margin: 0 0 8pt; text-align: justify; }
+</style>
+</head>
+<body>
+${paras}
+</body>
+</html>`;
+        }
+
+        function ocrExportWord() {
+            const txt = (document.getElementById('ocrOutput').value || '').trim();
+            if (!txt) { setStatus('status41', 'لا يوجد نص لتصديره كملف Word', false); return; }
+            const html = ocrBuildWordHtml(txt);
+            const base = (ocrState.file && ocrState.file.name) ? ocrState.file.name.replace(/\.[^.]+$/, '') : 'extracted-text';
+            dlTriggerDownload(new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' }), `${base}-times-new-roman.doc`);
+            setStatus('status41', 'تم تصدير ملف Word (.doc) بخط Times New Roman ✓', true);
+        }
+
+        function ocrExportTxt() {
+            const txt = (document.getElementById('ocrOutput').value || '').trim();
+            if (!txt) { setStatus('status41', 'لا يوجد نص للتحميل', false); return; }
+            const base = (ocrState.file && ocrState.file.name) ? ocrState.file.name.replace(/\.[^.]+$/, '') : 'extracted-text';
+            dlTriggerDownload(new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' }), `${base}.txt`);
+            setStatus('status41', 'تم تحميل ملف TXT ✓', true);
+        }
+
         /* ===================== Wow Layer (progress, counters, spotlight, reveal) ===================== */
         (function initWowLayer() {
+            // Apply saved view mode & add VERIFIED badges to verified engineering tools
+            try {
+                const vm = localStorage.getItem('aj_view_mode');
+                if (vm === 'list') setToolsViewMode('list');
+            } catch {}
+            const verifiedModals = ['modal29', 'modal30', 'modal32', 'modal34', 'modal35', 'modal38', 'modal39', 'modal40'];
+            verifiedModals.forEach(mid => {
+                const card = document.querySelector(`.tool-card[data-modal="${mid}"]`);
+                if (card && !card.querySelector('.verified-pill')) {
+                    const pill = document.createElement('span');
+                    pill.className = 'verified-pill';
+                    pill.textContent = '✓ VERIFIED';
+                    card.appendChild(pill);
+                }
+            });
             const bar = document.createElement('div');
             bar.id = 'scrollProgress';
             document.body.appendChild(bar);
@@ -14261,6 +14749,859 @@
             });
         }
 
+        /* ===================== Tool 42: VoltSim-Style Real-Time Circuit Simulator (MNA) ===================== */
+        const VS_GRID = 36;
+        const vsState = {
+            initialized: false,
+            running: true,
+            rafId: null,
+            lastTs: 0,
+            simTime: 0,
+            phase: 0,
+            tool: 'select',
+            pendingStart: null,
+            hoverPt: null,
+            selectedId: null,
+            nextId: 1,
+            comps: [],
+            nodeVoltages: {},
+            nodeKeyToIdx: {},
+            nodeCount: 0,
+            scopeV: [],
+            scopeI: [],
+            scopeLastSample: 0,
+            probeCompId: null
+        };
+
+        function vsPtKey(gx, gy) { return gx + ',' + gy; }
+
+        function vsCanvasToGrid(clientX, clientY) {
+            const cv = document.getElementById('vsCanvas');
+            const rect = cv.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            return { gx: Math.round(x / VS_GRID), gy: Math.round(y / VS_GRID), px: x, py: y };
+        }
+
+        function vsResizeCanvas() {
+            const cv = document.getElementById('vsCanvas');
+            const wrap = document.getElementById('vsCanvasWrap');
+            if (!cv || !wrap) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(300, wrap.clientWidth);
+            const h = Math.max(320, wrap.clientHeight);
+            if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+                cv.width = Math.round(w * dpr);
+                cv.height = Math.round(h * dpr);
+                cv.style.width = w + 'px';
+                cv.style.height = h + 'px';
+                const ctx = cv.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+        }
+
+        function vsInit() {
+            if (!vsState.initialized) {
+                vsState.initialized = true;
+                const cv = document.getElementById('vsCanvas');
+                if (cv) {
+                    cv.addEventListener('pointerdown', vsOnPointerDown);
+                    cv.addEventListener('pointermove', vsOnPointerMove);
+                }
+                window.addEventListener('resize', () => {
+                    const m = document.getElementById('modal42');
+                    if (m && m.classList.contains('active')) { vsResizeCanvas(); vsRender(); }
+                });
+                vsLoadPreset('led');
+            }
+            vsResizeCanvas();
+            vsState.lastTs = performance.now();
+            vsStartLoop();
+        }
+
+        function vsStartLoop() {
+            if (vsState.rafId) return;
+            const tick = (ts) => {
+                const m = document.getElementById('modal42');
+                if (!m || !m.classList.contains('active')) { vsState.rafId = null; return; }
+                const dtReal = Math.min(0.05, Math.max(0.001, (ts - vsState.lastTs) / 1000));
+                vsState.lastTs = ts;
+                if (vsState.running) {
+                    const subSteps = 2;
+                    const dt = dtReal / subSteps;
+                    for (let s = 0; s < subSteps; s++) vsSolveStep(dt);
+                    vsState.simTime += dtReal;
+                    vsState.phase += dtReal * 2.2;
+                    if (vsState.simTime - vsState.scopeLastSample >= 0.035) {
+                        vsState.scopeLastSample = vsState.simTime;
+                        const pr = vsGetProbeValues();
+                        vsState.scopeV.push(pr.v);
+                        vsState.scopeI.push(pr.i * 1000);
+                        if (vsState.scopeV.length > 140) vsState.scopeV.shift();
+                        if (vsState.scopeI.length > 140) vsState.scopeI.shift();
+                    }
+                }
+                vsRender();
+                vsRenderScope();
+                vsUpdateHud();
+                vsState.rafId = requestAnimationFrame(tick);
+            };
+            vsState.rafId = requestAnimationFrame(tick);
+        }
+
+        function vsPauseLoop() {
+            if (vsState.rafId) {
+                cancelAnimationFrame(vsState.rafId);
+                vsState.rafId = null;
+            }
+        }
+
+        function vsToggleRun() {
+            vsState.running = !vsState.running;
+            const btn = document.getElementById('vsPlayBtn');
+            if (btn) {
+                btn.textContent = vsState.running ? '⏸ إيقاف مؤقت' : '▶ تشغيل';
+                btn.style.background = vsState.running ? '#10b981' : '#f59e0b';
+                btn.style.color = '#0f172a';
+            }
+        }
+
+        function vsResetTime() {
+            vsState.simTime = 0;
+            vsState.scopeV = [];
+            vsState.scopeI = [];
+            vsState.scopeLastSample = 0;
+            vsState.comps.forEach(c => { if (c.type === 'capacitor') c.vPrev = 0; });
+            vsSolveStep(0.01);
+            vsRender();
+            vsRenderScope();
+            vsUpdateHud();
+        }
+
+        function vsSetTool(tool) {
+            vsState.tool = tool;
+            vsState.pendingStart = null;
+            document.querySelectorAll('.vs-tool-btn').forEach(b => {
+                const active = b.getAttribute('data-tool') === tool;
+                b.style.background = active ? 'rgba(168,85,247,0.32)' : '';
+                b.style.borderColor = active ? '#a855f7' : '';
+            });
+            const labels = {
+                select: 'الوضع: تحديد — اضغط على أي قطعة لتعديلها أو على المفتاح لتبديله',
+                wire: 'الوضع: سلك توصيل — اضغط نقطة البداية ثم نقطة النهاية',
+                voltage: 'الوضع: مصدر DC — اضغط نقطة القطب (+) ثم القطب (-)',
+                resistor: 'الوضع: مقاومة — اضغط نقطتين على الشبكة',
+                led: 'الوضع: LED — اضغط الأنود (+) ثم الكاثود (-)',
+                switch: 'الوضع: مفتاح — اضغط نقطتين على الشبكة',
+                capacitor: 'الوضع: متسعة — اضغط نقطتين على الشبكة',
+                ground: 'الوضع: أرضي (GND) — اضغط أي نقطة على الشبكة لربطها بالصفر',
+                delete: 'الوضع: حذف — اضغط أي قطعة لإزالتها من الدائرة'
+            };
+            const banner = document.getElementById('vsHintBanner');
+            if (banner) banner.textContent = labels[tool] || '';
+        }
+
+        function vsAddComp(type, x1, y1, x2, y2, opts = {}) {
+            const c = {
+                id: vsState.nextId++,
+                type,
+                x1, y1,
+                x2: type === 'ground' ? x1 : x2,
+                y2: type === 'ground' ? y1 : y2,
+                value: opts.value !== undefined ? opts.value : (type === 'voltage' ? 9 : type === 'resistor' ? 1000 : type === 'capacitor' ? 1000 : 0),
+                closed: opts.closed !== undefined ? opts.closed : true,
+                color: opts.color || '#22c55e',
+                vf: opts.vf || 2.0,
+                vDrop: 0,
+                current: 0,
+                vPrev: 0,
+                ledOn: false
+            };
+            vsState.comps.push(c);
+            return c;
+        }
+
+        function vsClearAll() {
+            vsState.comps = [];
+            vsState.selectedId = null;
+            vsState.probeCompId = null;
+            vsState.pendingStart = null;
+            vsState.scopeV = [];
+            vsState.scopeI = [];
+            vsState.simTime = 0;
+            vsState.nodeVoltages = {};
+            vsState.nodeCount = 0;
+            vsSyncPropsPanel();
+            vsRender();
+            vsRenderScope();
+            vsUpdateHud();
+        }
+
+        function vsLoadPreset(name) {
+            vsClearAll();
+            const sel = document.getElementById('vsPresetSelect');
+            if (sel && sel.value !== name) sel.value = name;
+            if (name === 'led') {
+                vsAddComp('voltage', 3, 2, 3, 8, { value: 9 });
+                vsAddComp('switch', 3, 2, 8, 2, { closed: true });
+                vsAddComp('resistor', 8, 2, 13, 2, { value: 330 });
+                const led = vsAddComp('led', 13, 2, 13, 8, { color: '#22c55e', vf: 2.0 });
+                vsAddComp('wire', 13, 8, 3, 8);
+                vsAddComp('ground', 3, 8, 3, 8);
+                vsState.selectedId = led.id;
+                vsState.probeCompId = led.id;
+            } else if (name === 'divider') {
+                vsAddComp('voltage', 3, 2, 3, 8, { value: 10 });
+                vsAddComp('wire', 3, 2, 10, 2);
+                vsAddComp('resistor', 10, 2, 10, 5, { value: 1000 });
+                const r2 = vsAddComp('resistor', 10, 5, 10, 8, { value: 1000 });
+                vsAddComp('wire', 10, 8, 3, 8);
+                vsAddComp('ground', 3, 8, 3, 8);
+                vsState.selectedId = r2.id;
+                vsState.probeCompId = r2.id;
+            } else if (name === 'ohm') {
+                vsAddComp('voltage', 4, 2, 4, 7, { value: 12 });
+                vsAddComp('wire', 4, 2, 11, 2);
+                const r = vsAddComp('resistor', 11, 2, 11, 7, { value: 2000 });
+                vsAddComp('wire', 11, 7, 4, 7);
+                vsAddComp('ground', 4, 7, 4, 7);
+                vsState.selectedId = r.id;
+                vsState.probeCompId = r.id;
+            } else if (name === 'rc') {
+                vsAddComp('voltage', 3, 2, 3, 8, { value: 10 });
+                vsAddComp('switch', 3, 2, 7, 2, { closed: true });
+                vsAddComp('resistor', 7, 2, 12, 2, { value: 1000 });
+                const c = vsAddComp('capacitor', 12, 2, 12, 8, { value: 1000 });
+                vsAddComp('wire', 12, 8, 3, 8);
+                vsAddComp('ground', 3, 8, 3, 8);
+                vsState.selectedId = c.id;
+                vsState.probeCompId = c.id;
+            }
+            vsSolveStep(0.01);
+            vsSyncPropsPanel();
+            vsRender();
+            vsRenderScope();
+            vsUpdateHud();
+        }
+
+        function vsDistToSeg(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1, dy = y2 - y1;
+            const len2 = dx * dx + dy * dy;
+            if (len2 === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * dx + (py - y1) * dy) / len2;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        }
+
+        function vsHitTest(px, py) {
+            let best = null, bestD = 18;
+            for (const c of vsState.comps) {
+                const x1 = c.x1 * VS_GRID, y1 = c.y1 * VS_GRID;
+                const x2 = c.x2 * VS_GRID, y2 = c.y2 * VS_GRID;
+                const d = c.type === 'ground' ? Math.hypot(px - x1, py - y1) : vsDistToSeg(px, py, x1, y1, x2, y2);
+                if (d < bestD) { bestD = d; best = c; }
+            }
+            return best;
+        }
+
+        function vsOnPointerMove(ev) {
+            const p = vsCanvasToGrid(ev.clientX, ev.clientY);
+            vsState.hoverPt = { gx: p.gx, gy: p.gy };
+        }
+
+        function vsOnPointerDown(ev) {
+            const p = vsCanvasToGrid(ev.clientX, ev.clientY);
+            if (vsState.tool === 'select') {
+                const hit = vsHitTest(p.px, p.py);
+                if (hit) {
+                    vsState.selectedId = hit.id;
+                    vsState.probeCompId = hit.id;
+                    if (hit.type === 'switch') hit.closed = !hit.closed;
+                } else {
+                    vsState.selectedId = null;
+                }
+                vsSolveStep(0.01);
+                vsSyncPropsPanel();
+                vsRender();
+                return;
+            }
+            if (vsState.tool === 'delete') {
+                const hit = vsHitTest(p.px, p.py);
+                if (hit) {
+                    vsState.comps = vsState.comps.filter(x => x.id !== hit.id);
+                    if (vsState.selectedId === hit.id) vsState.selectedId = null;
+                    if (vsState.probeCompId === hit.id) vsState.probeCompId = null;
+                    vsSolveStep(0.01);
+                    vsSyncPropsPanel();
+                    vsRender();
+                }
+                return;
+            }
+            if (vsState.tool === 'ground') {
+                vsAddComp('ground', p.gx, p.gy, p.gx, p.gy);
+                vsSolveStep(0.01);
+                vsRender();
+                return;
+            }
+            if (!vsState.pendingStart) {
+                vsState.pendingStart = { gx: p.gx, gy: p.gy };
+            } else {
+                const s = vsState.pendingStart;
+                if (s.gx !== p.gx || s.gy !== p.gy) {
+                    const added = vsAddComp(vsState.tool, s.gx, s.gy, p.gx, p.gy);
+                    vsState.selectedId = added.id;
+                    vsState.probeCompId = added.id;
+                    vsSolveStep(0.01);
+                    vsSyncPropsPanel();
+                }
+                vsState.pendingStart = null;
+                vsRender();
+            }
+        }
+
+        /* ---- Gaussian Elimination with Partial Pivoting ---- */
+        function vsGaussSolve(A, b) {
+            const n = b.length;
+            if (n === 0) return [];
+            const M = A.map((row, i) => row.concat([b[i]]));
+            for (let col = 0; col < n; col++) {
+                let piv = col;
+                let maxA = Math.abs(M[col][col]);
+                for (let r = col + 1; r < n; r++) {
+                    const v = Math.abs(M[r][col]);
+                    if (v > maxA) { maxA = v; piv = r; }
+                }
+                if (maxA < 1e-13) continue;
+                if (piv !== col) { const tmp = M[col]; M[col] = M[piv]; M[piv] = tmp; }
+                const div = M[col][col];
+                for (let r = col + 1; r < n; r++) {
+                    const f = M[r][col] / div;
+                    if (f === 0) continue;
+                    for (let k = col; k <= n; k++) M[r][k] -= f * M[col][k];
+                }
+            }
+            const x = new Array(n).fill(0);
+            for (let i = n - 1; i >= 0; i--) {
+                const diag = M[i][i];
+                if (Math.abs(diag) < 1e-13) { x[i] = 0; continue; }
+                let sum = M[i][n];
+                for (let k = i + 1; k < n; k++) sum -= M[i][k] * x[k];
+                x[i] = sum / diag;
+            }
+            return x;
+        }
+
+        /* ---- Modified Nodal Analysis (MNA) Solver ---- */
+        function vsSolveStep(dt) {
+            const comps = vsState.comps;
+            const parent = new Map();
+            const find = (k) => {
+                if (!parent.has(k)) parent.set(k, k);
+                let r = k;
+                while (parent.get(r) !== r) r = parent.get(r);
+                let cur = k;
+                while (parent.get(cur) !== r) { const nx = parent.get(cur); parent.set(cur, r); cur = nx; }
+                return r;
+            };
+            const unite = (a, b) => {
+                const ra = find(a), rb = find(b);
+                if (ra !== rb) parent.set(ra, rb);
+            };
+
+            comps.forEach(c => {
+                const k1 = vsPtKey(c.x1, c.y1);
+                const k2 = vsPtKey(c.x2, c.y2);
+                find(k1);
+                find(k2);
+                if (c.type === 'wire') unite(k1, k2);
+            });
+
+            // Ground roots
+            const gndRoots = new Set();
+            comps.forEach(c => {
+                if (c.type === 'ground') gndRoots.add(find(vsPtKey(c.x1, c.y1)));
+            });
+            if (gndRoots.size === 0) {
+                const firstV = comps.find(c => c.type === 'voltage');
+                if (firstV) gndRoots.add(find(vsPtKey(firstV.x2, firstV.y2)));
+                else if (comps.length) gndRoots.add(find(vsPtKey(comps[0].x2, comps[0].y2)));
+            }
+
+            // Map roots -> compact node indices (0 = ground)
+            const rootToNode = new Map();
+            let numN = 0;
+            for (const k of parent.keys()) {
+                const r = find(k);
+                if (gndRoots.has(r)) rootToNode.set(r, 0);
+                else if (!rootToNode.has(r)) rootToNode.set(r, ++numN);
+            }
+            const nodeKeyToIdx = {};
+            for (const k of parent.keys()) nodeKeyToIdx[k] = rootToNode.get(find(k));
+            vsState.nodeKeyToIdx = nodeKeyToIdx;
+            vsState.nodeCount = numN;
+
+            const vSources = comps.filter(c => c.type === 'voltage');
+            const m = vSources.length;
+            const dim = numN + m;
+            if (dim === 0) {
+                comps.forEach(c => { c.vDrop = 0; c.current = 0; c.ledOn = false; });
+                vsState.nodeVoltages = { 0: 0 };
+                return;
+            }
+
+            const nOf = (c, which) => nodeKeyToIdx[vsPtKey(which === 1 ? c.x1 : c.x2, which === 1 ? c.y1 : c.y2)] || 0;
+            const gMin = 1e-10;
+            const maxIter = comps.some(c => c.type === 'led') ? 8 : 1;
+            let sol = new Array(dim).fill(0);
+
+            for (let it = 0; it < maxIter; it++) {
+                const A = Array.from({ length: dim }, () => new Array(dim).fill(0));
+                const b = new Array(dim).fill(0);
+                for (let i = 0; i < numN; i++) A[i][i] += gMin;
+
+                const stampG = (n1, n2, g) => {
+                    if (n1 > 0) A[n1 - 1][n1 - 1] += g;
+                    if (n2 > 0) A[n2 - 1][n2 - 1] += g;
+                    if (n1 > 0 && n2 > 0) { A[n1 - 1][n2 - 1] -= g; A[n2 - 1][n1 - 1] -= g; }
+                };
+                const stampI = (n1, n2, iVal) => {
+                    // Current flows from n1 to n2
+                    if (n1 > 0) b[n1 - 1] -= iVal;
+                    if (n2 > 0) b[n2 - 1] += iVal;
+                };
+
+                comps.forEach(c => {
+                    const n1 = nOf(c, 1), n2 = nOf(c, 2);
+                    if (c.type === 'resistor') {
+                        const r = Math.max(0.1, Number(c.value) || 1000);
+                        stampG(n1, n2, 1 / r);
+                    } else if (c.type === 'switch') {
+                        stampG(n1, n2, c.closed ? 1 / 0.05 : 1e-9);
+                    } else if (c.type === 'capacitor') {
+                        const C = Math.max(1e-9, (Number(c.value) || 100) * 1e-6);
+                        const safeDt = Math.max(0.001, dt || 0.01);
+                        const g = C / safeDt;
+                        stampG(n1, n2, g);
+                        // Companion current source from n2 to n1 = g * vPrev
+                        stampI(n2, n1, g * (c.vPrev || 0));
+                    } else if (c.type === 'led') {
+                        const vf = c.vf || 2.0;
+                        if (c.ledOn) {
+                            const ron = 25;
+                            const g = 1 / ron;
+                            stampG(n1, n2, g);
+                            stampI(n1, n2, -vf * g);
+                        } else {
+                            stampG(n1, n2, 1e-8);
+                        }
+                    }
+                });
+
+                vSources.forEach((vs, idx) => {
+                    const n1 = nOf(vs, 1), n2 = nOf(vs, 2);
+                    const row = numN + idx;
+                    if (n1 > 0) { A[n1 - 1][row] += 1; A[row][n1 - 1] += 1; }
+                    if (n2 > 0) { A[n2 - 1][row] -= 1; A[row][n2 - 1] -= 1; }
+                    b[row] = Number(vs.value) || 0;
+                });
+
+                sol = vsGaussSolve(A, b);
+
+                // Update LED conduction state
+                let changed = false;
+                comps.forEach(c => {
+                    if (c.type === 'led') {
+                        const n1 = nOf(c, 1), n2 = nOf(c, 2);
+                        const v1 = n1 > 0 ? sol[n1 - 1] : 0;
+                        const v2 = n2 > 0 ? sol[n2 - 1] : 0;
+                        const dv = v1 - v2;
+                        const nextOn = dv >= (c.vf || 2.0) - 1e-3;
+                        if (nextOn !== c.ledOn) { c.ledOn = nextOn; changed = true; }
+                    }
+                });
+                if (!changed) break;
+            }
+
+            const nv = { 0: 0 };
+            for (let i = 1; i <= numN; i++) nv[i] = sol[i - 1];
+            vsState.nodeVoltages = nv;
+
+            let vIdx = 0;
+            comps.forEach(c => {
+                const n1 = nOf(c, 1), n2 = nOf(c, 2);
+                const v1 = nv[n1] || 0, v2 = nv[n2] || 0;
+                c.vDrop = v1 - v2;
+                if (c.type === 'resistor') {
+                    c.current = c.vDrop / Math.max(0.1, Number(c.value) || 1000);
+                } else if (c.type === 'switch') {
+                    c.current = c.closed ? c.vDrop / 0.05 : 0;
+                } else if (c.type === 'capacitor') {
+                    const C = Math.max(1e-9, (Number(c.value) || 100) * 1e-6);
+                    const safeDt = Math.max(0.001, dt || 0.01);
+                    c.current = (C / safeDt) * (c.vDrop - (c.vPrev || 0));
+                    c.vPrev = c.vDrop;
+                } else if (c.type === 'led') {
+                    c.current = c.ledOn ? Math.max(0, (c.vDrop - (c.vf || 2.0)) / 25) : 0;
+                } else if (c.type === 'voltage') {
+                    // MNA branch current exits positive node, so current inside source from + to - is -sol[numN+vIdx]
+                    c.current = -sol[numN + vIdx];
+                    vIdx++;
+                } else {
+                    c.current = 0;
+                }
+            });
+
+            // Estimate wire currents via KCL at degree-2 terminals (visual flow)
+            comps.filter(c => c.type === 'wire').forEach(w => {
+                const n = nOf(w, 1);
+                let bestI = 0;
+                for (const other of comps) {
+                    if (other.type === 'wire' || other.type === 'ground') continue;
+                    const o1 = nOf(other, 1), o2 = nOf(other, 2);
+                    if (o1 === n || o2 === n) {
+                        if (Math.abs(other.current) > Math.abs(bestI)) bestI = other.current;
+                    }
+                }
+                w.current = bestI;
+            });
+        }
+
+        function vsVoltColor(v) {
+            const c = Math.max(0, Math.min(1, v / 12));
+            if (c < 0.02) return '#64748b';
+            if (c < 0.35) return '#38bdf8';
+            if (c < 0.65) return '#34d399';
+            if (c < 0.85) return '#fbbf24';
+            return '#f87171';
+        }
+
+        function vsRender() {
+            const cv = document.getElementById('vsCanvas');
+            if (!cv) return;
+            const ctx = cv.getContext('2d');
+            const wrap = document.getElementById('vsCanvasWrap');
+            const w = wrap.clientWidth || 640, h = wrap.clientHeight || 400;
+
+            ctx.fillStyle = '#070b14';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = 'rgba(148,163,184,0.18)';
+            for (let x = VS_GRID; x < w; x += VS_GRID) {
+                for (let y = VS_GRID; y < h; y += VS_GRID) {
+                    ctx.fillRect(x - 1, y - 1, 2, 2);
+                }
+            }
+
+            for (const c of vsState.comps) {
+                const x1 = c.x1 * VS_GRID, y1 = c.y1 * VS_GRID;
+                const x2 = c.x2 * VS_GRID, y2 = c.y2 * VS_GRID;
+                const n1 = vsState.nodeKeyToIdx[vsPtKey(c.x1, c.y1)] || 0;
+                const v1 = vsState.nodeVoltages[n1] || 0;
+                const isSel = c.id === vsState.selectedId;
+
+                ctx.save();
+                if (isSel) {
+                    ctx.shadowColor = '#a855f7';
+                    ctx.shadowBlur = 14;
+                }
+
+                if (c.type === 'ground') {
+                    ctx.strokeStyle = isSel ? '#c084fc' : '#64748b';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1); ctx.lineTo(x1, y1 + 12);
+                    ctx.moveTo(x1 - 12, y1 + 12); ctx.lineTo(x1 + 12, y1 + 12);
+                    ctx.moveTo(x1 - 7, y1 + 17); ctx.lineTo(x1 + 7, y1 + 17);
+                    ctx.moveTo(x1 - 3, y1 + 22); ctx.lineTo(x1 + 3, y1 + 22);
+                    ctx.stroke();
+                    ctx.restore();
+                    continue;
+                }
+
+                const ang = Math.atan2(y2 - y1, x2 - x1);
+                const len = Math.hypot(x2 - x1, y2 - y1);
+                const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+
+                if (c.type === 'wire') {
+                    ctx.strokeStyle = isSel ? '#c084fc' : vsVoltColor(v1);
+                    ctx.lineWidth = isSel ? 4 : 3;
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                } else {
+                    ctx.translate(mx, my);
+                    ctx.rotate(ang);
+                    const lead = Math.max(0, (len - 48) / 2);
+                    ctx.strokeStyle = isSel ? '#c084fc' : '#cbd5e1';
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath();
+                    ctx.moveTo(-len / 2, 0); ctx.lineTo(-len / 2 + lead, 0);
+                    ctx.moveTo(len / 2, 0); ctx.lineTo(len / 2 - lead, 0);
+                    ctx.stroke();
+
+                    if (c.type === 'resistor') {
+                        ctx.strokeStyle = isSel ? '#c084fc' : '#f59e0b';
+                        ctx.lineWidth = 2.6;
+                        ctx.beginPath();
+                        ctx.moveTo(-24, 0);
+                        ctx.lineTo(-18, -9); ctx.lineTo(-10, 9); ctx.lineTo(-2, -9);
+                        ctx.lineTo(6, 9); ctx.lineTo(14, -9); ctx.lineTo(20, 9);
+                        ctx.lineTo(24, 0);
+                        ctx.stroke();
+                    } else if (c.type === 'voltage') {
+                        ctx.strokeStyle = isSel ? '#c084fc' : '#38bdf8';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(-6, -15); ctx.lineTo(-6, 15);
+                        ctx.moveTo(6, -8); ctx.lineTo(6, 8);
+                        ctx.stroke();
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.font = 'bold 13px sans-serif';
+                        ctx.fillText('+', -18, -8);
+                        ctx.fillText('-', 11, -8);
+                    } else if (c.type === 'capacitor') {
+                        ctx.strokeStyle = isSel ? '#c084fc' : '#a78bfa';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(-6, -14); ctx.lineTo(-6, 14);
+                        ctx.moveTo(6, -14); ctx.lineTo(6, 14);
+                        ctx.stroke();
+                    } else if (c.type === 'switch') {
+                        ctx.fillStyle = c.closed ? '#34d399' : '#f87171';
+                        ctx.beginPath(); ctx.arc(-20, 0, 4, 0, Math.PI * 2); ctx.arc(20, 0, 4, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = c.closed ? '#34d399' : '#f87171';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(-20, 0);
+                        if (c.closed) ctx.lineTo(20, 0);
+                        else ctx.lineTo(16, -18);
+                        ctx.stroke();
+                    } else if (c.type === 'led') {
+                        const br = Math.min(1, c.current / 0.02);
+                        if (br > 0.02) {
+                            const rad = 14 + br * 26;
+                            const grd = ctx.createRadialGradient(0, 0, 3, 0, 0, rad);
+                            grd.addColorStop(0, c.color);
+                            grd.addColorStop(1, 'rgba(0,0,0,0)');
+                            ctx.fillStyle = grd;
+                            ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.fill();
+                        }
+                        ctx.fillStyle = br > 0.02 ? c.color : 'rgba(148,163,184,0.35)';
+                        ctx.strokeStyle = c.color;
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(-12, -12); ctx.lineTo(-12, 12); ctx.lineTo(12, 0); ctx.closePath();
+                        ctx.fill(); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(12, -12); ctx.lineTo(12, 12); ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+
+                if (Math.abs(c.current) > 1e-5 && len > 8) {
+                    const dir = c.current >= 0 ? 1 : -1;
+                    const speed = Math.min(2.4, 0.35 + Math.abs(c.current) * 60);
+                    const count = Math.max(2, Math.floor(len / 46));
+                    ctx.fillStyle = '#fde047';
+                    for (let k = 0; k < count; k++) {
+                        let t = ((k / count) + (vsState.phase * speed * dir * 0.25)) % 1;
+                        if (t < 0) t += 1;
+                        const dx = x1 + (x2 - x1) * t;
+                        const dy = y1 + (y2 - y1) * t;
+                        ctx.beginPath(); ctx.arc(dx, dy, 2.8, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+
+                if (c.type !== 'wire') {
+                    ctx.save();
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.font = '600 11px monospace';
+                    ctx.textAlign = 'center';
+                    let lbl = '';
+                    if (c.type === 'voltage') lbl = `${c.value}V`;
+                    else if (c.type === 'resistor') lbl = c.value >= 1000 ? `${(c.value / 1000).toFixed(1)}kΩ` : `${c.value}Ω`;
+                    else if (c.type === 'capacitor') lbl = `${c.value}µF`;
+                    else if (c.type === 'led') lbl = `${(c.current * 1000).toFixed(1)}mA`;
+                    else if (c.type === 'switch') lbl = c.closed ? 'ON' : 'OFF';
+                    ctx.fillText(lbl, mx, my - 20);
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.beginPath(); ctx.arc(x1, y1, 3.2, 0, Math.PI * 2); ctx.arc(x2, y2, 3.2, 0, Math.PI * 2); ctx.fill();
+            }
+
+            if (vsState.pendingStart && vsState.hoverPt) {
+                ctx.strokeStyle = '#a855f7';
+                ctx.setLineDash([6, 4]);
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(vsState.pendingStart.gx * VS_GRID, vsState.pendingStart.gy * VS_GRID);
+                ctx.lineTo(vsState.hoverPt.gx * VS_GRID, vsState.hoverPt.gy * VS_GRID);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+        }
+
+        function vsRenderScope() {
+            const cv = document.getElementById('vsScope');
+            if (!cv) return;
+            const ctx = cv.getContext('2d');
+            const w = cv.width, h = cv.height;
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx <= w; gx += w / 6) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+            for (let gy = 0; gy <= h; gy += h / 4) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+            const drawTrace = (arr, color, maxRef) => {
+                if (arr.length < 2) return;
+                const peak = Math.max(maxRef, ...arr.map(Math.abs));
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                arr.forEach((v, i) => {
+                    const x = (i / Math.max(1, arr.length - 1)) * w;
+                    const y = h - 10 - (Math.max(-peak, Math.min(peak, v)) / peak) * (h * 0.72) - h * 0.08;
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            };
+            drawTrace(vsState.scopeV, '#38bdf8', 12);
+            drawTrace(vsState.scopeI, '#34d399', 25);
+        }
+
+        function vsGetProbeValues() {
+            const c = vsState.comps.find(x => x.id === (vsState.probeCompId || vsState.selectedId)) || vsState.comps.find(x => x.type !== 'wire' && x.type !== 'ground');
+            if (!c) return { v: 0, i: 0, p: 0 };
+            return { v: c.vDrop || 0, i: c.current || 0, p: (c.vDrop || 0) * (c.current || 0) };
+        }
+
+        function vsUpdateHud() {
+            const pr = vsGetProbeValues();
+            const ht = document.getElementById('vsHudTime');
+            const hn = document.getElementById('vsHudNodes');
+            const hp = document.getElementById('vsHudProbe');
+            if (ht) ht.textContent = `t = ${vsState.simTime.toFixed(2)} s`;
+            if (hn) hn.textContent = `Nodes: ${vsState.nodeCount}`;
+            if (hp) hp.textContent = `V: ${pr.v.toFixed(2)} V | I: ${(pr.i * 1000).toFixed(2)} mA`;
+
+            if (vsState.selectedId) {
+                const c = vsState.comps.find(x => x.id === vsState.selectedId);
+                if (c) {
+                    const pv = document.getElementById('vsPropV');
+                    const pi = document.getElementById('vsPropI');
+                    const pp = document.getElementById('vsPropP');
+                    if (pv) pv.textContent = `${c.vDrop.toFixed(2)} V`;
+                    if (pi) pi.textContent = `${(c.current * 1000).toFixed(2)} mA`;
+                    if (pp) pp.textContent = `${(Math.abs(c.vDrop * c.current) * 1000).toFixed(2)} mW`;
+                }
+            }
+        }
+
+        function vsSyncPropsPanel() {
+            const empty = document.getElementById('vsPropsEmpty');
+            const body = document.getElementById('vsPropsBody');
+            if (!empty || !body) return;
+            const c = vsState.comps.find(x => x.id === vsState.selectedId);
+            if (!c) { empty.style.display = 'block'; body.style.display = 'none'; return; }
+            empty.style.display = 'none';
+            body.style.display = 'flex';
+            const names = { voltage: 'مصدر جهد DC', resistor: 'مقاومة', led: 'LED ضوئي', switch: 'مفتاح SPST', capacitor: 'متسعة', wire: 'سلك', ground: 'أرضي GND' };
+            document.getElementById('vsPropType').textContent = names[c.type] || c.type;
+            const valWrap = document.getElementById('vsPropValWrap');
+            const valLbl = document.getElementById('vsPropValLabel');
+            const valInp = document.getElementById('vsPropValInput');
+            if (c.type === 'voltage' || c.type === 'resistor' || c.type === 'capacitor') {
+                valWrap.style.display = 'block';
+                valLbl.textContent = c.type === 'voltage' ? 'الجهد (V):' : c.type === 'resistor' ? 'المقاومة (Ω):' : 'السعة (µF):';
+                valInp.value = c.value;
+            } else {
+                valWrap.style.display = 'none';
+            }
+            document.getElementById('vsPropColorWrap').style.display = c.type === 'led' ? 'block' : 'none';
+            if (c.type === 'led') document.getElementById('vsPropColor').value = c.color;
+            const swBtn = document.getElementById('vsPropToggleSw');
+            swBtn.style.display = c.type === 'switch' ? 'block' : 'none';
+            if (c.type === 'switch') swBtn.textContent = c.closed ? 'فتح المفتاح (Turn OFF)' : 'غلق المفتاح (Turn ON)';
+            vsUpdateHud();
+        }
+
+        function vsUpdateSelectedProp(val) {
+            const c = vsState.comps.find(x => x.id === vsState.selectedId);
+            if (!c) return;
+            const n = parseFloat(val);
+            if (Number.isFinite(n)) c.value = Math.max(0.01, n);
+            vsSolveStep(0.01);
+            vsRender();
+            vsUpdateHud();
+        }
+
+        function vsUpdateLedColor(col) {
+            const c = vsState.comps.find(x => x.id === vsState.selectedId);
+            if (c && c.type === 'led') { c.color = col; vsRender(); }
+        }
+
+        function vsToggleSelectedSwitch() {
+            const c = vsState.comps.find(x => x.id === vsState.selectedId);
+            if (c && c.type === 'switch') {
+                c.closed = !c.closed;
+                vsSolveStep(0.01);
+                vsSyncPropsPanel();
+                vsRender();
+            }
+        }
+
+        function vsDeleteSelected() {
+            if (!vsState.selectedId) return;
+            vsState.comps = vsState.comps.filter(x => x.id !== vsState.selectedId);
+            vsState.selectedId = null;
+            vsSolveStep(0.01);
+            vsSyncPropsPanel();
+            vsRender();
+        }
+
+        function vsGetReadout() {
+            return vsGetProbeValues();
+        }
+
+        /* ===================== Persistent Memory Guardian (Never Wipe User Data) ===================== */
+        const AJ_GLOBAL_MEM_KEY = 'aj_global_inputs_v1';
+
+        function initPersistentMemory() {
+            // Ask browser to treat localStorage / site data as persistent (never auto-evict)
+            try {
+                if (navigator.storage && navigator.storage.persist) {
+                    navigator.storage.persist().catch(() => {});
+                }
+            } catch (_) {}
+
+            // Restore any saved input/textarea/select across ALL tool modals (never touch passwords or file inputs)
+            let mem = {};
+            try { mem = JSON.parse(localStorage.getItem(AJ_GLOBAL_MEM_KEY) || '{}') || {}; } catch (_) { mem = {}; }
+            const skipIds = new Set(['searchInput', 'expApiKey', 'partsSearchInput']);
+            document.querySelectorAll('.modal-overlay input, .modal-overlay select, .modal-overlay textarea').forEach(el => {
+                if (!el.id || el.type === 'file' || el.type === 'password' || skipIds.has(el.id)) return;
+                if (Object.prototype.hasOwnProperty.call(mem, el.id)) {
+                    if (el.type === 'checkbox') el.checked = Boolean(mem[el.id]);
+                    else el.value = mem[el.id];
+                }
+            });
+
+            // Save continuously on any input or change across all modals
+            const onSave = (ev) => {
+                const t = ev.target;
+                if (!t || !t.id || t.type === 'file' || t.type === 'password' || skipIds.has(t.id)) return;
+                if (!t.closest('.modal-overlay')) return;
+                try {
+                    const cur = JSON.parse(localStorage.getItem(AJ_GLOBAL_MEM_KEY) || '{}') || {};
+                    cur[t.id] = (t.type === 'checkbox') ? t.checked : t.value;
+                    localStorage.setItem(AJ_GLOBAL_MEM_KEY, JSON.stringify(cur));
+                } catch (_) {}
+            };
+            document.addEventListener('input', onSave, true);
+            document.addEventListener('change', onSave, true);
+        }
+
         /* ===================== Init ===================== */
         (function init() {
             document.getElementById('chkLiveConvert').checked = settings.liveConvert;
@@ -14274,6 +15615,7 @@
             generatePassword();
             setTodayGreg();
             initPetroAutoSave();
+            initPersistentMemory();
 
             if (location.hash) {
                 const targetCard = document.querySelector(`.tool-card[data-hash="${location.hash.slice(1)}"]`);
