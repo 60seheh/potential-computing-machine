@@ -2941,7 +2941,7 @@
             <div class="brand-name" data-i18n="brandName">علي جبار</div>
         </a>
         <div class="header-right">
-            <button type="button" class="ajai-btn-header" onclick="openModal('modalAjAi')">✨ AJ AI</button>
+            <button type="button" class="ajai-btn-header" onclick="openModal('modalAjAi')">⏳ AJ AI (قريباً)</button>
             <div class="search-bar">
                 <input type="text" class="search-input" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن أداة...">
                 <button type="button" class="search-btn" onclick="document.getElementById('searchInput').focus()" aria-label="Search">🔍</button>
@@ -2960,7 +2960,7 @@
                 <a href="#about" class="btn btn-secondary" data-i18n="aboutBtn">عن علي جبار</a>
             </div>
             <div class="hero-quick-dock">
-                <button type="button" class="hero-dock-btn" style="border-color:var(--gold);color:var(--gold);" onclick="openModal('modalAjAi')">✨ AJ AI المساعد الذكي</button>
+                <button type="button" class="hero-dock-btn" style="border-color:var(--gold);color:var(--gold);" onclick="openModal('modalAjAi')">⏳ AJ AI (قريباً)</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal32')" data-i18n="dockDca">📈 محلل تناقص الإنتاج</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal22')" data-i18n="dockConv">🔄 محوّل الملفات الشامل</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal19')" data-i18n="dockCad">🧊 عارض 3D / CAD</button>
@@ -5482,43 +5482,18 @@
         </div>
     </div>
 
-    <!-- AJ AI General-Purpose Assistant Modal -->
+    <!-- AJ AI General-Purpose Assistant Modal (Coming Soon) -->
     <div class="modal-overlay" id="modalAjAi">
-        <div class="modal">
+        <div class="modal" style="text-align:center;">
             <button type="button" class="modal-close" onclick="closeModal('modalAjAi')">&times;</button>
-            <div class="modal-title">✨ AJ AI</div>
-            <div class="tool-content">
-                <div class="ajai-shell">
-                    <aside class="ajai-sidebar">
-                        <button type="button" class="ajai-new-btn" onclick="ajAiNewChat()">✏️ محادثة جديدة</button>
-                        <div class="ajai-chat-list" id="ajAiChatList"></div>
-                    </aside>
-                    <section class="ajai-main">
-                        <div class="ajai-messages" id="ajAiMessages"></div>
-                        <div class="ajai-composer-wrap">
-                            <div class="ajai-composer">
-                                <div class="ajai-att-bar" id="ajAiAttBar"></div>
-                                <div class="ajai-input-row">
-                                    <textarea id="ajAiInput" class="ajai-textarea" dir="auto" rows="1" placeholder="اسأل AJ AI أي شيء..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); ajAiSend(); }"></textarea>
-                                    <button type="button" class="ajai-send-circle" id="ajAiSendBtn" title="إرسال" onclick="ajAiSend()">↑</button>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                                        <button type="button" class="mini-bar-btn" style="border-radius:999px;" onclick="document.getElementById('ajAiFileInput').click()">＋ ملف / صورة</button>
-                                        <input type="file" id="ajAiFileInput" multiple accept="image/*,application/pdf,.txt,.md,.csv,.json,.py,.js,.html,.css,.sql,.las" onchange="ajAiHandleFiles(event)" style="display:none;">
-                                        <label style="font-size:0.78rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--bg-dark);">
-                                            <input type="checkbox" id="ajAiSearchToggle"> 🌐 بحث ويب
-                                        </label>
-                                    </div>
-                                    <div style="display:flex; gap:6px;">
-                                        <button type="button" class="mini-bar-btn" id="ajAiStopBtn" style="display:none; border-radius:999px; border-color:#ef4444; color:#ef4444;" onclick="ajAiStop()">⏹ إيقاف</button>
-                                        <button type="button" class="mini-bar-btn" id="ajAiRegenBtn" style="border-radius:999px;" onclick="ajAiRegenerate()">↻ إعادة</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
+            <div class="modal-title">⏳ AJ AI — قريباً</div>
+            <div class="tool-content" style="max-width:560px; margin:60px auto 0; padding:24px 16px;">
+                <div class="ajai-orb" style="margin-bottom:20px;">AJ</div>
+                <h3 style="font-size:1.6rem; color:var(--gold); margin-bottom:12px;">قريباً — سيكتمل AJ AI قريباً</h3>
+                <p style="color:var(--text-muted); line-height:1.9; font-size:1rem; margin-bottom:26px;">
+                    المساعد الذكي العام <strong>AJ AI</strong> قيد التجهيز والاختبار حالياً وسيتوفر قريباً على منصة <strong>ENG AJ</strong>.
+                </p>
+                <button type="button" class="tool-btn" style="max-width:220px;" onclick="closeModal('modalAjAi')">حسناً</button>
             </div>
         </div>
     </div>
