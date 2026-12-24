@@ -11,7 +11,7 @@
     <meta property="og:description" content="منصة أدوات مجانية: شارح ملفات ذكي، محوّل ملفات شامل، تحليل هندسة النفط، مولد QR للواي فاي والروابط، تعديل الصور، وتحويل PDF.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="علي جبار - أدوات رقمية احترافية">
-    <meta name="twitter:description" content="55 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
+    <meta name="twitter:description" content="56 أداة رقمية وهندسية مجانية تعمل مباشرة في المتصفح بدون سيرفر.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,7 +174,7 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -3016,7 +3016,7 @@
         /* ===================== 50-Tool Dashboard Hub Upgrade (by ENG AJ) ===================== */
         html, body {
             max-width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
         .hero {
             padding: 138px 20px 24px !important;
@@ -3117,9 +3117,12 @@
             border-color: rgba(168, 85, 247, 0.72) !important;
             box-shadow: 0 10px 26px rgba(168, 85, 247, 0.16) !important;
         }
-        .sidebar-categories {
-            position: sticky;
-            top: 82px;
+        .categories-sidebar {
+            align-self: flex-start !important;
+            position: sticky !important;
+            top: 112px !important;
+            max-height: calc(100vh - 130px) !important;
+            overflow-y: auto !important;
         }
         @media (max-width: 640px) {
             .top-nav {
@@ -3346,7 +3349,7 @@
             <div class="brand-name" data-i18n="brandName">علي جبار</div>
         </a>
         <div class="header-right">
-            <button type="button" class="ajai-btn-header" onclick="openModal('modalAjAi')">⏳ AJ AI (قريباً)</button>
+            <button type="button" class="ajai-btn-header" onclick="openModal('modalAjAi')">✨ AJ AI</button>
             <div class="search-bar">
                 <input type="text" class="search-input" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن أداة...">
                 <button type="button" class="search-btn" onclick="document.getElementById('searchInput').focus()" aria-label="Search">🔍</button>
@@ -3357,7 +3360,7 @@
     <!-- Hero Section -->
     <section class="hero" id="top">
         <div class="hero-content">
-            <div class="hero-pill" data-i18n="heroPill">⚡ 55+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
+            <div class="hero-pill" data-i18n="heroPill">⚡ 56+ أداة احترافية • 100% محلي وخاص • بدون سيرفر</div>
             <h1 id="heroTitle">مرحباً بك في موقع <span class="highlight">علي جبار</span></h1>
             <p data-i18n="heroSubtitle">أدوات رقمية احترافية تعمل 100% محلياً بدون سيرفر أو إنترنت، لتعديل النصوص، إنشاء رموز QR، ضغط الصور، وتحويلها إلى PDF بسهولة تامة.</p>
             <div class="hero-buttons">
@@ -3365,7 +3368,7 @@
                 <a href="#about" class="btn btn-secondary" data-i18n="aboutBtn">عن علي جبار</a>
             </div>
             <div class="hero-quick-dock">
-                <button type="button" class="hero-dock-btn" style="border-color:var(--gold);color:var(--gold);" onclick="openModal('modalAjAi')">⏳ AJ AI (قريباً)</button>
+                <button type="button" class="hero-dock-btn" style="border-color:var(--gold);color:var(--gold);" onclick="openModal('modalAjAi')">✨ AJ AI</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal42')">⚡ VoltSim Lab</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal45')">🔌 أردوينو Uno</button>
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal48')">🪜 PLC Ladder</button>
@@ -3374,7 +3377,7 @@
                 <button type="button" class="hero-dock-btn" onclick="openModal('modal41')">📷 OCR → Word</button>
             </div>
             <div class="hero-metrics">
-                <span><strong data-count="55" data-suffix="+">55+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
+                <span><strong data-count="56" data-suffix="+">56+</strong> <em style="font-style:normal" data-i18n="metTools">أداة هندسية ورقمية</em></span>
                 <span><strong>0ms</strong> <em style="font-style:normal" data-i18n="metSpeed">معالجة فورية محلية</em></span>
                 <span><strong data-count="100" data-suffix="%">100%</strong> <em style="font-style:normal" data-i18n="metPrivacy">خصوصية ملفاتك</em></span>
                 <span><strong>AR / EN</strong> <em style="font-style:normal" data-i18n="metLang">ثنائي اللغة</em></span>
@@ -3393,7 +3396,7 @@
                         <div class="icon">🏠</div>
                         <span data-i18n="catAll">الرئيسية</span>
                     </div>
-                    <small class="category-count" id="count-all">55</small>
+                    <small class="category-count" id="count-all">56</small>
                 </button>
                 <button type="button" class="category-item" data-cat="favorites" onclick="filterCategory('favorites', this)">
                     <div class="category-left">
@@ -3414,7 +3417,7 @@
                         <div class="icon">⚡</div>
                         <span data-i18n="catElectronics">الكهرباء والإلكترونيات</span>
                     </div>
-                    <small class="category-count" id="count-electronics">8</small>
+                    <small class="category-count" id="count-electronics">9</small>
                 </button>
                 <button type="button" class="category-item" data-cat="cad" onclick="filterCategory('cad', this)">
                     <div class="category-left">
@@ -3477,7 +3480,7 @@
                     <p id="toolsSubheading" data-i18n="toolsSubheading">مجموعة من الأدوات الرقمية المتطورة التي تعمل محلياً بالكامل</p>
                 </div>
                 <div class="view-toggle-wrap">
-                    <div class="tools-count-badge" id="visibleToolsBadge">55 أداة</div>
+                    <div class="tools-count-badge" id="visibleToolsBadge">56 أداة</div>
                     <button type="button" class="view-toggle-btn active" id="btnViewGrid" title="عرض شبكة" onclick="setToolsViewMode('grid')">⊞</button>
                     <button type="button" class="view-toggle-btn" id="btnViewList" title="عرض قائمة" onclick="setToolsViewMode('list')">☰</button>
                 </div>
@@ -3997,6 +4000,20 @@
                     <p data-i18n="t55Desc">تحويل فوري بين الثنائي والعشري والثماني والسداسي عشري مع عمليات AND / OR / XOR / NOT المنطقية.</p>
                 </div>
 
+                <!-- Card 56: 3-Phase Power & PF Correction -->
+                <div class="tool-card" data-cat="electronics" data-modal="modal56" data-hash="three-phase" onclick="openModal('modal56')">
+                    <span class="new-badge">NEW ⚡</span>
+                    <div class="card-header">
+                        <div class="tool-icon">🏭</div>
+                        <div class="card-actions-right">
+                            <button type="button" class="fav-btn" data-fav="modal56" onclick="toggleFav(event, 'modal56')" title="مفضلة">☆</button>
+                            <div class="tool-arrow">←</div>
+                        </div>
+                    </div>
+                    <h3 data-i18n="t56Title">حاسبة القدرة ثلاثية الطور (3-Phase)</h3>
+                    <p data-i18n="t56Desc">احسب P و Q و S والتيار الجديد وسعة بنك المتسعات (kVAR / µF) لتحسين معامل القدرة cos φ.</p>
+                </div>
+
                 <!-- Card 33: Smart File Explainer & Reader -->
                 <div class="tool-card" data-cat="pdf" data-modal="modal33" data-hash="file-explainer" onclick="openModal('modal33')">
                     <span class="new-badge">NEW ✦</span>
@@ -4262,7 +4279,7 @@
             <p data-i18n="aboutP2">موقع "علي جبار" يجمع بين التصميم الأنيق والأداء العالي مع عمل جميع الأدوات محلياً في متصفحك بدون الحاجة لأي سيرفر.</p>
             <div class="about-stats">
                 <div class="stat-item">
-                    <span class="stat-number">55+</span>
+                    <span class="stat-number">56+</span>
                     <span class="stat-label" data-i18n="statTools">أداة فورية</span>
                 </div>
                 <div class="stat-item">
@@ -6988,18 +7005,56 @@
         </div>
     </div>
 
-    <!-- AJ AI General-Purpose Assistant Modal (Coming Soon) -->
+    <!-- Modal 56: 3-Phase Power & Power Factor Correction -->
+    <div class="modal-overlay" id="modal56">
+        <div class="modal" style="padding:14px 16px;">
+            <button type="button" class="modal-close" onclick="closeModal('modal56')">&times;</button>
+            <div class="modal-title" data-i18n="t56Title" style="margin-bottom:10px;">حاسبة القدرة ثلاثية الطور (3-Phase)</div>
+            <div class="tool-content" style="max-width:860px; margin:0 auto;">
+                <div class="color-row" style="flex-wrap:wrap;">
+                    <div style="flex:1; min-width:150px;"><label class="tool-label">جهد الخط V_L (V)</label><input id="tpV" type="number" step="any" value="400" class="tool-input" dir="ltr" oninput="tpCalc()"></div>
+                    <div style="flex:1; min-width:150px;"><label class="tool-label">تيار الخط I_L (A)</label><input id="tpI" type="number" step="any" value="50" class="tool-input" dir="ltr" oninput="tpCalc()"></div>
+                    <div style="flex:1; min-width:150px;"><label class="tool-label">التردد f (Hz)</label><input id="tpF" type="number" step="any" value="50" class="tool-input" dir="ltr" oninput="tpCalc()"></div>
+                </div>
+                <div class="color-row" style="flex-wrap:wrap;">
+                    <div style="flex:1; min-width:170px;"><label class="tool-label">معامل القدرة الحالي cos φ₁</label><input id="tpPf1" type="number" step="0.01" min="0.1" max="1" value="0.75" class="tool-input" dir="ltr" oninput="tpCalc()"></div>
+                    <div style="flex:1; min-width:170px;"><label class="tool-label">معامل القدرة المطلوب cos φ₂</label><input id="tpPf2" type="number" step="0.01" min="0.1" max="1" value="0.95" class="tool-input" dir="ltr" oninput="tpCalc()"></div>
+                </div>
+                <div class="stats-grid" style="margin:12px 0;">
+                    <div class="mini-stat"><strong id="tpP">0.00</strong><span>القدرة الفعالة P (kW)</span></div>
+                    <div class="mini-stat"><strong id="tpS">0.00</strong><span>القدرة الظاهرية S (kVA)</span></div>
+                    <div class="mini-stat"><strong id="tpQ1">0.00</strong><span>القدرة التفاعلية Q₁ (kVAR)</span></div>
+                    <div class="mini-stat"><strong id="tpQc">0.00</strong><span>التصحيح Qc (kVAR)</span></div>
+                </div>
+                <div id="tpOut" class="tool-output" dir="ltr" style="text-align:left; font-size:0.9rem; line-height:1.8; white-space:pre-wrap;"></div>
+                <div style="font-size:0.74rem; color:var(--text-muted); text-align:center; margin-top:12px; border-top:1px solid var(--border); padding-top:8px;">
+                    تم التصميم والتطوير بواسطة <strong style="color:#c084fc;">المهندس علي جبار</strong> • منصة <strong style="color:#e2e8f0;">ENG AJ</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AJ AI General-Purpose Assistant Modal (Powered by Groq API via /api/aj-ai) -->
     <div class="modal-overlay" id="modalAjAi">
-        <div class="modal" style="text-align:center;">
+        <div class="modal">
             <button type="button" class="modal-close" onclick="closeModal('modalAjAi')">&times;</button>
-            <div class="modal-title">⏳ AJ AI — قريباً</div>
-            <div class="tool-content" style="max-width:560px; margin:60px auto 0; padding:24px 16px;">
-                <div class="ajai-orb" style="margin-bottom:20px;">AJ</div>
-                <h3 style="font-size:1.6rem; color:var(--gold); margin-bottom:12px;">قريباً — سيكتمل AJ AI قريباً</h3>
-                <p style="color:var(--text-muted); line-height:1.9; font-size:1rem; margin-bottom:26px;">
-                    المساعد الذكي العام <strong>AJ AI</strong> قيد التجهيز والاختبار حالياً وسيتوفر قريباً على منصة <strong>ENG AJ</strong>.
-                </p>
-                <button type="button" class="tool-btn" style="max-width:220px;" onclick="closeModal('modalAjAi')">حسناً</button>
+            <div class="modal-title">✨ AJ AI</div>
+            <div class="tool-content">
+                <div class="ajai-shell" style="display:flex; width:100%; height:calc(100dvh - 58px); overflow:hidden;">
+                    <aside class="ajai-sidebar" style="width:240px; min-width:200px; background:rgba(15,23,42,0.85); border-left:1px solid var(--border); padding:10px; display:flex; flex-direction:column; gap:8px; overflow-y:auto;">
+                        <button type="button" class="tool-btn" style="margin:0; padding:8px;" onclick="ajAiNewChat()">＋ محادثة جديدة</button>
+                        <div id="ajAiChatList" style="display:flex; flex-direction:column; gap:4px; flex:1; overflow-y:auto;"></div>
+                    </aside>
+                    <main class="ajai-main" style="flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; background:rgba(9,13,26,0.55);">
+                        <div id="ajAiMessages" style="flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px;"></div>
+                        <div id="ajAiAtts" style="display:flex; flex-wrap:wrap; gap:6px; padding:0 16px;"></div>
+                        <div style="padding:10px 14px 14px; border-top:1px solid var(--border); background:rgba(15,23,42,0.85); display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+                            <textarea id="ajAiInput" dir="auto" rows="1" placeholder="اسأل AJ AI أي سؤال..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); ajAiSend(); }" style="flex:1; min-width:180px; max-height:130px; padding:10px 14px; border-radius:12px; border:1px solid rgba(192,132,252,0.35); background:#0b1120; color:#f8fafc; font-family:inherit; font-size:0.94rem; resize:none;"></textarea>
+                            <button type="button" class="tool-btn" id="ajAiSendBtn" onclick="ajAiSend()" style="width:auto; margin:0; padding:10px 18px;">إرسال</button>
+                            <button type="button" class="mini-bar-btn" id="ajAiStopBtn" onclick="ajAiStop()" style="display:none; color:#fda4af; border-color:rgba(244,63,94,0.45); padding:10px 14px;">■ إيقاف</button>
+                        </div>
+                    </main>
+                </div>
             </div>
         </div>
     </div>
@@ -7145,7 +7200,7 @@
             ar: {
                 brandName: 'علي جبار',
                 searchPlaceholder: 'ابحث عن أداة...',
-                heroPill: '⚡ 55+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
+                heroPill: '⚡ 56+ أداة احترافية • 100% محلي وخاص • بدون سيرفر',
                 dockDca: '📈 محلل تناقص الإنتاج',
                 dockConv: '🔄 محوّل الملفات الشامل',
                 dockCad: '🧊 عارض 3D / CAD',
@@ -7285,6 +7340,8 @@
                 t54Desc: 'حلّل بيانات التجارب: المتوسط، الانحراف المعياري، معادلة الخط المستقيم، معامل R²، ورسم جاهز لتقاريرك.',
                 t55Title: 'حاسبة الأنظمة الرقمية (BIN/HEX/DEC)',
                 t55Desc: 'تحويل فوري بين الثنائي والعشري والثماني والسداسي عشري مع عمليات AND / OR / XOR / NOT المنطقية.',
+                t56Title: 'حاسبة القدرة ثلاثية الطور (3-Phase)',
+                t56Desc: 'احسب P و Q و S والتيار الجديد وسعة بنك المتسعات (kVAR / µF) لتحسين معامل القدرة cos φ.',
                 t40Title: 'قارئ وراسم ملفات المجسات (.LAS Viewer)',
                 t40Desc: 'ارفع ملف .las حقيقي من أي بئر لفحص جودة البيانات ورسم مسارات المجسات حسب العمق مع تصدير SVG/PNG وتقرير رسمي.',
                 t34Title: 'حاسبة الاحتياطي الحجمي (STOIIP / GIIP)',
@@ -7345,7 +7402,7 @@
             en: {
                 brandName: 'Ali Jabbar',
                 searchPlaceholder: 'Search for a tool...',
-                heroPill: '⚡ 55+ pro tools • 100% local & private • no server',
+                heroPill: '⚡ 56+ pro tools • 100% local & private • no server',
                 dockDca: '📈 Decline Curve Analyzer',
                 dockConv: '🔄 Universal File Converter',
                 dockCad: '🧊 3D / CAD Viewer',
@@ -7485,6 +7542,8 @@
                 t54Desc: 'Compute mean, SD, slope/intercept, R², and download clean scatter + trendline PNG charts.',
                 t55Title: 'Number Base & Bitwise Converter',
                 t55Desc: 'Instant DEC, BIN, HEX, and OCT conversion plus bitwise AND, OR, XOR, and NOT operations.',
+                t56Title: '3-Phase Power & PF Correction',
+                t56Desc: 'Calculate P, Q, S, reduced line current, and capacitor bank sizing (kVAR / µF) for power factor correction.',
                 t40Title: 'LAS Well Log Viewer & QC (.las)',
                 t40Desc: 'Parse real CWLS LAS 2.0 files, check NULL/missing data quality, and plot multi-track depth logs to SVG/PNG.',
                 t34Title: 'Volumetric Reserves (STOIIP / GIIP)',
@@ -7778,6 +7837,7 @@
             if (modalId === 'modal53') { pomoRender(); }
             if (modalId === 'modal54') { stCalc(); }
             if (modalId === 'modal55') { bcBitwise(); }
+            if (modalId === 'modal56') { tpCalc(); }
             if (modalId === 'modalAjAi') { ajAiInit(); }
         }
 
@@ -7916,6 +7976,10 @@
             document.querySelectorAll('.category-item').forEach(el => el.classList.remove('active'));
             if (btn) btn.classList.add('active');
             applyFilters();
+            const sec = document.getElementById('tools');
+            if (sec && window.scrollY > sec.offsetTop + 140) {
+                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         document.getElementById('searchInput').addEventListener('input', applyFilters);
@@ -17838,6 +17902,33 @@ ${paras}
                 `A | B (OR)  = ${(a | b) >>> 0}  (0b${((a | b) >>> 0).toString(2)})\n` +
                 `A ^ B (XOR) = ${(a ^ b) >>> 0}  (0b${((a ^ b) >>> 0).toString(2)})\n` +
                 `~A    (NOT) = ${(~a) >>> 0}  (8-bit: ${((~a) & 255).toString(2).padStart(8,'0')})`;
+        }
+
+        /* ===================== Tool 56: 3-Phase Power & PF Correction ===================== */
+        function tpCalc() {
+            const V = parseFloat(document.getElementById('tpV').value) || 0;
+            const I = parseFloat(document.getElementById('tpI').value) || 0;
+            const f = parseFloat(document.getElementById('tpF').value) || 50;
+            const pf1 = Math.max(0.05, Math.min(1, parseFloat(document.getElementById('tpPf1').value) || 0.75));
+            const pf2 = Math.max(0.05, Math.min(1, parseFloat(document.getElementById('tpPf2').value) || 0.95));
+            if (V <= 0 || I <= 0 || f <= 0) return;
+            const sKva = (Math.sqrt(3) * V * I) / 1000;
+            const pKw = sKva * pf1;
+            const phi1 = Math.acos(pf1), phi2 = Math.acos(pf2);
+            const q1 = pKw * Math.tan(phi1);
+            const q2 = pKw * Math.tan(phi2);
+            const qc = Math.max(0, q1 - q2);
+            const iNew = (pKw * 1000) / (Math.sqrt(3) * V * pf2);
+            const cDeltaUf = (qc * 1000) / (3 * 2 * Math.PI * f * V * V) * 1e6;
+            const cStarUf = 3 * cDeltaUf;
+            document.getElementById('tpP').textContent = pKw.toFixed(2);
+            document.getElementById('tpS').textContent = sKva.toFixed(2);
+            document.getElementById('tpQ1').textContent = q1.toFixed(2);
+            document.getElementById('tpQc').textContent = qc.toFixed(2);
+            document.getElementById('tpOut').textContent =
+                `Target Q₂ = ${q2.toFixed(2)} kVAR   |   Required Qc = ${qc.toFixed(2)} kVAR\n` +
+                `New Line Current I₂ = ${iNew.toFixed(2)} A   (Saved: ${(I - iNew).toFixed(2)} A)\n` +
+                `Capacitor per phase @ ${f} Hz: Delta CΔ = ${cDeltaUf.toFixed(2)} µF  |  Star CY = ${cStarUf.toFixed(2)} µF`;
         }
 
         /* ===================== Persistent Memory Guardian (Never Wipe User Data) ===================== */
